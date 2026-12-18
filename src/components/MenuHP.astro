@@ -104,14 +104,25 @@ const aktifBersih = normalisasi(halamanAktif);
     right: 0;
     bottom: 0;
     z-index: 150;
-    width: min(320px, 86vw);
+    width: min(260px, 72vw);
     display: flex;
     flex-direction: column;
-    padding: var(--space-6);
+    padding: var(--space-4);
+    padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
     background-color: var(--washi);
+    border-left: 1px solid var(--border-soft);
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
     box-shadow: var(--shadow-float);
+    overflow-y: auto;
     transform: translateX(100%);
     transition: transform var(--duration-fast) var(--ease-smooth);
+  }
+
+  @media (min-width: 640px) {
+    .menu-panel {
+      width: min(296px, 44vw);
+      padding: var(--space-6);
+    }
   }
 
   .menu-panel.terbuka {
@@ -122,7 +133,7 @@ const aktifBersih = normalisasi(halamanAktif);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
     border-bottom: 1px solid var(--border-soft);
   }
 
@@ -158,19 +169,20 @@ const aktifBersih = normalisasi(halamanAktif);
 
   .menu-daftar {
     list-style: none;
-    margin: var(--space-6) 0;
+    margin: var(--space-3) 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: 2px;
   }
 
   .menu-tautan {
     display: flex;
     align-items: center;
     min-height: 44px;
-    padding: var(--space-2) var(--space-4);
+    padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
     font-weight: 600;
     color: var(--teal-900);
     text-decoration: none;
@@ -187,7 +199,7 @@ const aktifBersih = normalisasi(halamanAktif);
 
   .menu-kaki {
     margin-top: auto;
-    padding-top: var(--space-4);
+    padding-top: var(--space-3);
     border-top: 1px solid var(--border-soft);
   }
 
