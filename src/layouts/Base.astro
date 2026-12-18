@@ -13,6 +13,7 @@ import Header from '../components/Header.astro';
 import MenuHP from '../components/MenuHP.astro';
 import Footer from '../components/Footer.astro';
 import TombolDaftarMengambang from '../components/TombolDaftarMengambang.astro';
+import LatarBudayaScroll from '../components/motif/LatarBudayaScroll.astro';
 import profil from '../data/profil.json';
 import { withBase } from '../config.js';
 
@@ -46,8 +47,9 @@ const judulLengkap = judul === profil.namaSekolah ? judul : `${judul} — ${prof
 
     <Header halamanAktif={halamanAktif} />
     <MenuHP halamanAktif={halamanAktif} />
+    <LatarBudayaScroll />
 
-    <main id="konten-utama" tabindex="-1">
+    <main id="konten-utama" tabindex="-1" style="position: relative; z-index: 1;">
       <slot />
     </main>
 

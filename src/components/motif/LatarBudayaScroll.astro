@@ -1,0 +1,139 @@
+<div class="latar-budaya-scroll" data-latar-scroll aria-hidden="true">
+  <!-- Ornamen kiri atas: ranting sakura & burung bangau origami (tsuru) -->
+  <div class="latar-lapisan lapisan-kiri" data-parallax-lapisan="0.06">
+    <svg width="160" height="220" viewBox="0 0 160 220" fill="none">
+      <path
+        d="M-10 30 Q45 48 88 18 M32 36 Q55 72 95 82"
+        stroke="var(--teal-800)"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        opacity="0.22"
+      />
+      <circle cx="88" cy="18" r="7" fill="var(--sakura-300)" opacity="0.45" />
+      <circle cx="62" cy="36" r="5" fill="var(--sakura-700)" opacity="0.28" />
+      <circle cx="95" cy="82" r="6" fill="var(--sakura-300)" opacity="0.45" />
+      <!-- Bangau kertas (Tsuru) -->
+      <path
+        d="M52 138 L78 122 L92 146 L70 156 Z M78 122 L106 106 L92 146 Z M52 138 L34 128 L58 148 Z"
+        fill="var(--sakura-300)"
+        stroke="var(--teal-800)"
+        stroke-width="1.2"
+        opacity="0.32"
+      />
+    </svg>
+    <span class="latar-kanji teks-jp" lang="ja">和敬</span>
+  </div>
+
+  <!-- Ornamen kanan bawah: kipas uchiwa/sensu & cap motif -->
+  <div class="latar-lapisan lapisan-kanan" data-parallax-lapisan="-0.08">
+    <span class="latar-kanji teks-jp" lang="ja">旅心</span>
+    <svg width="170" height="170" viewBox="0 0 170 170" fill="none">
+      <!-- Kipas lipat Jepang (Sensu) -->
+      <path
+        d="M85 135 L25 65 A85 85 0 0 1 145 65 Z"
+        fill="var(--teal-600)"
+        opacity="0.1"
+        stroke="var(--teal-800)"
+        stroke-width="1.4"
+      />
+      <path
+        d="M85 135 L48 53 M85 135 L85 45 M85 135 L122 53"
+        stroke="var(--teal-800)"
+        stroke-width="1"
+        opacity="0.18"
+      />
+      <circle cx="85" cy="135" r="5" fill="var(--emas)" opacity="0.35" />
+    </svg>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const wadah = document.querySelector('[data-latar-scroll]');
+    if (!wadah) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    const lapisans = Array.from(wadah.querySelectorAll('[data-parallax-lapisan]'));
+    if (lapisans.length === 0) return;
+
+    let ticking = false;
+    const perbarui = () => {
+      ticking = false;
+      if (document.visibilityState !== 'visible') return;
+      const y = window.scrollY || 0;
+      lapisans.forEach((el) => {
+        const faktor = Number(el.getAttribute('data-parallax-lapisan') || '0');
+        const geserY = Math.max(-90, Math.min(90, y * faktor));
+        el.style.transform = `translate3d(0, ${geserY.toFixed(1)}px, 0)`;
+      });
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(perbarui);
+        }
+      },
+      { passive: true }
+    );
+  })();
+</script>
+
+<style>
+  .latar-budaya-scroll {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .latar-lapisan {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    will-change: transform;
+  }
+
+  .lapisan-kiri {
+    top: 110px;
+    left: -18px;
+    opacity: 0.55;
+  }
+
+  .lapisan-kanan {
+    right: -18px;
+    bottom: 90px;
+    opacity: 0.55;
+  }
+
+  .latar-kanji {
+    writing-mode: vertical-rl;
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--teal-800);
+    opacity: 0.11;
+    user-select: none;
+  }
+
+  @media (max-width: 767px) {
+    .lapisan-kiri {
+      top: 90px;
+      left: -48px;
+      opacity: 0.35;
+    }
+
+    .lapisan-kanan {
+      right: -48px;
+      bottom: 88px;
+      opacity: 0.35;
+    }
+  }
+</style>
