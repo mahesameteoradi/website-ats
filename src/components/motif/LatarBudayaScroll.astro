@@ -1,48 +1,88 @@
 <div class="latar-budaya-scroll" data-latar-scroll aria-hidden="true">
-  <!-- Ornamen kiri atas: ranting sakura & burung bangau origami (tsuru) -->
-  <div class="latar-lapisan lapisan-kiri" data-parallax-lapisan="0.06">
-    <svg width="160" height="220" viewBox="0 0 160 220" fill="none">
-      <path
-        d="M-10 30 Q45 48 88 18 M32 36 Q55 72 95 82"
-        stroke="var(--teal-800)"
-        stroke-width="2.2"
-        stroke-linecap="round"
-        opacity="0.22"
-      />
-      <circle cx="88" cy="18" r="7" fill="var(--sakura-300)" opacity="0.45" />
-      <circle cx="62" cy="36" r="5" fill="var(--sakura-700)" opacity="0.28" />
-      <circle cx="95" cy="82" r="6" fill="var(--sakura-300)" opacity="0.45" />
-      <!-- Bangau kertas (Tsuru) -->
-      <path
-        d="M52 138 L78 122 L92 146 L70 156 Z M78 122 L106 106 L92 146 Z M52 138 L34 128 L58 148 Z"
-        fill="var(--sakura-300)"
-        stroke="var(--teal-800)"
-        stroke-width="1.2"
-        opacity="0.32"
-      />
+  <!-- Lapisan 1 (Kiri Atas): Boneka Daruma Merah & Ranting Sakura -->
+  <div class="latar-lapisan lapisan-kiri-atas" data-parallax-lapisan="0.08">
+    <svg width="130" height="150" viewBox="0 0 130 150" fill="none">
+      <!-- Ranting sakura -->
+      <path d="M-10 24 Q40 38 78 14" stroke="var(--teal-800)" stroke-width="2" stroke-linecap="round" opacity="0.25" />
+      <circle cx="78" cy="14" r="6" fill="var(--sakura-300)" opacity="0.65" />
+      <circle cx="48" cy="28" r="4.5" fill="var(--sakura-700)" opacity="0.35" />
+
+      <!-- Patung Daruma Merah -->
+      <g opacity="0.42">
+        <ellipse cx="62" cy="96" rx="38" ry="42" fill="var(--aka)" />
+        <ellipse cx="62" cy="128" rx="30" ry="10" fill="var(--teal-900)" opacity="0.2" />
+        <!-- Wajah Daruma -->
+        <ellipse cx="62" cy="82" rx="23" ry="16" fill="var(--washi)" />
+        <!-- Alis & kumis emas/gelap -->
+        <path d="M44 74 Q52 68 58 74 M66 74 Q72 68 80 74" stroke="var(--teal-900)" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="52" cy="82" r="3.5" fill="var(--teal-900)" />
+        <circle cx="72" cy="82" r="3.5" fill="var(--washi)" stroke="var(--teal-900)" stroke-width="1.5" />
+        <path d="M50 91 Q62 96 74 91" stroke="var(--teal-900)" stroke-width="2" stroke-linecap="round" />
+        <!-- Garis emas perut Daruma -->
+        <path d="M42 110 Q62 118 82 110" stroke="var(--emas)" stroke-width="2" stroke-linecap="round" />
+        <text x="62" y="128" text-anchor="middle" fill="var(--emas)" font-size="14" font-weight="700" font-family="var(--font-jp)">福</text>
+      </g>
     </svg>
-    <span class="latar-kanji teks-jp" lang="ja">和敬</span>
+    <span class="latar-kanji teks-jp" lang="ja">七転八起</span>
   </div>
 
-  <!-- Ornamen kanan bawah: kipas uchiwa/sensu & cap motif -->
-  <div class="latar-lapisan lapisan-kanan" data-parallax-lapisan="-0.08">
+  <!-- Lapisan 2 (Kanan Atas): Pagoda Jepang -->
+  <div class="latar-lapisan lapisan-kanan-atas" data-parallax-lapisan="-0.06">
+    <svg width="130" height="170" viewBox="0 0 130 170" fill="none" opacity="0.28">
+      <!-- Puncak Sorin -->
+      <line x1="65" y1="10" x2="65" y2="30" stroke="var(--aka)" stroke-width="3" stroke-linecap="round" />
+      <!-- Atap 1 -->
+      <path d="M40 42 Q65 26 90 42 Z" fill="var(--aka)" />
+      <rect x="52" y="42" width="26" height="16" fill="var(--teal-900)" />
+      <!-- Atap 2 -->
+      <path d="M30 68 Q65 50 100 68 Z" fill="var(--aka)" />
+      <rect x="46" y="68" width="38" height="20" fill="var(--teal-900)" />
+      <!-- Atap 3 -->
+      <path d="M20 100 Q65 80 110 100 Z" fill="var(--aka)" />
+      <rect x="40" y="100" width="50" height="24" fill="var(--teal-900)" />
+      <!-- Dasar -->
+      <rect x="28" y="124" width="74" height="10" rx="3" fill="var(--teal-800)" />
+    </svg>
+  </div>
+
+  <!-- Lapisan 3 (Kiri Bawah): Maneki-Neko (Kucing Keberuntungan) -->
+  <div class="latar-lapisan lapisan-kiri-bawah" data-parallax-lapisan="0.11">
+    <svg width="120" height="140" viewBox="0 0 120 140" fill="none" opacity="0.34">
+      <!-- Telinga -->
+      <path d="M32 48 L26 22 L48 36 Z" fill="var(--washi-elevated)" stroke="var(--teal-800)" stroke-width="2" />
+      <path d="M88 48 L94 22 L72 36 Z" fill="var(--aka)" stroke="var(--teal-800)" stroke-width="2" />
+      <!-- Badan & kepala -->
+      <ellipse cx="60" cy="86" rx="34" ry="38" fill="var(--washi-elevated)" stroke="var(--teal-800)" stroke-width="2" />
+      <circle cx="60" cy="54" r="28" fill="var(--washi-elevated)" stroke="var(--teal-800)" stroke-width="2" />
+      <!-- Tangan melambai -->
+      <path d="M28 74 Q16 54 24 38 Q34 36 36 52" fill="var(--washi-elevated)" stroke="var(--teal-800)" stroke-width="2" stroke-linecap="round" />
+      <!-- Kalung merah & lonceng emas -->
+      <path d="M38 74 Q60 82 82 74" stroke="var(--aka)" stroke-width="5" stroke-linecap="round" />
+      <circle cx="60" cy="81" r="5.5" fill="var(--emas)" stroke="var(--teal-900)" stroke-width="1.2" />
+      <!-- Mata & kumis -->
+      <path d="M46 52 Q50 47 54 52 M66 52 Q70 47 74 52" stroke="var(--teal-900)" stroke-width="2" stroke-linecap="round" />
+      <circle cx="60" cy="58" r="2.5" fill="var(--aka)" />
+      <!-- Koin koban emas -->
+      <ellipse cx="60" cy="105" rx="10" ry="13" fill="var(--emas)" opacity="0.85" />
+    </svg>
+  </div>
+
+  <!-- Lapisan 4 (Kanan Bawah): Kipas Sensu & Torii Merah -->
+  <div class="latar-lapisan lapisan-kanan-bawah" data-parallax-lapisan="-0.09">
     <span class="latar-kanji teks-jp" lang="ja">旅心</span>
-    <svg width="170" height="170" viewBox="0 0 170 170" fill="none">
+    <svg width="160" height="160" viewBox="0 0 160 160" fill="none" opacity="0.34">
       <!-- Kipas lipat Jepang (Sensu) -->
       <path
-        d="M85 135 L25 65 A85 85 0 0 1 145 65 Z"
-        fill="var(--teal-600)"
-        opacity="0.1"
+        d="M80 120 L24 56 A76 76 0 0 1 136 56 Z"
+        fill="var(--sakura-300)"
+        opacity="0.35"
         stroke="var(--teal-800)"
-        stroke-width="1.4"
+        stroke-width="1.5"
       />
-      <path
-        d="M85 135 L48 53 M85 135 L85 45 M85 135 L122 53"
-        stroke="var(--teal-800)"
-        stroke-width="1"
-        opacity="0.18"
-      />
-      <circle cx="85" cy="135" r="5" fill="var(--emas)" opacity="0.35" />
+      <path d="M80 120 L48 44 M80 120 L80 38 M80 120 L112 44" stroke="var(--teal-800)" stroke-width="1" opacity="0.4" />
+      <!-- Gerbang Torii merah kecil -->
+      <path d="M44 128 Q80 134 116 128" stroke="var(--aka)" stroke-width="5" stroke-linecap="round" />
+      <path d="M52 138 H108 M62 130 V156 M98 130 V156" stroke="var(--aka)" stroke-width="4.5" stroke-linecap="round" />
     </svg>
   </div>
 </div>
@@ -65,7 +105,7 @@
       const y = window.scrollY || 0;
       lapisans.forEach((el) => {
         const faktor = Number(el.getAttribute('data-parallax-lapisan') || '0');
-        const geserY = Math.max(-90, Math.min(90, y * faktor));
+        const geserY = Math.max(-110, Math.min(110, y * faktor));
         el.style.transform = `translate3d(0, ${geserY.toFixed(1)}px, 0)`;
       });
     };
@@ -97,43 +137,59 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-1);
     will-change: transform;
   }
 
-  .lapisan-kiri {
-    top: 110px;
-    left: -18px;
-    opacity: 0.55;
+  .lapisan-kiri-atas {
+    top: 96px;
+    left: 6px;
   }
 
-  .lapisan-kanan {
-    right: -18px;
+  .lapisan-kanan-atas {
+    top: 120px;
+    right: 8px;
+  }
+
+  .lapisan-kiri-bawah {
     bottom: 90px;
-    opacity: 0.55;
+    left: 10px;
+  }
+
+  .lapisan-kanan-bawah {
+    bottom: 72px;
+    right: 6px;
   }
 
   .latar-kanji {
     writing-mode: vertical-rl;
-    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    font-size: clamp(1.25rem, 2.2vw, 2rem);
     font-weight: 700;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.18em;
     color: var(--teal-800);
-    opacity: 0.11;
+    opacity: 0.13;
     user-select: none;
   }
 
   @media (max-width: 767px) {
-    .lapisan-kiri {
-      top: 90px;
-      left: -48px;
-      opacity: 0.35;
+    .lapisan-kiri-atas {
+      top: 84px;
+      left: -28px;
+      opacity: 0.65;
     }
 
-    .lapisan-kanan {
-      right: -48px;
-      bottom: 88px;
-      opacity: 0.35;
+    .lapisan-kanan-atas {
+      display: none;
+    }
+
+    .lapisan-kiri-bawah {
+      display: none;
+    }
+
+    .lapisan-kanan-bawah {
+      bottom: 84px;
+      right: -28px;
+      opacity: 0.65;
     }
   }
 </style>
