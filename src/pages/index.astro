@@ -10,6 +10,7 @@ import KartuBerita from '../components/KartuBerita.astro';
 import MusimJepang from '../components/MusimJepang.astro';
 import PilarOmotenashi from '../components/PilarOmotenashi.astro';
 import KutipanBeranda from '../components/KutipanBeranda.astro';
+import PembatasOmbak from '../components/motif/PembatasOmbak.astro';
 import PembatasTorii from '../components/PembatasTorii.astro';
 
 import beranda from '../data/beranda.json';
@@ -54,6 +55,8 @@ const contohKata = kata.item[0];
     subjudul={beranda.musimJepang.subjudul}
     daftar={beranda.musimJepang.daftar}
   />
+
+  <PembatasOmbak varian="ombak" />
 
   <PilarOmotenashi
     lencana={beranda.pilarOmotenashi.lencana}
@@ -158,6 +161,8 @@ const contohKata = kata.item[0];
     judul={beranda.kutipan.judul}
     daftar={beranda.kutipan.daftar}
   />
+
+  <PembatasOmbak varian="matsuri" />
 
   <!-- Cuplikan Kuis & Kartu Kata -->
   <section class="bagian bagian-lembut" aria-labelledby="judul-interaktif-beranda">

@@ -245,25 +245,27 @@ const kataJudul = judul.split(' ');
   .hero-kelopak {
     position: absolute;
     inset: 0;
+    z-index: 1;
     pointer-events: none;
     overflow: hidden;
   }
 
   .kelopak {
     position: absolute;
-    top: -24px;
+    top: -28px;
     left: var(--x);
-    width: 13px;
-    height: 17px;
-    border-radius: 75% 25% 75% 25%;
-    background: linear-gradient(135deg, #fde7ec, var(--sakura-300));
-    opacity: 0.85;
+    width: 15px;
+    height: 19px;
+    border-radius: 80% 20% 70% 30%;
+    background: linear-gradient(135deg, #f9cdd7, #d96b86);
+    box-shadow: 0 2px 6px rgba(184, 64, 92, 0.18);
+    opacity: 0.9;
     animation: kelopakJatuh var(--durasi) linear var(--delay) infinite;
   }
 
   .kelopak-besar {
-    width: 16px;
-    height: 20px;
+    width: 19px;
+    height: 24px;
   }
 
   .kelopak-desktop {
@@ -288,17 +290,17 @@ const kataJudul = judul.split(' ');
       transform: translate3d(0, -10px, 0) rotate(0deg);
       opacity: 0;
     }
-    12% {
-      opacity: 0.88;
+    10% {
+      opacity: 0.92;
     }
     50% {
-      transform: translate3d(26px, 240px, 0) rotate(130deg);
+      transform: translate3d(34px, 320px, 0) rotate(140deg);
     }
-    85% {
-      opacity: 0.78;
+    88% {
+      opacity: 0.85;
     }
     100% {
-      transform: translate3d(-12px, 500px, 0) rotate(260deg);
+      transform: translate3d(-16px, 680px, 0) rotate(280deg);
       opacity: 0;
     }
   }
