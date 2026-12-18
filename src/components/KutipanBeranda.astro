@@ -1,0 +1,226 @@
+---
+import MotifAsanoha from './motif/MotifAsanoha.astro';
+import MotifEnso from './motif/MotifEnso.astro';
+
+interface KutipanItem {
+  nama: string;
+  peran: string;
+  kanji: string;
+  artiKanji: string;
+  teks: string;
+}
+
+interface Props {
+  lencana: string;
+  judul: string;
+  daftar: KutipanItem[];
+}
+
+const { lencana, judul, daftar } = Astro.props;
+---
+
+<section class="bagian kutipan-bagian" data-kutipan aria-labelledby="judul-kutipan">
+  <div class="kutipan-pola" aria-hidden="true">
+    <MotifAsanoha idPola="asanoha-kutipan" warna="var(--teal-800)" opasitas={0.05} />
+  </div>
+
+  <div class="wadah kutipan-wadah">
+    <div class="kutipan-kepala" data-reveal>
+      <div>
+        <span class="lencana-contoh">{lencana}</span>
+        <h2 id="judul-kutipan">{judul}</h2>
+      </div>
+      <div class="kutipan-kontrol">
+        <button type="button" class="tombol tombol-garis" data-kutipan-prev aria-label="Kisah sebelumnya">
+          &larr;
+        </button>
+        <button type="button" class="tombol tombol-garis" data-kutipan-next aria-label="Kisah berikutnya">
+          &rarr;
+        </button>
+      </div>
+    </div>
+
+    <div class="kutipan-panggung">
+      {
+        daftar.map((item, idx) => (
+          <blockquote
+            class="kutipan-kartu"
+            hidden={idx !== 0}
+            data-kutipan-slide={idx}
+          >
+            <div class="kutipan-enso" aria-hidden="true">
+              <MotifEnso ukuran={64} warna="var(--sakura-300)" />
+              <span class="kutipan-kanji teks-jp" lang="ja">{item.kanji}</span>
+            </div>
+            <p class="kutipan-teks">“{item.teks}”</p>
+            <footer class="kutipan-penulis">
+              <strong>{item.nama}</strong>
+              <span>{item.peran} • {item.kanji} ({item.artiKanji})</span>
+            </footer>
+          </blockquote>
+        ))
+      }
+    </div>
+
+    <div class="kutipan-titik" role="tablist" aria-label="Pilih kisah">
+      {
+        daftar.map((item, idx) => (
+          <button
+            type="button"
+            class={`titik ${idx === 0 ? 'aktif' : ''}`}
+            data-kutipan-titik={idx}
+            aria-label={`Tampilkan kisah ${item.nama}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const wadah = document.querySelector('[data-kutipan]');
+    if (!wadah) return;
+
+    const slides = Array.from(wadah.querySelectorAll('[data-kutipan-slide]'));
+    const titiks = Array.from(wadah.querySelectorAll('[data-kutipan-titik]'));
+    const btnPrev = wadah.querySelector('[data-kutipan-prev]');
+    const btnNext = wadah.querySelector('[data-kutipan-next]');
+
+    if (slides.length === 0) return;
+
+    let indeks = 0;
+    const tampilkan = (idx) => {
+      indeks = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        s.hidden = i !== indeks;
+      });
+      titiks.forEach((t, i) => {
+        const aktif = i === indeks;
+        t.classList.toggle('aktif', aktif);
+        t.setAttribute('aria-selected', aktif ? 'true' : 'false');
+      });
+    };
+
+    btnPrev?.addEventListener('click', () => tampilkan(indeks - 1));
+    btnNext?.addEventListener('click', () => tampilkan(indeks + 1));
+    titiks.forEach((t, idx) => t.addEventListener('click', () => tampilkan(idx)));
+  })();
+</script>
+
+<style>
+  .kutipan-bagian {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--washi);
+  }
+
+  .kutipan-pola {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .kutipan-wadah {
+    position: relative;
+    max-width: 880px;
+  }
+
+  .kutipan-kepala {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .kutipan-kepala h2 {
+    margin: var(--space-3) 0 0;
+  }
+
+  .kutipan-kontrol {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .kutipan-kartu {
+    margin: 0;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background-color: var(--washi-elevated);
+    border: 1.5px solid var(--border-soft);
+    box-shadow: var(--shadow-card);
+    animation: panelMasuk 360ms var(--ease-smooth);
+  }
+
+  @media (min-width: 768px) {
+    .kutipan-kartu {
+      padding: var(--space-8);
+    }
+  }
+
+  .kutipan-enso {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: var(--space-4);
+  }
+
+  .kutipan-enso :global(svg) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .kutipan-kanji {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--teal-900);
+  }
+
+  .kutipan-teks {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--teal-900);
+    margin-bottom: var(--space-4);
+  }
+
+  .kutipan-penulis {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .kutipan-penulis strong {
+    color: var(--sakura-800);
+  }
+
+  .kutipan-titik {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .titik {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background-color: var(--border-strong);
+    cursor: pointer;
+    transition: transform var(--duration-fast) var(--ease-smooth), background-color var(--duration-fast);
+  }
+
+  .titik.aktif {
+    background-color: var(--sakura-700);
+    transform: scale(1.25);
+  }
+</style>

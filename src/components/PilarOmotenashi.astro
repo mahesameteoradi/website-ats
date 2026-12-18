@@ -1,0 +1,190 @@
+---
+import MotifHanko from './motif/MotifHanko.astro';
+
+interface PilarItem {
+  kanji: string;
+  romaji: string;
+  judul: string;
+  ringkas: string;
+  detail: string;
+}
+
+interface Props {
+  lencana: string;
+  judul: string;
+  subjudul: string;
+  daftar: PilarItem[];
+}
+
+const { lencana, judul, subjudul, daftar } = Astro.props;
+---
+
+<section class="bagian omotenashi-bagian" data-omotenashi aria-labelledby="judul-omotenashi">
+  <div class="wadah">
+    <div class="omotenashi-kepala" data-reveal>
+      <span class="lencana-contoh">{lencana}</span>
+      <h2 id="judul-omotenashi">{judul}</h2>
+      <p class="omotenashi-subjudul">{subjudul}</p>
+    </div>
+
+    <div class="omotenashi-grid">
+      {
+        daftar.map((item, idx) => (
+          <article class="omotenashi-kartu" data-reveal style={`--delay: ${idx * 65}ms;`}>
+            <div class="omotenashi-atas">
+              <MotifHanko kanji={item.kanji} arti={item.romaji} bentuk="bulat" />
+              <span class="omotenashi-romaji">{item.romaji}</span>
+            </div>
+            <h3>{item.judul}</h3>
+            <p class="omotenashi-ringkas">{item.ringkas}</p>
+
+            <button
+              type="button"
+              class="omotenashi-tombol"
+              aria-expanded="false"
+              aria-controls={`omotenashi-detail-${idx}`}
+              data-omotenashi-btn
+            >
+              <span>Lihat penerapan di kelas</span>
+              <span class="omotenashi-ikon" aria-hidden="true">+</span>
+            </button>
+
+            <div id={`omotenashi-detail-${idx}`} class="omotenashi-detail" hidden>
+              <p>{item.detail}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const wadah = document.querySelector('[data-omotenashi]');
+    if (!wadah) return;
+
+    wadah.querySelectorAll('[data-omotenashi-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const terbuka = btn.getAttribute('aria-expanded') === 'true';
+        const targetId = btn.getAttribute('aria-controls');
+        const panel = targetId ? document.getElementById(targetId) : null;
+        btn.setAttribute('aria-expanded', terbuka ? 'false' : 'true');
+        if (panel) panel.hidden = terbuka;
+      });
+    });
+  })();
+</script>
+
+<style>
+  .omotenashi-bagian {
+    background-color: var(--teal-100);
+  }
+
+  .omotenashi-kepala {
+    max-width: 680px;
+    margin-bottom: var(--space-8);
+  }
+
+  .omotenashi-kepala h2 {
+    margin-top: var(--space-3);
+  }
+
+  .omotenashi-subjudul {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .omotenashi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .omotenashi-kartu {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background-color: var(--washi-elevated);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-soft);
+    transition: transform var(--duration-fast) var(--ease-smooth), box-shadow var(--duration-fast);
+  }
+
+  .omotenashi-kartu:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .omotenashi-atas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+  }
+
+  .omotenashi-romaji {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sakura-800);
+  }
+
+  .omotenashi-kartu h3 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2);
+  }
+
+  .omotenashi-ringkas {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .omotenashi-tombol {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background-color: var(--washi);
+    color: var(--teal-900);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .omotenashi-tombol[aria-expanded='true'] {
+    background-color: var(--teal-800);
+    border-color: var(--teal-800);
+    color: var(--washi);
+  }
+
+  .omotenashi-tombol[aria-expanded='true'] .omotenashi-ikon {
+    transform: rotate(45deg);
+  }
+
+  .omotenashi-ikon {
+    font-size: 1rem;
+    transition: transform var(--duration-fast) var(--ease-smooth);
+  }
+
+  .omotenashi-detail {
+    margin-top: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--sakura-100);
+    color: var(--teal-900);
+    font-size: var(--text-xs);
+  }
+
+  .omotenashi-detail p {
+    margin: 0;
+  }
+</style>

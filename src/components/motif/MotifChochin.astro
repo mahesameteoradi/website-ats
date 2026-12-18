@@ -1,0 +1,65 @@
+---
+interface Props {
+  kanji?: string;
+  warna?: string;
+  ukuran?: number;
+  kelas?: string;
+}
+
+const { kanji = '祭', warna = 'var(--aka)', ukuran = 44, kelas = '' } = Astro.props;
+---
+
+<svg
+  width={ukuran}
+  height={Math.round(ukuran * 1.5)}
+  viewBox="0 0 48 72"
+  fill="none"
+  class={`chochin-svg ${kelas}`}
+  aria-hidden="true"
+>
+  <line x1="24" y1="0" x2="24" y2="10" stroke="var(--teal-900)" stroke-width="2" />
+  <rect x="16" y="10" width="16" height="4" rx="2" fill="var(--teal-900)" />
+  <ellipse cx="24" cy="34" rx="16" ry="20" fill={warna} opacity="0.9" />
+  <path
+    d="M10 26c9 2 19 2 28 0M9 34c10 2 20 2 30 0M10 42c9 2 19 2 28 0"
+    stroke="var(--washi)"
+    stroke-width="1"
+    opacity="0.55"
+  />
+  <rect x="16" y="54" width="16" height="4" rx="2" fill="var(--teal-900)" />
+  <path d="M24 58v10" stroke="var(--emas)" stroke-width="2.5" stroke-linecap="round" />
+  <text
+    x="24"
+    y="39"
+    text-anchor="middle"
+    fill="var(--washi)"
+    font-size="14"
+    font-weight="700"
+    font-family="var(--font-jp)"
+  >
+    {kanji}
+  </text>
+</svg>
+
+<style>
+  .chochin-svg {
+    transform-origin: top center;
+    animation: ayunLampion 4.2s ease-in-out infinite;
+  }
+
+  @keyframes ayunLampion {
+    0%,
+    100% {
+      transform: rotate(-3deg);
+    }
+    50% {
+      transform: rotate(3deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chochin-svg {
+      animation: none;
+    }
+  }
+</style>

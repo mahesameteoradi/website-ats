@@ -1,0 +1,71 @@
+{
+  "judul": "Kuis: Kamu Cocok Jadi Apa di Pariwisata Jepang?",
+  "subjudul": "Jawab 5 pertanyaan singkat ini untuk melihat peran yang paling sesuai dengan gaya kerjamu.",
+  "pertanyaan": [
+    {
+      "id": "q1",
+      "teks": "Saat menyambut teman atau tamu baru, apa yang paling kamu perhatikan?",
+      "opsi": [
+        { "teks": "Memastikan mereka merasa nyaman dan kebutuhannya terpenuhi", "skor": "hotel" },
+        { "teks": "Bercerita tentang tempat menarik dan sejarah di sekitar", "skor": "pemandu" },
+        { "teks": "Mengatur suasana agar rapi, cepat, dan tertata", "skor": "kuliner" }
+      ]
+    },
+    {
+      "id": "q2",
+      "teks": "Aktivitas belajar mana yang paling kamu nikmati?",
+      "opsi": [
+        { "teks": "Latihan percakapan sopan dan melayani pertanyaan tamu", "skor": "hotel" },
+        { "teks": "Mengenal budaya lokal, peta rute, dan cerita destinasi", "skor": "pemandu" },
+        { "teks": "Praktik kerja tim yang cekatan dan penuh ketelitian", "skor": "kuliner" }
+      ]
+    },
+    {
+      "id": "q3",
+      "teks": "Ketika menghadapi situasi ramai dan mendadak, sikapmu biasanya...",
+      "opsi": [
+        { "teks": "Tetap tenang, tersenyum, dan mendengarkan dengan sabar", "skor": "hotel" },
+        { "teks": "Mencari alternatif rencana terbaik dan menjelaskannya dengan jelas", "skor": "pemandu" },
+        { "teks": "Fokus menyelesaikan tugas satu per satu dengan cepat", "skor": "kuliner" }
+      ]
+    },
+    {
+      "id": "q4",
+      "teks": "Bagian mana dari budaya Jepang yang paling menarik bagimu?",
+      "opsi": [
+        { "teks": "Keramahan omotenashi di penginapan tradisional dan hotel", "skor": "hotel" },
+        { "teks": "Keindahan kota bersejarah, kuil, dan transportasi kereta", "skor": "pemandu" },
+        { "teks": "Etos kerja teliti di restoran dan kafe Jepang", "skor": "kuliner" }
+      ]
+    },
+    {
+      "id": "q5",
+      "teks": "Lingkungan kerja impianmu di Jepang nanti adalah...",
+      "opsi": [
+        { "teks": "Lobi hotel atau ryokan yang hangat dan tertib", "skor": "hotel" },
+        { "teks": "Pusat informasi wisata atau mendampingi rombongan wisata", "skor": "pemandu" },
+        { "teks": "Restoran atau layanan kuliner dengan kerja tim yang solid", "skor": "kuliner" }
+      ]
+    }
+  ],
+  "hasil": {
+    "hotel": {
+      "judul": "Spesialis Layanan Hotel & Ryokan",
+      "kanji": "宿",
+      "artiKanji": "Penginapan",
+      "deskripsi": "Kamu punya kepekaan tinggi terhadap kenyamanan orang lain. Pembawaanmu yang tenang dan ramah sangat cocok untuk peran resepsionis atau layanan tamu di hotel Jepang."
+    },
+    "pemandu": {
+      "judul": "Pemandu & Informasi Wisata",
+      "kanji": "旅",
+      "artiKanji": "Perjalanan",
+      "deskripsi": "Kamu suka berbagi cerita, komunikatif, dan sigap mencari solusi. Peran di pusat informasi wisata atau pendamping perjalanan sangat pas untukmu."
+    },
+    "kuliner": {
+      "judul": "Layanan Kuliner & Restoran Jepang",
+      "kanji": "食",
+      "artiKanji": "Kuliner",
+      "deskripsi": "Kamu cekatan, teliti, dan senang bekerja dalam ritme tim yang teratur. Industri restoran dan layanan makanan di Jepang membutuhkan ketelitian seperti milikmu."
+    }
+  }
+}

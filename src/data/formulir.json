@@ -1,0 +1,76 @@
+{
+  "slug": "pendaftaran",
+  "judul": "Pendaftaran Calon Siswa",
+  "deskripsi": "Isi data dengan benar, tim kami akan menghubungimu.",
+  "kolom": [
+    {
+      "kunci": "nama_lengkap",
+      "label": "Nama lengkap",
+      "tipe": "text",
+      "wajib": true,
+      "placeholder": "Contoh: Budi Santoso",
+      "bantuan": "Tuliskan nama sesuai kartu identitas.",
+      "panjang_maks": 100,
+      "opsi": null,
+      "bagian": "Data Diri"
+    },
+    {
+      "kunci": "tanggal_lahir",
+      "label": "Tanggal lahir",
+      "tipe": "date",
+      "wajib": true,
+      "bagian": "Data Diri"
+    },
+    {
+      "kunci": "nomor_hp",
+      "label": "Nomor HP (WhatsApp)",
+      "tipe": "tel",
+      "wajib": true,
+      "placeholder": "Contoh: 081234567890",
+      "bantuan": "Gunakan nomor aktif yang dapat dihubungi.",
+      "bagian": "Kontak & Alamat"
+    },
+    {
+      "kunci": "email",
+      "label": "Email",
+      "tipe": "email",
+      "wajib": false,
+      "placeholder": "Contoh: nama@email.com",
+      "bagian": "Kontak & Alamat"
+    },
+    {
+      "kunci": "alamat",
+      "label": "Alamat",
+      "tipe": "textarea",
+      "wajib": true,
+      "placeholder": "Tuliskan alamat domisili saat ini",
+      "panjang_maks": 300,
+      "bagian": "Kontak & Alamat"
+    },
+    {
+      "kunci": "asal_sekolah",
+      "label": "Asal sekolah",
+      "tipe": "text",
+      "wajib": true,
+      "placeholder": "Nama SMA/SMK/MA atau perguruan tinggi",
+      "bagian": "Pendidikan & Program"
+    },
+    {
+      "kunci": "program",
+      "label": "Program",
+      "tipe": "select",
+      "wajib": true,
+      "opsi": ["Tokyo Class"],
+      "bagian": "Pendidikan & Program"
+    },
+    {
+      "kunci": "pertanyaan",
+      "label": "Pertanyaan (opsional)",
+      "tipe": "textarea",
+      "wajib": false,
+      "placeholder": "Tulis pertanyaan seputar jadwal atau program jika ada",
+      "panjang_maks": 500,
+      "bagian": "Pendidikan & Program"
+    }
+  ]
+}

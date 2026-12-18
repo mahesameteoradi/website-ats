@@ -1,0 +1,84 @@
+:root {
+  /* Palet warna utama: Fajar (Akatsuki) */
+  --teal-900: #06282d;
+  --teal-800: #0b3b42;
+  --teal-600: #0b6665;
+  --teal-100: #eaf3f3;
+
+  --sakura-300: #f4b6c2;
+  --sakura-100: #fde7ec;
+  --sakura-700: #b8405c;
+  --sakura-800: #8a2f46;
+
+  --washi: #fbf6ee;
+  --washi-elevated: #fffdf9;
+  --sumi: #1b1b1f;
+  --sumi-muted: #4a5256;
+  --aka: #c8302f;
+  --emas: #c9a24b;
+
+  /* Semantik */
+  --bg-page: var(--washi);
+  --bg-surface: var(--washi-elevated);
+  --bg-surface-alt: var(--teal-100);
+  --text-main: var(--sumi);
+  --text-heading: var(--teal-900);
+  --text-muted: var(--sumi-muted);
+  --border-soft: rgba(11, 59, 66, 0.14);
+  --border-strong: rgba(11, 59, 66, 0.28);
+
+  /* Tipografi */
+  --font-display: 'Shippori Mincho B1', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-jp: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.375rem, 1.22rem + 0.75vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.45rem + 1.4vw, 2.375rem);
+  --text-3xl: clamp(2.125rem, 1.65rem + 2.2vw, 3.25rem);
+
+  /* Skala spasi: 4/8/12/16/24/32/48/64/96 */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Bentuk & bayangan */
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 9999px;
+
+  --shadow-soft: 0 4px 16px rgba(6, 40, 45, 0.06), 0 1px 3px rgba(6, 40, 45, 0.04);
+  --shadow-card: 0 10px 30px rgba(6, 40, 45, 0.08), 0 2px 8px rgba(6, 40, 45, 0.04);
+  --shadow-float: 0 14px 36px rgba(6, 40, 45, 0.16), 0 4px 12px rgba(6, 40, 45, 0.08);
+
+  /* Tata letak & transisi */
+  --container-max: 1160px;
+  --gutter: 16px;
+  --header-height: 76px;
+  --ease-smooth: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 220ms;
+  --duration-base: 380ms;
+  --duration-slow: 620ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 32px;
+  }
+}

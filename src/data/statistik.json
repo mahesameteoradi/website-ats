@@ -1,0 +1,33 @@
+{
+  "catatan": "Data resmi kapasitas dan jadwal kelas ATS (sebagian metrik mitra masih contoh).",
+  "item": [
+    {
+      "nilai": 20,
+      "akhiran": " Siswa",
+      "label": "Kapasitas Maksimal per Kelas",
+      "kanji": "和",
+      "arti": "Harmoni"
+    },
+    {
+      "nilai": 5,
+      "akhiran": " Hari",
+      "label": "Jadwal Belajar Aktif (Senin–Jumat)",
+      "kanji": "学",
+      "arti": "Belajar"
+    },
+    {
+      "nilai": 1,
+      "akhiran": " Angkatan",
+      "label": "Angkatan Berjalan Saat Ini",
+      "kanji": "道",
+      "arti": "Jalan"
+    },
+    {
+      "nilai": 100,
+      "akhiran": "%",
+      "label": "Fokus Praktik & Etika Kerja (Contoh)",
+      "kanji": "心",
+      "arti": "Hati"
+    }
+  ]
+}

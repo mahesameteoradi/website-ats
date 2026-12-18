@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import profil from '../data/profil.json';
+import MotifTorii from '../components/motif/MotifTorii.astro';
+---
+
+<Base judul="Kontak" halamanAktif="/kontak">
+  <section class="bagian halaman-kepala">
+    <div class="wadah">
+      <span class="lencana-contoh">LPKS Akatsuki Tourism School</span>
+      <h1>Kontak &amp; Lokasi</h1>
+      <p class="subjudul">Hubungi tim kami untuk konsultasi pendaftaran dan informasi program.</p>
+    </div>
+  </section>
+
+  <section class="bagian">
+    <div class="wadah kontak-grid">
+      <article class="kartu-kontak">
+        <h2>Alamat &amp; Jam Layanan</h2>
+        <dl class="daftar-kontak">
+          <div>
+            <dt>Alamat Sekolah</dt>
+            <dd>{profil.kontak.alamat}</dd>
+          </div>
+          <div>
+            <dt>Jam Layanan</dt>
+            <dd>{profil.kontak.jamLayanan}</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd>{profil.kontak.email}</dd>
+          </div>
+          <div>
+            <dt>WhatsApp</dt>
+            <dd>{profil.kontak.whatsappTampil}</dd>
+          </div>
+        </dl>
+
+        <a
+          href={`https://wa.me/${profil.kontak.whatsappNomor}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tombol tombol-utama"
+        >
+          Hubungi via WhatsApp
+        </a>
+      </article>
+
+      <aside class="peta-placeholder" aria-label="Placeholder peta lokasi sekolah">
+        <MotifTorii lebar={84} warna="var(--teal-800)" />
+        <h3>Peta Lokasi Sekolah</h3>
+        <p>[PETA MENYUSUL — Placeholder lokal tanpa layanan peta eksternal di tahap UI]</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .halaman-kepala {
+    background: linear-gradient(180deg, var(--teal-100), var(--washi));
+  }
+  .halaman-kepala h1 {
+    margin-top: var(--space-3);
+  }
+  .subjudul {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .kontak-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  @media (min-width: 768px) {
+    .kontak-grid {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+  .kartu-kontak {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background-color: var(--washi-elevated);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-soft);
+  }
+  .daftar-kontak {
+    margin: 0 0 var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .daftar-kontak dt {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sakura-800);
+  }
+  .daftar-kontak dd {
+    margin: var(--space-1) 0 0;
+    color: var(--teal-900);
+  }
+  .peta-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--teal-100), var(--sakura-100));
+    border: 1.5px dashed var(--border-strong);
+  }
+  .peta-placeholder h3 {
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-2);
+  }
+  .peta-placeholder p {
+    margin: 0;
+    max-width: 34ch;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+</style>

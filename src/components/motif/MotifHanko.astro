@@ -1,0 +1,43 @@
+---
+interface Props {
+  kanji?: string;
+  arti?: string;
+  bentuk?: 'bulat' | 'persegi';
+  kelas?: string;
+}
+
+const { kanji = '新', arti = 'Baru', bentuk = 'persegi', kelas = '' } = Astro.props;
+---
+
+<span
+  class={`hanko hanko-${bentuk} ${kelas}`}
+  title={`${kanji} (${arti})`}
+  aria-label={`Cap ${kanji}: ${arti}`}
+>
+  <span lang="ja" class="teks-jp">{kanji}</span>
+</span>
+
+<style>
+  .hanko {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 2px solid var(--aka);
+    color: var(--aka);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1;
+    user-select: none;
+    transform: rotate(-4deg);
+  }
+
+  .hanko-persegi {
+    border-radius: 6px;
+  }
+
+  .hanko-bulat {
+    border-radius: 9999px;
+  }
+</style>

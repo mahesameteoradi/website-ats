@@ -1,0 +1,272 @@
+---
+import kata from '../data/kata.json';
+---
+
+<div class="kata-komponen" data-kata-komponen>
+  <div class="kata-kontrol">
+    <p class="kata-progres" data-kata-progres aria-live="polite">
+      0 dari {kata.item.length} frasa sudah hafal
+    </p>
+    <div class="kata-aksi-atas">
+      <button type="button" class="tombol tombol-garis" data-kata-acak>
+        Acak Urutan
+      </button>
+      <button type="button" class="tombol tombol-garis" data-kata-reset>
+        Reset Hafalan
+      </button>
+    </div>
+  </div>
+
+  <div class="kata-grid" data-kata-grid>
+    {
+      kata.item.map((item) => (
+        <article class="kata-item" data-kata-item={item.id}>
+          <button
+            type="button"
+            class="kata-balik"
+            aria-pressed="false"
+            aria-label={`Balik kartu ${item.romaji}`}
+            data-kata-balik
+          >
+            <span class="kata-sisi kata-depan">
+              <span class="lencana-contoh">{item.kategori}</span>
+              <span class="kata-jp teks-jp" lang="ja">{item.kanji}</span>
+              <span class="kata-petunjuk">Ketuk untuk lihat romaji &amp; arti</span>
+            </span>
+
+            <span class="kata-sisi kata-belakang">
+              <span class="kata-romaji">{item.romaji}</span>
+              <span class="kata-arti">{item.arti}</span>
+              <span class="kata-petunjuk">Ketuk untuk kembali</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="tombol-hafal"
+            aria-pressed="false"
+            data-tombol-hafal={item.id}
+          >
+            Tandai Sudah Hafal
+          </button>
+        </article>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  (() => {
+    const wadah = document.querySelector('[data-kata-komponen]');
+    if (!wadah) return;
+
+    const KUNCI_SIMPAN = 'ats_kata_hafal_v1';
+    const grid = wadah.querySelector('[data-kata-grid]');
+    const progresEl = wadah.querySelector('[data-kata-progres]');
+    const btnAcak = wadah.querySelector('[data-kata-acak]');
+    const btnReset = wadah.querySelector('[data-kata-reset]');
+    const itemEls = Array.from(wadah.querySelectorAll('[data-kata-item]'));
+    const total = itemEls.length;
+
+    let daftarHafal = new Set();
+    try {
+      const mentah = window.localStorage.getItem(KUNCI_SIMPAN);
+      if (mentah) {
+        const parsed = JSON.parse(mentah);
+        if (Array.isArray(parsed)) daftarHafal = new Set(parsed);
+      }
+    } catch {
+      daftarHafal = new Set();
+    }
+
+    const simpan = () => {
+      try {
+        window.localStorage.setItem(KUNCI_SIMPAN, JSON.stringify(Array.from(daftarHafal)));
+      } catch {
+        // Abaikan bila storage tidak tersedia
+      }
+    };
+
+    const perbaruiUI = () => {
+      if (progresEl) {
+        progresEl.textContent = `${daftarHafal.size} dari ${total} frasa sudah hafal`;
+      }
+      itemEls.forEach((el) => {
+        const id = el.getAttribute('data-kata-item') || '';
+        const hafal = daftarHafal.has(id);
+        el.classList.toggle('sudah-hafal', hafal);
+        const btn = el.querySelector('[data-tombol-hafal]');
+        if (btn) {
+          btn.setAttribute('aria-pressed', hafal ? 'true' : 'false');
+          btn.textContent = hafal ? 'Sudah Hafal' : 'Tandai Sudah Hafal';
+        }
+      });
+    };
+
+    wadah.querySelectorAll('[data-kata-balik]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const aktif = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', aktif ? 'false' : 'true');
+      });
+    });
+
+    wadah.querySelectorAll('[data-tombol-hafal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-tombol-hafal');
+        if (!id) return;
+        if (daftarHafal.has(id)) daftarHafal.delete(id);
+        else daftarHafal.add(id);
+        simpan();
+        perbaruiUI();
+      });
+    });
+
+    btnAcak?.addEventListener('click', () => {
+      if (!grid) return;
+      const acak = [...itemEls].sort(() => Math.random() - 0.5);
+      acak.forEach((el) => grid.appendChild(el));
+    });
+
+    btnReset?.addEventListener('click', () => {
+      daftarHafal.clear();
+      simpan();
+      perbaruiUI();
+    });
+
+    perbaruiUI();
+  })();
+</script>
+
+<style>
+  .kata-kontrol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  .kata-progres {
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-pill);
+    background-color: var(--sakura-100);
+    color: var(--sakura-800);
+    font-weight: 700;
+    font-size: var(--text-sm);
+  }
+
+  .kata-aksi-atas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .kata-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .kata-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    perspective: 900px;
+  }
+
+  .kata-balik {
+    position: relative;
+    width: 100%;
+    min-height: 200px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 480ms var(--ease-smooth);
+  }
+
+  .kata-balik[aria-pressed='true'] {
+    transform: rotateY(180deg);
+  }
+
+  .kata-sisi {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 1.5px solid var(--border-soft);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .kata-depan {
+    background-color: var(--washi-elevated);
+  }
+
+  .kata-belakang {
+    background-color: var(--teal-900);
+    color: var(--washi);
+    transform: rotateY(180deg);
+  }
+
+  .kata-jp {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--teal-900);
+  }
+
+  .kata-romaji {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    color: var(--sakura-300);
+  }
+
+  .kata-arti {
+    font-size: var(--text-sm);
+    color: var(--washi);
+  }
+
+  .kata-petunjuk {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .kata-belakang .kata-petunjuk {
+    color: var(--teal-100);
+  }
+
+  .tombol-hafal {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background-color: var(--washi-elevated);
+    color: var(--teal-900);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sudah-hafal .tombol-hafal {
+    background-color: var(--teal-800);
+    border-color: var(--teal-800);
+    color: var(--washi);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kata-balik {
+      transition: none;
+    }
+  }
+</style>

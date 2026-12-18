@@ -1,0 +1,110 @@
+---
+import { withBase } from '../config.js';
+import MotifTorii from './motif/MotifTorii.astro';
+import MotifSeigaiha from './motif/MotifSeigaiha.astro';
+import MotifChochin from './motif/MotifChochin.astro';
+
+interface Props {
+  kanji: string;
+  artiKanji: string;
+  judul: string;
+  deskripsi: string;
+  tombol: { label: string; href: string };
+}
+
+const { kanji, artiKanji, judul, deskripsi, tombol } = Astro.props;
+---
+
+<section class="bagian pembatas-torii" data-pembatas-torii>
+  <div class="torii-pola" aria-hidden="true">
+    <MotifSeigaiha idPola="seigaiha-torii" warna="var(--teal-600)" opasitas={0.1} />
+  </div>
+
+  <div class="wadah torii-kotak" data-reveal>
+    <div class="torii-lampion-baris" aria-hidden="true">
+      <MotifChochin kanji="和" warna="var(--aka)" ukuran={32} />
+      <div class="torii-ikon">
+        <MotifTorii lebar={104} warna="var(--teal-800)" />
+      </div>
+      <MotifChochin kanji="旅" warna="var(--teal-800)" ukuran={32} />
+    </div>
+    <span class="lencana-contoh">
+      <span lang="ja" class="teks-jp">{kanji}</span> • {artiKanji}
+    </span>
+    <h2>{judul}</h2>
+    <p>{deskripsi}</p>
+    <a href={withBase(tombol.href)} class="tombol tombol-utama">
+      {tombol.label}
+    </a>
+  </div>
+</section>
+
+<style>
+  .pembatas-torii {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .torii-pola {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .torii-kotak {
+    position: relative;
+    max-width: 760px;
+    text-align: center;
+    padding: var(--space-8) var(--space-6);
+    border-radius: var(--radius-lg);
+    background-color: var(--washi-elevated);
+    border: 1.5px solid var(--border-soft);
+    box-shadow: var(--shadow-card);
+  }
+
+  .torii-lampion-baris {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+    margin-bottom: var(--space-4);
+  }
+
+  .torii-ikon {
+    display: flex;
+    justify-content: center;
+  }
+
+  .torii-pola {
+    position: absolute;
+    inset: -24px;
+    pointer-events: none;
+    animation: gelombangPelan 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes gelombangPelan {
+    from {
+      transform: translateX(-16px);
+    }
+    to {
+      transform: translateX(16px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .torii-pola {
+      animation: none;
+    }
+  }
+
+  .torii-kotak h2 {
+    margin-top: var(--space-3);
+  }
+
+  .torii-kotak p {
+    max-width: 52ch;
+    margin-inline: auto;
+    margin-bottom: var(--space-6);
+    color: var(--text-muted);
+  }
+</style>

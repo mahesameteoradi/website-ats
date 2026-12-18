@@ -1,0 +1,148 @@
+---
+interface Props {
+  tahap: string;
+  kanji: string;
+  artiKanji: string;
+  judul: string;
+  depan: string;
+  belakang: string;
+}
+
+const { tahap, kanji, artiKanji, judul, depan, belakang } = Astro.props;
+---
+
+<div class="kartu-balik-wadah" data-kartu-balik>
+  <button
+    type="button"
+    class="kartu-balik-tombol"
+    aria-pressed="false"
+    aria-label={`Balik kartu ${judul}`}
+  >
+    <span class="kartu-sisi kartu-depan">
+      <span class="kartu-atas">
+        <span class="lencana-contoh">{tahap}</span>
+        <span class="kartu-kanji teks-jp" lang="ja" title={artiKanji}>{kanji}</span>
+      </span>
+      <span class="kartu-judul">{judul}</span>
+      <span class="kartu-teks">{depan}</span>
+      <span class="kartu-petunjuk">Ketuk untuk lihat rincian</span>
+    </span>
+
+    <span class="kartu-sisi kartu-belakang">
+      <span class="kartu-atas">
+        <span class="lencana-contoh">{artiKanji}</span>
+        <span class="kartu-kanji teks-jp" lang="ja">{kanji}</span>
+      </span>
+      <span class="kartu-judul">{judul}</span>
+      <span class="kartu-teks">{belakang}</span>
+      <span class="kartu-petunjuk">Ketuk untuk kembali</span>
+    </span>
+  </button>
+</div>
+
+<style>
+  .kartu-balik-wadah {
+    perspective: 1000px;
+    min-height: 270px;
+  }
+
+  .kartu-balik-tombol {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 270px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 520ms var(--ease-smooth);
+  }
+
+  .kartu-balik-tombol[aria-pressed='true'] {
+    transform: rotateY(180deg);
+  }
+
+  .kartu-sisi {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 1.5px solid var(--border-soft);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .kartu-depan {
+    background-color: var(--washi-elevated);
+    color: var(--sumi);
+  }
+
+  .kartu-belakang {
+    background-color: var(--teal-900);
+    color: var(--washi);
+    transform: rotateY(180deg);
+  }
+
+  .kartu-atas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .kartu-kanji {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--teal-600);
+  }
+
+  .kartu-belakang .kartu-kanji {
+    color: var(--sakura-300);
+  }
+
+  .kartu-judul {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2);
+    color: var(--teal-900);
+  }
+
+  .kartu-belakang .kartu-judul {
+    color: var(--washi);
+  }
+
+  .kartu-teks {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .kartu-belakang .kartu-teks {
+    color: var(--teal-100);
+  }
+
+  .kartu-petunjuk {
+    margin-top: auto;
+    padding-top: var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--sakura-800);
+  }
+
+  .kartu-belakang .kartu-petunjuk {
+    color: var(--sakura-300);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kartu-balik-tombol {
+      transition: none;
+    }
+  }
+</style>

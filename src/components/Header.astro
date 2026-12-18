@@ -1,0 +1,227 @@
+---
+import profil from '../data/profil.json';
+import { withBase } from '../config.js';
+
+interface Props {
+  halamanAktif?: string;
+}
+
+const { halamanAktif = '/' } = Astro.props;
+
+const normalisasi = (path: string) => {
+  if (path === '/') return '/';
+  return path.replace(/\/+$/, '');
+};
+
+const aktifBersih = normalisasi(halamanAktif);
+---
+
+<header class="site-header" data-header>
+  <div class="wadah header-dalam">
+    <a href={withBase('/')} class="merek" aria-label={`${profil.namaSekolah} - Beranda`}>
+      <img
+        src={withBase('/logo-ats.jpg')}
+        alt={`Logo ${profil.namaSekolah}`}
+        width="42"
+        height="42"
+        class="merek-logo"
+        decoding="async"
+      />
+      <span class="merek-teks">
+        <span class="merek-nama">{profil.namaSekolah}</span>
+        <span class="merek-jp teks-jp" lang="ja">{profil.kanjiNama}</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navigasi utama">
+      <ul class="nav-daftar">
+        {
+          profil.navigasi.map((item) => {
+            const cocok = normalisasi(item.href) === aktifBersih;
+            return (
+              <li>
+                <a
+                  href={withBase(item.href)}
+                  class={`nav-tautan ${cocok ? 'aktif' : ''}`}
+                  aria-current={cocok ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="header-aksi">
+      <a href={withBase(profil.ctaUtama.href)} class="tombol tombol-utama cta-desktop">
+        {profil.ctaUtama.labelLengkap}
+      </a>
+
+      <button
+        type="button"
+        class="tombol-menu-hp"
+        data-menu-buka
+        aria-expanded="false"
+        aria-controls="menu-hp"
+        aria-label="Buka menu navigasi"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M4 7h16M4 12h16M4 17h16"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    background-color: rgba(251, 246, 238, 0.72);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color var(--duration-base) var(--ease-smooth),
+      border-color var(--duration-base) var(--ease-smooth),
+      box-shadow var(--duration-base) var(--ease-smooth);
+  }
+
+  .site-header.header-padat {
+    background-color: rgba(255, 253, 249, 0.96);
+    border-bottom-color: var(--border-soft);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .header-dalam {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--header-height);
+    transition: min-height var(--duration-fast) var(--ease-smooth);
+  }
+
+  .site-header.header-padat .header-dalam {
+    min-height: 64px;
+  }
+
+  .merek {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: var(--teal-900);
+    min-height: 44px;
+  }
+
+  .merek-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--emas);
+    flex-shrink: 0;
+  }
+
+  .merek-teks {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .merek-nama {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--teal-900);
+  }
+
+  .merek-jp {
+    font-size: var(--text-xs);
+    color: var(--teal-600);
+  }
+
+  .nav-desktop {
+    display: none;
+  }
+
+  .nav-daftar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-tautan {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--teal-800);
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-smooth),
+      color var(--duration-fast) var(--ease-smooth);
+  }
+
+  .nav-tautan:hover {
+    background-color: var(--teal-100);
+    color: var(--teal-900);
+  }
+
+  .nav-tautan.aktif {
+    background-color: var(--sakura-100);
+    color: var(--sakura-800);
+  }
+
+  .header-aksi {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .cta-desktop {
+    display: none;
+  }
+
+  .tombol-menu-hp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background-color: var(--washi-elevated);
+    color: var(--teal-900);
+    cursor: pointer;
+  }
+
+  @media (min-width: 1024px) {
+    .nav-desktop {
+      display: block;
+    }
+
+    .cta-desktop {
+      display: inline-flex;
+    }
+
+    .tombol-menu-hp {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,274 @@
+---
+import Base from '../layouts/Base.astro';
+import program from '../data/program.json';
+import beranda from '../data/beranda.json';
+import KartuProgram from '../components/KartuProgram.astro';
+import KurikulumGeser from '../components/KurikulumGeser.astro';
+import PembatasTorii from '../components/PembatasTorii.astro';
+import { withBase } from '../config.js';
+---
+
+<Base judul="Program" halamanAktif="/program">
+  <section class="bagian halaman-kepala">
+    <div class="wadah">
+      <span class="lencana-contoh">{program.catatan}</span>
+      <h1>Program &amp; Kurikulum Tokyo Class</h1>
+      <p class="subjudul">
+        Pembinaan terstruktur untuk mempersiapkan siswa menghadapi lingkungan kerja pariwisata dan perhotelan di Jepang.
+      </p>
+      <a href={withBase('/daftar')} class="tombol tombol-utama">Daftar Sekarang</a>
+    </div>
+  </section>
+
+  <section class="bagian" aria-labelledby="judul-pilar-program">
+    <div class="wadah">
+      <h2 id="judul-pilar-program">Pilar Pembelajaran</h2>
+      <div class="grid-tiga">
+        {
+          program.programUtama.map((item) => (
+            <KartuProgram
+              lencana={item.lencana}
+              kanjiCap={item.kanjiCap}
+              artiCap={item.artiCap}
+              judul={item.judul}
+              ringkasan={item.ringkasan}
+              poin={item.poin}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian bagian-lembut" aria-labelledby="judul-kurikulum">
+    <div class="wadah">
+      <h2 id="judul-kurikulum">Kurikulum (Geser &amp; Ketuk Kartu)</h2>
+      <p class="subjudul-kecil">Geser ke samping untuk melihat modul dan ketuk kartu untuk membaca rinciannya.</p>
+      <KurikulumGeser daftarModul={program.kurikulum} />
+    </div>
+  </section>
+
+  <section class="bagian" aria-labelledby="judul-jadwal">
+    <div class="wadah">
+      <h2 id="judul-jadwal">Jadwal Harian (Contoh)</h2>
+      <div class="jadwal-daftar">
+        {
+          program.jadwalContoh.map((j) => (
+            <div class="jadwal-baris">
+              <span class="jadwal-waktu">{j.waktu}</span>
+              <span class="jadwal-kegiatan">{j.kegiatan}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian bagian-lembut" aria-labelledby="judul-biaya">
+    <div class="wadah">
+      <h2 id="judul-biaya">Rincian Biaya (Contoh)</h2>
+      <div class="tabel-wadah">
+        <table class="tabel-biaya">
+          <thead>
+            <tr>
+              <th>Komponen</th>
+              <th>Nominal</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              program.biayaContoh.map((b) => (
+                <tr>
+                  <td>{b.komponen}</td>
+                  <td><strong>{b.nominal}</strong></td>
+                  <td>{b.keterangan}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian" aria-labelledby="judul-faq">
+    <div class="wadah faq-wadah">
+      <h2 id="judul-faq">Pertanyaan Umum (FAQ)</h2>
+      <div class="faq-daftar" data-faq>
+        {
+          program.faq.map((f, idx) => (
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-tombol"
+                aria-expanded="false"
+                aria-controls={`faq-isi-${idx}`}
+              >
+                <span>{f.tanya}</span>
+                <span class="faq-ikon" aria-hidden="true">+</span>
+              </button>
+              <div id={`faq-isi-${idx}`} class="faq-isi" hidden>
+                <p>{f.jawab}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <PembatasTorii
+    kanji={beranda.ajakanDaftar.kanji}
+    artiKanji={beranda.ajakanDaftar.artiKanji}
+    judul={beranda.ajakanDaftar.judul}
+    deskripsi={beranda.ajakanDaftar.deskripsi}
+    tombol={beranda.ajakanDaftar.tombol}
+  />
+</Base>
+
+<script>
+  (() => {
+    document.querySelectorAll('[data-faq] .faq-tombol').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const terbuka = btn.getAttribute('aria-expanded') === 'true';
+        const targetId = btn.getAttribute('aria-controls');
+        const panel = targetId ? document.getElementById(targetId) : null;
+        btn.setAttribute('aria-expanded', terbuka ? 'false' : 'true');
+        if (panel) panel.hidden = terbuka;
+      });
+    });
+  })();
+</script>
+
+<style>
+  .halaman-kepala {
+    background: linear-gradient(180deg, var(--teal-100), var(--washi));
+  }
+
+  .halaman-kepala h1 {
+    margin-top: var(--space-3);
+  }
+
+  .subjudul,
+  .subjudul-kecil {
+    max-width: 60ch;
+    color: var(--text-muted);
+  }
+
+  .bagian-lembut {
+    background-color: var(--teal-100);
+  }
+
+  .grid-tiga {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: var(--space-6);
+  }
+
+  .jadwal-daftar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .jadwal-baris {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius-md);
+    background-color: var(--washi-elevated);
+    border: 1px solid var(--border-soft);
+  }
+
+  @media (min-width: 640px) {
+    .jadwal-baris {
+      grid-template-columns: 180px 1fr;
+      align-items: center;
+    }
+  }
+
+  .jadwal-waktu {
+    font-weight: 700;
+    color: var(--sakura-800);
+  }
+
+  .tabel-wadah {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    background-color: var(--washi-elevated);
+    border: 1px solid var(--border-soft);
+  }
+
+  .tabel-biaya {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .tabel-biaya th,
+  .tabel-biaya td {
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--border-soft);
+    font-size: var(--text-sm);
+  }
+
+  .tabel-biaya th {
+    background-color: var(--teal-900);
+    color: var(--washi);
+  }
+
+  .faq-wadah {
+    max-width: 820px;
+  }
+
+  .faq-daftar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .faq-item {
+    border-radius: var(--radius-md);
+    background-color: var(--washi-elevated);
+    border: 1px solid var(--border-soft);
+    overflow: hidden;
+  }
+
+  .faq-tombol {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 54px;
+    padding: var(--space-4) var(--space-6);
+    border: 0;
+    background: transparent;
+    text-align: left;
+    font-weight: 700;
+    color: var(--teal-900);
+    cursor: pointer;
+  }
+
+  .faq-tombol[aria-expanded='true'] .faq-ikon {
+    transform: rotate(45deg);
+  }
+
+  .faq-ikon {
+    font-size: 1.25rem;
+    transition: transform var(--duration-fast) var(--ease-smooth);
+  }
+
+  .faq-isi {
+    padding: 0 var(--space-6) var(--space-4);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .faq-isi p {
+    margin: 0;
+  }
+</style>

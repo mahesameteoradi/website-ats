@@ -1,0 +1,98 @@
+{
+  "catatan": "Data profil, garis waktu, dan pengajar bersifat contoh sementara.",
+  "profil": {
+    "judul": "Mengenal Akatsuki Tourism School",
+    "kanji": "暁",
+    "artiKanji": "Fajar",
+    "paragraf": [
+      "[Contoh] Akatsuki Tourism School (ATS) hadir sebagai ruang belajar yang memadukan penguasaan bahasa Jepang, keterampilan pariwisata, dan pembentukan karakter kerja berstandar Jepang.",
+      "[Contoh] Nama 'Akatsuki' yang berarti fajar melambangkan awal baru bagi setiap siswa untuk melangkah percaya diri menuju karier profesional di industri perhotelan dan layanan wisata."
+    ]
+  },
+  "visi": "[Contoh] Menjadi lembaga pendidikan pariwisata terpercaya yang melahirkan tenaga terampil, berkarakter omotenashi, dan siap berkarya di Jepang.",
+  "misi": [
+    "[Contoh] Menyelenggarakan pembelajaran bahasa Jepang yang aplikatif untuk dunia kerja pariwisata.",
+    "[Contoh] Menanamkan etika kerja, kedisiplinan, dan kepekaan budaya Jepang sejak dini.",
+    "[Contoh] Mendampingi siswa secara terarah dari tahap belajar hingga kesiapan magang dan karier."
+  ],
+  "garisWaktu": [
+    {
+      "tahun": "[TAHUN 1 — Contoh]",
+      "judul": "Perancangan Kurikulum Pariwisata",
+      "deskripsi": "[Contoh] Penyusunan modul bahasa Jepang praktis yang disesuaikan dengan kebutuhan industri perhotelan."
+    },
+    {
+      "tahun": "[TAHUN 2 — Contoh]",
+      "judul": "Peluncuran Tokyo Class",
+      "deskripsi": "[Contoh] Pembukaan kelas intensif yang menggabungkan teori bahasa, simulasi layanan, dan pembinaan etika."
+    },
+    {
+      "tahun": "[TAHUN 3 — Contoh]",
+      "judul": "Pengembangan Jejaring Mitra",
+      "deskripsi": "[Contoh] Memperluas kolaborasi pembinaan untuk menjembatani siswa menuju program magang dan karier."
+    }
+  ],
+  "pengajar": [
+    {
+      "nama": "Gede Krisna Wardana Putra",
+      "peran": "Direktur",
+      "kanji": "長",
+      "artiKanji": "Pemimpin",
+      "deskripsi": "Memimpin arah kebijakan dan pengembangan lembaga LPKS Akatsuki Tourism School."
+    },
+    {
+      "nama": "Dewa Putu Eka Indra Yana",
+      "peran": "Manajer",
+      "kanji": "管",
+      "artiKanji": "Kelola",
+      "deskripsi": "Mengelola operasional harian, koordinasi program, serta kualitas penyelenggaraan kelas."
+    },
+    {
+      "nama": "Gusti Ayu Indita Pebrianti",
+      "peran": "Instruktur",
+      "kanji": "語",
+      "artiKanji": "Pengajar",
+      "deskripsi": "Membimbing pembelajaran bahasa Jepang, etika omotenashi, dan kesiapan praktik siswa."
+    },
+    {
+      "nama": "Putu Mahesa Andriana Meteor Adi",
+      "peran": "Admin",
+      "kanji": "務",
+      "artiKanji": "Administrasi",
+      "deskripsi": "Melayani pendaftaran calon siswa, penjadwalan konsultasi, dan administrasi akademik."
+    },
+    {
+      "nama": "Komang Okta Meni",
+      "peran": "Bendahara",
+      "kanji": "計",
+      "artiKanji": "Keuangan",
+      "deskripsi": "Mengelola administrasi keuangan dan tata kelola anggaran lembaga."
+    }
+  ],
+  "nilai": [
+    {
+      "judul": "Omotenashi",
+      "kanji": "心",
+      "artiKanji": "Ketulusan",
+      "deskripsi": "Melayani dengan tulus, peka terhadap detail, dan mengutamakan kenyamanan tamu."
+    },
+    {
+      "judul": "Disiplin",
+      "kanji": "規",
+      "artiKanji": "Aturan",
+      "deskripsi": "Menghargai waktu, menjaga kerapian, dan bertanggung jawab dalam setiap tugas."
+    },
+    {
+      "judul": "Komunikasi Santun",
+      "kanji": "和",
+      "artiKanji": "Harmoni",
+      "deskripsi": "Menggunakan bahasa yang tepat dan menjaga keharmonisan kerja dalam tim."
+    },
+    {
+      "judul": "Terus Bertumbuh",
+      "kanji": "進",
+      "artiKanji": "Maju",
+      "deskripsi": "Berani belajar hal baru dan terus memperbaiki diri setiap hari."
+    }
+  ]
+}

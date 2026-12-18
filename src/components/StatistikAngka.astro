@@ -1,0 +1,159 @@
+---
+import statistik from '../data/statistik.json';
+import MotifEnso from './motif/MotifEnso.astro';
+---
+
+<section class="bagian statistik-bagian" aria-labelledby="judul-statistik">
+  <div class="wadah">
+    <div class="statistik-kepala">
+      <h2 id="judul-statistik" class="sr-only">Ringkasan Angka ATS</h2>
+      <span class="lencana-contoh">{statistik.catatan}</span>
+    </div>
+
+    <div class="statistik-grid" data-statistik-grid>
+      {
+        statistik.item.map((item, idx) => (
+          <article class="statistik-kartu" data-reveal style={`--delay: ${idx * 70}ms;`}>
+            <div class="statistik-enso" aria-hidden="true">
+              <MotifEnso ukuran={92} warna="var(--sakura-300)" kelas="enso-gambar" />
+              <span class="statistik-kanji teks-jp" lang="ja">
+                {item.kanji}
+              </span>
+            </div>
+            <p class="statistik-angka">
+              <span data-hitung-nilai={item.nilai}>{item.nilai}</span>
+              <span>{item.akhiran}</span>
+            </p>
+            <p class="statistik-label">{item.label}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const grid = document.querySelector('[data-statistik-grid]');
+    if (!grid) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const angkaEls = grid.querySelectorAll('[data-hitung-nilai]');
+
+    const jalankanHitung = () => {
+      grid.classList.add('statistik-aktif');
+      if (reduced) return;
+
+      angkaEls.forEach((el) => {
+        const target = Number(el.getAttribute('data-hitung-nilai') || '0');
+        const mulai = performance.now();
+        const durasi = 700;
+
+        const langkah = (waktu) => {
+          const t = Math.min(1, (waktu - mulai) / durasi);
+          const ease = 1 - Math.pow(1 - t, 3);
+          el.textContent = String(Math.round(target * ease));
+          if (t < 1) requestAnimationFrame(langkah);
+        };
+        requestAnimationFrame(langkah);
+      });
+    };
+
+    if (reduced || !('IntersectionObserver' in window)) {
+      jalankanHitung();
+      return;
+    }
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            jalankanHitung();
+            obs.disconnect();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    obs.observe(grid);
+  })();
+</script>
+
+<style>
+  .statistik-bagian {
+    padding-block: var(--space-8);
+    background-color: var(--washi-elevated);
+    border-block: 1px solid var(--border-soft);
+  }
+
+  .statistik-kepala {
+    margin-bottom: var(--space-6);
+  }
+
+  .statistik-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .statistik-kartu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-6);
+    border-radius: var(--radius-md);
+    background-color: var(--washi);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .statistik-enso {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 92px;
+    height: 92px;
+    margin-bottom: var(--space-3);
+  }
+
+  .statistik-enso :global(.enso-gambar) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .statistik-enso :global(.enso-gambar path) {
+    stroke-dashoffset: 240;
+    transition: stroke-dashoffset 700ms var(--ease-smooth);
+  }
+
+  .statistik-aktif .statistik-enso :global(.enso-gambar path) {
+    stroke-dashoffset: 0;
+  }
+
+  .statistik-kanji {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--teal-800);
+  }
+
+  .statistik-angka {
+    margin: 0 0 var(--space-1);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--teal-900);
+  }
+
+  .statistik-label {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .statistik-enso :global(.enso-gambar path) {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

@@ -1,0 +1,170 @@
+---
+import profil from '../data/profil.json';
+import { withBase } from '../config.js';
+import MotifAsanoha from './motif/MotifAsanoha.astro';
+import MotifHanko from './motif/MotifHanko.astro';
+---
+
+<footer class="site-footer">
+  <div class="footer-pola" aria-hidden="true">
+    <MotifAsanoha idPola="asanoha-footer" warna="#FBF6EE" opasitas={0.07} />
+  </div>
+
+  <div class="wadah footer-dalam">
+    <div class="footer-kolom footer-merek">
+      <div class="footer-judul-baris">
+        <img
+          src={withBase('/logo-ats.jpg')}
+          alt={`Logo ${profil.namaSekolah}`}
+          width="48"
+          height="48"
+          class="footer-logo"
+          loading="lazy"
+          decoding="async"
+        />
+        <h2 class="footer-nama">{profil.namaSekolah}</h2>
+        <MotifHanko kanji="暁" arti="Fajar" bentuk="persegi" />
+      </div>
+      <p class="footer-slogan">{profil.slogan}</p>
+      <p class="footer-catatan">{profil.footer.catatan}</p>
+    </div>
+
+    <div class="footer-kolom">
+      <h3 class="footer-subjudul">{profil.footer.judulTautan}</h3>
+      <ul class="footer-daftar">
+        {
+          profil.navigasi.map((item) => (
+            <li>
+              <a href={withBase(item.href)} class="footer-tautan">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href={withBase(profil.ctaUtama.href)} class="footer-tautan">
+            {profil.ctaUtama.labelLengkap}
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-kolom">
+      <h3 class="footer-subjudul">{profil.footer.judulKontak}</h3>
+      <p class="footer-info">{profil.kontak.alamat}</p>
+      <p class="footer-info">{profil.kontak.jamLayanan}</p>
+      <p class="footer-info">{profil.kontak.whatsappTampil}</p>
+    </div>
+  </div>
+
+  <div class="wadah footer-bawah">
+    <p>&copy; {new Date().getFullYear()} {profil.footer.hakCipta}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--teal-900);
+    color: var(--washi);
+    padding-block: var(--space-12) var(--space-8);
+    margin-top: var(--space-16);
+  }
+
+  .footer-pola {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .footer-dalam {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 768px) {
+    .footer-dalam {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+
+  .footer-judul-baris {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .footer-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--emas);
+    flex-shrink: 0;
+  }
+
+  .footer-nama {
+    margin: 0;
+    font-size: var(--text-xl);
+    color: var(--washi);
+  }
+
+  .footer-slogan {
+    color: var(--sakura-300);
+    font-weight: 600;
+    margin-bottom: var(--space-3);
+  }
+
+  .footer-catatan,
+  .footer-info {
+    font-size: var(--text-sm);
+    color: var(--teal-100);
+    margin-bottom: var(--space-2);
+  }
+
+  .footer-subjudul {
+    font-size: var(--text-base);
+    color: var(--washi);
+    margin-bottom: var(--space-3);
+  }
+
+  .footer-daftar {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .footer-tautan {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-size: var(--text-sm);
+    color: var(--teal-100);
+    text-decoration: none;
+  }
+
+  .footer-tautan:hover {
+    color: var(--sakura-300);
+    text-decoration: underline;
+  }
+
+  .footer-bawah {
+    position: relative;
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid rgba(251, 246, 238, 0.16);
+    font-size: var(--text-xs);
+    color: var(--teal-100);
+  }
+
+  .footer-bawah p {
+    margin: 0;
+  }
+</style>

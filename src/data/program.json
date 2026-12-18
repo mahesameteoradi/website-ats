@@ -1,0 +1,127 @@
+{
+  "catatan": "Seluruh rincian program, jadwal, dan biaya berikut bersifat contoh sementara.",
+  "programUtama": [
+    {
+      "id": "tokyo-class",
+      "lencana": "Contoh • Program Unggulan",
+      "kanjiCap": "新",
+      "artiCap": "Baru",
+      "judul": "Tokyo Class",
+      "ringkasan": "Kelas intensif bahasa Jepang, tata krama omotenashi, dan persiapan kerja industri pariwisata.",
+      "poin": [
+        "[Contoh] Pembinaan bahasa Jepang bertahap dari dasar hingga percakapan kerja",
+        "[Contoh] Simulasi layanan hotel, restoran, dan pemandu wisata",
+        "[Contoh] Pendampingan persiapan wawancara dan budaya kerja Jepang"
+      ]
+    },
+    {
+      "id": "budaya-etika",
+      "lencana": "Contoh • Fondasi",
+      "kanjiCap": "礼",
+      "artiCap": "Etika",
+      "judul": "Etika & Budaya Kerja Jepang",
+      "ringkasan": "Membentuk kebiasaan disiplin, ketelitian, dan komunikasi sopan (keigo) sejak hari pertama.",
+      "poin": [
+        "[Contoh] Praktik salam, postur, dan penggunaan bahasa hormat",
+        "[Contoh] Pengenalan budaya kerja tim di perusahaan Jepang",
+        "[Contoh] Studi kasus penanganan tamu lintas budaya"
+      ]
+    },
+    {
+      "id": "praktik-industri",
+      "lencana": "Contoh • Persiapan",
+      "kanjiCap": "旅",
+      "artiCap": "Perjalanan",
+      "judul": "Simulasi & Praktik Pariwisata",
+      "ringkasan": "Latihan langsung skenario dunia nyata agar siswa percaya diri saat terjun ke lapangan.",
+      "poin": [
+        "[Contoh] Roleplay resepsionis dan layanan informasi wisata",
+        "[Contoh] Kosakata khusus transportasi, penginapan, dan kuliner",
+        "[Contoh] Evaluasi berkala bersama pengajar"
+      ]
+    }
+  ],
+  "kurikulum": [
+    {
+      "id": "modul-1",
+      "tahap": "Modul 01 • Contoh",
+      "kanji": "基礎",
+      "artiKanji": "Dasar",
+      "judul": "Bahasa Jepang Dasar & Kana",
+      "depan": "Penguasaan hiragana, katakana, pelafalan yang jelas, serta sapaan harian.",
+      "belakang": "[Contoh] Siswa membangun fondasi membaca dan berbicara agar percaya diri sejak minggu pertama belajar."
+    },
+    {
+      "id": "modul-2",
+      "tahap": "Modul 02 • Contoh",
+      "kanji": "敬語",
+      "artiKanji": "Bahasa Hormat",
+      "judul": "Keigo & Komunikasi Tamu",
+      "depan": "Penggunaan ungkapan sopan untuk melayani tamu hotel, restoran, dan wisata.",
+      "belakang": "[Contoh] Latihan percakapan terstruktur untuk menyambut tamu, memberi arahan, dan menangani permintaan."
+    },
+    {
+      "id": "modul-3",
+      "tahap": "Modul 03 • Contoh",
+      "kanji": "接客",
+      "artiKanji": "Layanan Tamu",
+      "judul": "Praktik Omotenashi",
+      "depan": "Standar sikap tubuh, senyum, ketepatan waktu, dan kepekaan terhadap kebutuhan tamu.",
+      "belakang": "[Contoh] Simulasi langsung skenario check-in, reservasi, dan penanganan keluhan secara tenang."
+    },
+    {
+      "id": "modul-4",
+      "tahap": "Modul 04 • Contoh",
+      "kanji": "観光",
+      "artiKanji": "Pariwisata",
+      "judul": "Pengetahuan Pariwisata Jepang",
+      "depan": "Mengenal destinasi utama, sistem transportasi, musim, dan kebiasaan lokal Jepang.",
+      "belakang": "[Contoh] Membekali siswa wawasan praktis agar mampu memberi informasi wisata yang akurat kepada tamu."
+    },
+    {
+      "id": "modul-5",
+      "tahap": "Modul 05 • Contoh",
+      "kanji": "面接",
+      "artiKanji": "Wawancara",
+      "judul": "Persiapan Magang & Wawancara",
+      "depan": "Simulasi wawancara kerja dengan perusahaan mitra serta penyusunan profil diri.",
+      "belakang": "[Contoh] Pendampingan etika wawancara, cara menjawab pertanyaan, dan kesiapan mental sebelum berangkat."
+    }
+  ],
+  "jadwalContoh": [
+    { "waktu": "08.00 – 08.30", "kegiatan": "[Contoh] Apel pagi, salam (aisatsu), dan latihan kosakata harian" },
+    { "waktu": "08.30 – 10.30", "kegiatan": "[Contoh] Sesi bahasa Jepang terstruktur & tata bahasa" },
+    { "waktu": "10.45 – 12.15", "kegiatan": "[Contoh] Praktik percakapan layanan tamu & keigo" },
+    { "waktu": "13.15 – 15.00", "kegiatan": "[Contoh] Simulasi perhotelan / budaya kerja Jepang & evaluasi" }
+  ],
+  "biayaContoh": [
+    {
+      "komponen": "Program Tokyo Class (Angkatan Saat Ini)",
+      "nominal": "Hubungi kami untuk rincian biaya",
+      "keterangan": "Informasi biaya pendaftaran dan pendidikan disampaikan langsung oleh tim admin."
+    },
+    {
+      "komponen": "Program Tambahan Lainnya",
+      "nominal": "Segera menyusul",
+      "keterangan": "Saat ini program yang dibuka adalah Tokyo Class dan akan bertambah ke depannya."
+    }
+  ],
+  "faq": [
+    {
+      "tanya": "[Contoh] Apakah pemula yang belum bisa bahasa Jepang boleh mendaftar?",
+      "jawab": "[Contoh] Boleh. Program dirancang bertahap mulai dari pengenalan huruf hiragana dan katakana hingga percakapan kerja."
+    },
+    {
+      "tanya": "[Contoh] Bagaimana alur pendaftaran hingga mengikuti kelas?",
+      "jawab": "[Contoh] Calon siswa mengisi formulir pendaftaran, mengikuti sesi konsultasi awal, lalu menerima informasi jadwal kelas terbaru dari tim kami."
+    },
+    {
+      "tanya": "[Contoh] Apakah tersedia dukungan persiapan wawancara magang?",
+      "jawab": "[Contoh] Ya, di tahap akhir pembinaan tersedia simulasi wawancara dan pembekalan etika kerja Jepang."
+    },
+    {
+      "tanya": "[Contoh] Kapan jadwal angkatan berikutnya dibuka?",
+      "jawab": "[JADWAL MENYUSUL] Informasi tanggal resmi pembukaan kelas akan diumumkan melalui halaman Berita dan kontak resmi sekolah."
+    }
+  ]
+}

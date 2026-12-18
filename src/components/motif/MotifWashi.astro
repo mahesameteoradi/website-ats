@@ -1,0 +1,30 @@
+---
+interface Props {
+  idFilter?: string;
+}
+
+const { idFilter = 'tekstur-washi' } = Astro.props;
+---
+
+<svg class="washi-overlay" width="100%" height="100%" aria-hidden="true">
+  <defs>
+    <filter id={idFilter}>
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.85"
+        numOctaves="2"
+        stitchTiles="stitch"
+      />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" filter={`url(#${idFilter})`} opacity="0.035" />
+</svg>
+
+<style>
+  .washi-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+</style>

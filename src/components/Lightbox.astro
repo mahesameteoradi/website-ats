@@ -1,0 +1,116 @@
+<div
+  class="lightbox"
+  data-lightbox
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="lightbox-judul"
+  hidden
+>
+  <div class="lightbox-latar" data-lightbox-tutup></div>
+  <div class="lightbox-kotak" data-lightbox-kotak>
+    <div class="lightbox-atas">
+      <span class="lencana-contoh" data-lightbox-kategori>Kategori</span>
+      <button
+        type="button"
+        class="lightbox-tutup"
+        data-lightbox-tutup
+        aria-label="Tutup pratinjau gambar"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="lightbox-gambar" data-lightbox-gambar>
+      <span>Foto menyusul</span>
+    </div>
+
+    <div class="lightbox-bawah">
+      <h2 id="lightbox-judul" data-lightbox-judul>Judul</h2>
+      <p data-lightbox-caption>Keterangan</p>
+      <div class="lightbox-nav">
+        <button type="button" class="tombol tombol-garis" data-lightbox-prev>
+          &larr; Sebelumnya
+        </button>
+        <button type="button" class="tombol tombol-garis" data-lightbox-next>
+          Berikutnya &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 190;
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+  }
+
+  .lightbox[hidden] {
+    display: none;
+  }
+
+  .lightbox-latar {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(6, 40, 45, 0.72);
+  }
+
+  .lightbox-kotak {
+    position: relative;
+    z-index: 1;
+    width: min(680px, 100%);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background-color: var(--washi);
+    box-shadow: var(--shadow-float);
+  }
+
+  .lightbox-atas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+  }
+
+  .lightbox-tutup {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background-color: var(--washi-elevated);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .lightbox-gambar {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--teal-100), var(--sakura-100));
+    color: var(--teal-900);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+  }
+
+  .lightbox-bawah h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+  }
+
+  .lightbox-bawah p {
+    color: var(--text-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .lightbox-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+</style>

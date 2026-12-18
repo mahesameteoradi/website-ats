@@ -1,0 +1,49 @@
+---
+interface Props {
+  lebar?: number;
+  warna?: string;
+  kelas?: string;
+}
+
+const { lebar = 120, warna = 'var(--teal-800)', kelas = '' } = Astro.props;
+---
+
+<svg
+  width={lebar}
+  height={Math.round(lebar * 0.75)}
+  viewBox="0 0 120 90"
+  fill="none"
+  class={kelas}
+  aria-hidden="true"
+>
+  <path
+    d="M12 18C38 22 82 22 108 18"
+    stroke={warna}
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M22 33H98"
+    stroke={warna}
+    stroke-width="4.5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M36 20V82M84 20V82"
+    stroke={warna}
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M60 20V33"
+    stroke={warna}
+    stroke-width="4.5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M28 82H44M76 82H92"
+    stroke={warna}
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+</svg>

@@ -1,0 +1,47 @@
+---
+interface Props {
+  kelas?: string;
+}
+
+const { kelas = '' } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 1200 220"
+  preserveAspectRatio="none"
+  class={`fuji-siluet ${kelas}`}
+  aria-hidden="true"
+>
+  <!-- Pegunungan jauh -->
+  <path
+    d="M0 220 L0 155 Q160 115 320 150 T640 140 T960 155 L1200 135 L1200 220 Z"
+    fill="var(--teal-800)"
+    opacity="0.16"
+  />
+  <!-- Gunung Fuji -->
+  <path
+    d="M420 220 L565 72 Q600 58 635 72 L780 220 Z"
+    fill="var(--teal-900)"
+    opacity="0.24"
+  />
+  <!-- Salju puncak Fuji -->
+  <path
+    d="M565 72 Q600 58 635 72 L668 106 L645 99 L625 112 L600 98 L576 112 L554 99 L532 106 Z"
+    fill="var(--washi)"
+    opacity="0.88"
+  />
+  <!-- Bukit depan -->
+  <path
+    d="M0 220 L0 185 Q240 155 480 188 T960 182 L1200 192 L1200 220 Z"
+    fill="var(--teal-900)"
+    opacity="0.12"
+  />
+</svg>
+
+<style>
+  .fuji-siluet {
+    width: 100%;
+    height: clamp(110px, 16vw, 200px);
+    display: block;
+  }
+</style>

@@ -1,0 +1,255 @@
+---
+import Lightbox from './Lightbox.astro';
+
+interface GaleriItem {
+  id: string;
+  judul: string;
+  kategori: string;
+  caption: string;
+  warna: string;
+}
+
+interface Props {
+  kategori: string[];
+  item: GaleriItem[];
+}
+
+const { kategori, item } = Astro.props;
+---
+
+<div class="galeri-komponen" data-galeri>
+  <div class="galeri-filter" role="group" aria-label="Filter kategori galeri">
+    {
+      kategori.map((kat, idx) => (
+        <button
+          type="button"
+          class={`chip ${idx === 0 ? 'aktif' : ''}`}
+          data-filter={kat}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        >
+          {kat}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="galeri-mosaik">
+    {
+      item.map((g, idx) => (
+        <button
+          type="button"
+          class={`galeri-kartu warna-${g.warna}`}
+          data-galeri-item
+          data-kategori={g.kategori}
+          data-judul={g.judul}
+          data-caption={g.caption}
+          data-index={idx}
+        >
+          <span class="galeri-foto" aria-hidden="true">
+            <span>Foto menyusul</span>
+          </span>
+          <span class="galeri-info">
+            <span class="lencana-contoh">{g.kategori}</span>
+            <span class="galeri-judul">{g.judul}</span>
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  <Lightbox />
+</div>
+
+<script>
+  (() => {
+    const wadah = document.querySelector('[data-galeri]');
+    if (!wadah) return;
+
+    const filterBtns = Array.from(wadah.querySelectorAll('[data-filter]'));
+    const kartuList = Array.from(wadah.querySelectorAll('[data-galeri-item]'));
+    const lightbox = wadah.querySelector('[data-lightbox]');
+    const lbKotak = wadah.querySelector('[data-lightbox-kotak]');
+    const lbKategori = wadah.querySelector('[data-lightbox-kategori]');
+    const lbJudul = wadah.querySelector('[data-lightbox-judul]');
+    const lbCaption = wadah.querySelector('[data-lightbox-caption]');
+    const btnPrev = wadah.querySelector('[data-lightbox-prev]');
+    const btnNext = wadah.querySelector('[data-lightbox-next]');
+    const tutupBtns = wadah.querySelectorAll('[data-lightbox-tutup]');
+
+    let aktifKategori = 'Semua';
+    let itemTerlihat = [...kartuList];
+    let indeksAktif = 0;
+    let fokusSebelumnya = null;
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        aktifKategori = btn.getAttribute('data-filter') || 'Semua';
+        filterBtns.forEach((b) => {
+          const aktif = b === btn;
+          b.classList.toggle('aktif', aktif);
+          b.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+        });
+
+        itemTerlihat = [];
+        kartuList.forEach((k) => {
+          const cocok = aktifKategori === 'Semua' || k.getAttribute('data-kategori') === aktifKategori;
+          k.hidden = !cocok;
+          if (cocok) itemTerlihat.push(k);
+        });
+      });
+    });
+
+    const tampilkanSlide = (idx) => {
+      if (itemTerlihat.length === 0) return;
+      indeksAktif = (idx + itemTerlihat.length) % itemTerlihat.length;
+      const item = itemTerlihat[indeksAktif];
+      if (lbKategori) lbKategori.textContent = item.getAttribute('data-kategori') || '';
+      if (lbJudul) lbJudul.textContent = item.getAttribute('data-judul') || '';
+      if (lbCaption) lbCaption.textContent = item.getAttribute('data-caption') || '';
+    };
+
+    const bukaLightbox = (kartu) => {
+      if (!lightbox) return;
+      fokusSebelumnya = document.activeElement;
+      const idx = itemTerlihat.indexOf(kartu);
+      tampilkanSlide(idx >= 0 ? idx : 0);
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      const tombolTutup = lightbox.querySelector('.lightbox-tutup');
+      if (tombolTutup instanceof HTMLElement) tombolTutup.focus();
+    };
+
+    const tutupLightbox = () => {
+      if (!lightbox) return;
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      if (fokusSebelumnya instanceof HTMLElement) fokusSebelumnya.focus();
+    };
+
+    kartuList.forEach((k) => {
+      k.addEventListener('click', () => bukaLightbox(k));
+    });
+
+    tutupBtns.forEach((b) => b.addEventListener('click', tutupLightbox));
+    btnPrev?.addEventListener('click', () => tampilkanSlide(indeksAktif - 1));
+    btnNext?.addEventListener('click', () => tampilkanSlide(indeksAktif + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox || lightbox.hidden) return;
+      if (e.key === 'Escape') tutupLightbox();
+      else if (e.key === 'ArrowLeft') tampilkanSlide(indeksAktif - 1);
+      else if (e.key === 'ArrowRight') tampilkanSlide(indeksAktif + 1);
+    });
+
+    // Geser jari pada layar sentuh
+    let sentuhAwalX = 0;
+    lbKotak?.addEventListener(
+      'touchstart',
+      (e) => {
+        sentuhAwalX = e.changedTouches[0].clientX;
+      },
+      { passive: true }
+    );
+    lbKotak?.addEventListener(
+      'touchend',
+      (e) => {
+        const selisih = e.changedTouches[0].clientX - sentuhAwalX;
+        if (Math.abs(selisih) > 45) {
+          tampilkanSlide(selisih > 0 ? indeksAktif - 1 : indeksAktif + 1);
+        }
+      },
+      { passive: true }
+    );
+  })();
+</script>
+
+<style>
+  .galeri-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+
+  .chip {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background-color: var(--washi-elevated);
+    color: var(--teal-900);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: background-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .chip.aktif {
+    background-color: var(--teal-800);
+    border-color: var(--teal-800);
+    color: var(--washi);
+  }
+
+  .galeri-mosaik {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .galeri-kartu {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    border-radius: var(--radius-md);
+    background-color: var(--washi-elevated);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    transition: transform var(--duration-fast) var(--ease-smooth), box-shadow var(--duration-fast);
+  }
+
+  .galeri-kartu:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .galeri-foto {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--teal-900);
+    background: linear-gradient(135deg, var(--teal-100), var(--sakura-100));
+    transition: transform var(--duration-base) var(--ease-smooth);
+  }
+
+  .galeri-kartu:hover .galeri-foto {
+    transform: scale(1.03);
+  }
+
+  .warna-sakura .galeri-foto {
+    background: linear-gradient(135deg, var(--sakura-100), var(--washi));
+  }
+
+  .warna-emas .galeri-foto {
+    background: linear-gradient(135deg, rgba(201, 162, 75, 0.25), var(--washi));
+  }
+
+  .galeri-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  .galeri-judul {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--teal-900);
+    font-size: var(--text-base);
+  }
+</style>

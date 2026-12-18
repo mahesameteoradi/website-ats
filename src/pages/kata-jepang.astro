@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import KartuKata from '../components/KartuKata.astro';
+import kata from '../data/kata.json';
+---
+
+<Base judul="Kata Jepang" halamanAktif="/kata-jepang">
+  <section class="bagian halaman-kepala">
+    <div class="wadah">
+      <span class="lencana-contoh">{kata.catatan}</span>
+      <h1>12 Frasa Pariwisata Jepang</h1>
+      <p class="subjudul">
+        Ketuk kartu untuk melihat pelafalan romaji dan artinya, lalu tandai frasa yang sudah kamu kuasai.
+      </p>
+    </div>
+  </section>
+
+  <section class="bagian">
+    <div class="wadah">
+      <KartuKata />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .halaman-kepala {
+    background: linear-gradient(180deg, var(--teal-100), var(--washi));
+  }
+  .halaman-kepala h1 {
+    margin-top: var(--space-3);
+  }
+  .subjudul {
+    margin: 0;
+    max-width: 60ch;
+    color: var(--text-muted);
+  }
+</style>

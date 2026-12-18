@@ -1,0 +1,33 @@
+---
+interface Props {
+  idPola?: string;
+  warna?: string;
+  opasitas?: number;
+  kelas?: string;
+}
+
+const {
+  idPola = 'pola-asanoha',
+  warna = 'var(--teal-800)',
+  opasitas = 0.08,
+  kelas = '',
+} = Astro.props;
+---
+
+<svg
+  class={kelas}
+  width="100%"
+  height="100%"
+  aria-hidden="true"
+  style={`opacity: ${opasitas};`}
+>
+  <defs>
+    <pattern id={idPola} width="48" height="48" patternUnits="userSpaceOnUse">
+      <g stroke={warna} stroke-width="1" fill="none">
+        <path d="M24 0L48 24L24 48L0 24Z" />
+        <path d="M24 0V48M0 24H48M0 0L48 48M48 0L0 48" />
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill={`url(#${idPola})`} />
+</svg>

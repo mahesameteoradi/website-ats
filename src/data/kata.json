@@ -1,0 +1,89 @@
+{
+  "catatan": "12 frasa pariwisata dasar bahasa Jepang untuk latihan mandiri.",
+  "item": [
+    {
+      "id": "kata-1",
+      "kanji": "いらっしゃいませ",
+      "romaji": "Irasshaimase",
+      "arti": "Selamat datang (sapaan untuk tamu)",
+      "kategori": "Sapaan"
+    },
+    {
+      "id": "kata-2",
+      "kanji": "おはようございます",
+      "romaji": "Ohayou gozaimasu",
+      "arti": "Selamat pagi (sopan)",
+      "kategori": "Sapaan"
+    },
+    {
+      "id": "kata-3",
+      "kanji": "ありがとうございます",
+      "romaji": "Arigatou gozaimasu",
+      "arti": "Terima kasih banyak",
+      "kategori": "Sapaan"
+    },
+    {
+      "id": "kata-4",
+      "kanji": "少々お待ちください",
+      "romaji": "Shoushou omachi kudasai",
+      "arti": "Mohon tunggu sebentar",
+      "kategori": "Layanan"
+    },
+    {
+      "id": "kata-5",
+      "kanji": "かしこまりました",
+      "romaji": "Kashikomarimashita",
+      "arti": "Baik, segera kami laksanakan (sangat sopan)",
+      "kategori": "Layanan"
+    },
+    {
+      "id": "kata-6",
+      "kanji": "申し訳ございません",
+      "romaji": "Moushiwake gozaimasen",
+      "arti": "Mohon maaf sebesar-besarnya",
+      "kategori": "Layanan"
+    },
+    {
+      "id": "kata-7",
+      "kanji": "ご予約はございますか",
+      "romaji": "Go-yoyaku wa gozaimasu ka",
+      "arti": "Apakah Anda sudah memiliki reservasi?",
+      "kategori": "Hotel"
+    },
+    {
+      "id": "kata-8",
+      "kanji": "こちらへどうぞ",
+      "romaji": "Kochira e douzo",
+      "arti": "Silakan lewat sini",
+      "kategori": "Arah"
+    },
+    {
+      "id": "kata-9",
+      "kanji": "お手洗いはあちらです",
+      "romaji": "Otearai wa achira desu",
+      "arti": "Toilet ada di sebelah sana",
+      "kategori": "Arah"
+    },
+    {
+      "id": "kata-10",
+      "kanji": "お荷物をお預かりします",
+      "romaji": "O-nimotsu o o-azukari shimasu",
+      "arti": "Kami bantu bawakan/titipkan barang Anda",
+      "kategori": "Hotel"
+    },
+    {
+      "id": "kata-11",
+      "kanji": "ごゆっくりお過ごしください",
+      "romaji": "Go-yukkuri o-sugoshi kudasai",
+      "arti": "Selamat menikmati waktu Anda",
+      "kategori": "Hotel"
+    },
+    {
+      "id": "kata-12",
+      "kanji": "またお越しくださいませ",
+      "romaji": "Mata o-koshi kudasaimase",
+      "arti": "Silakan datang berkunjung kembali",
+      "kategori": "Sapaan"
+    }
+  ]
+}

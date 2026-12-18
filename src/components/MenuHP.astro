@@ -1,0 +1,197 @@
+---
+import profil from '../data/profil.json';
+import { withBase } from '../config.js';
+
+interface Props {
+  halamanAktif?: string;
+}
+
+const { halamanAktif = '/' } = Astro.props;
+
+const normalisasi = (path: string) => {
+  if (path === '/') return '/';
+  return path.replace(/\/+$/, '');
+};
+
+const aktifBersih = normalisasi(halamanAktif);
+---
+
+<div class="menu-latar" data-menu-latar hidden></div>
+
+<aside
+  id="menu-hp"
+  class="menu-panel"
+  data-menu-panel
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu navigasi"
+  hidden
+>
+  <div class="menu-kepala">
+    <span class="menu-judul">
+      <img
+        src={withBase('/logo-ats.jpg')}
+        alt={`Logo ${profil.namaSekolah}`}
+        width="32"
+        height="32"
+        class="menu-logo"
+        decoding="async"
+      />
+      <span>{profil.singkatan}</span>
+    </span>
+    <button
+      type="button"
+      class="tombol-tutup"
+      data-menu-tutup
+      aria-label="Tutup menu navigasi"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M6 6l12 12M18 6L6 18"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <nav aria-label="Navigasi seluler">
+    <ul class="menu-daftar">
+      {
+        profil.navigasi.map((item) => {
+          const cocok = normalisasi(item.href) === aktifBersih;
+          return (
+            <li>
+              <a
+                href={withBase(item.href)}
+                class={`menu-tautan ${cocok ? 'aktif' : ''}`}
+                aria-current={cocok ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+
+  <div class="menu-kaki">
+    <a href={withBase(profil.ctaUtama.href)} class="tombol tombol-utama menu-cta">
+      {profil.ctaUtama.labelLengkap}
+    </a>
+  </div>
+</aside>
+
+<style>
+  .menu-latar {
+    position: fixed;
+    inset: 0;
+    z-index: 140;
+    background-color: rgba(6, 40, 45, 0.45);
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-smooth);
+  }
+
+  .menu-latar.terbuka {
+    opacity: 1;
+  }
+
+  .menu-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 150;
+    width: min(320px, 86vw);
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6);
+    background-color: var(--washi);
+    box-shadow: var(--shadow-float);
+    transform: translateX(100%);
+    transition: transform var(--duration-fast) var(--ease-smooth);
+  }
+
+  .menu-panel.terbuka {
+    transform: translateX(0);
+  }
+
+  .menu-kepala {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .menu-judul {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    color: var(--teal-900);
+  }
+
+  .menu-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .tombol-tutup {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background-color: var(--washi-elevated);
+    color: var(--teal-900);
+    cursor: pointer;
+  }
+
+  .menu-daftar {
+    list-style: none;
+    margin: var(--space-6) 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .menu-tautan {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    color: var(--teal-900);
+    text-decoration: none;
+  }
+
+  .menu-tautan:hover {
+    background-color: var(--teal-100);
+  }
+
+  .menu-tautan.aktif {
+    background-color: var(--sakura-100);
+    color: var(--sakura-800);
+  }
+
+  .menu-kaki {
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .menu-cta {
+    width: 100%;
+  }
+</style>

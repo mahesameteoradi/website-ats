@@ -1,0 +1,188 @@
+---
+import KartuBalik from './KartuBalik.astro';
+
+interface Modul {
+  id: string;
+  tahap: string;
+  kanji: string;
+  artiKanji: string;
+  judul: string;
+  depan: string;
+  belakang: string;
+}
+
+interface Props {
+  daftarModul: Modul[];
+}
+
+const { daftarModul } = Astro.props;
+---
+
+<div class="kurikulum-geser" data-kurikulum-geser>
+  <div class="kurikulum-kontrol">
+    <button type="button" class="tombol tombol-garis" data-geser-prev aria-label="Modul sebelumnya">
+      &larr; Sebelumnya
+    </button>
+    <button type="button" class="tombol tombol-garis" data-geser-next aria-label="Modul berikutnya">
+      Berikutnya &rarr;
+    </button>
+  </div>
+
+  <div class="kurikulum-rel" data-kurikulum-rel tabindex="0" aria-label="Daftar modul kurikulum dapat digeser">
+    {
+      daftarModul.map((modul) => (
+        <div class="kurikulum-slide" data-slide>
+          <KartuBalik
+            tahap={modul.tahap}
+            kanji={modul.kanji}
+            artiKanji={modul.artiKanji}
+            judul={modul.judul}
+            depan={modul.depan}
+            belakang={modul.belakang}
+          />
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="kurikulum-titik" role="tablist" aria-label="Indikator modul">
+    {
+      daftarModul.map((modul, idx) => (
+        <button
+          type="button"
+          class={`titik ${idx === 0 ? 'aktif' : ''}`}
+          data-titik={idx}
+          aria-label={`Lihat ${modul.judul}`}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        />
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  (() => {
+    const wadah = document.querySelector('[data-kurikulum-geser]');
+    if (!wadah) return;
+
+    const rel = wadah.querySelector('[data-kurikulum-rel]');
+    const slides = Array.from(wadah.querySelectorAll('[data-slide]'));
+    const titiks = Array.from(wadah.querySelectorAll('[data-titik]'));
+    const btnPrev = wadah.querySelector('[data-geser-prev]');
+    const btnNext = wadah.querySelector('[data-geser-next]');
+
+    // Flip kartu balik
+    wadah.querySelectorAll('.kartu-balik-tombol').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const aktif = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', aktif ? 'false' : 'true');
+      });
+    });
+
+    if (!rel || slides.length === 0) return;
+
+    const perbaruiTitik = (idxAktif) => {
+      titiks.forEach((t, i) => {
+        const aktif = i === idxAktif;
+        t.classList.toggle('aktif', aktif);
+        t.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+      });
+    };
+
+    const geserKe = (idx) => {
+      const target = slides[Math.max(0, Math.min(slides.length - 1, idx))];
+      if (!target) return;
+      rel.scrollTo({
+        left: target.offsetLeft - rel.offsetLeft,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
+      perbaruiTitik(idx);
+    };
+
+    let indeksSekarang = 0;
+    btnPrev?.addEventListener('click', () => {
+      indeksSekarang = Math.max(0, indeksSekarang - 1);
+      geserKe(indeksSekarang);
+    });
+    btnNext?.addEventListener('click', () => {
+      indeksSekarang = Math.min(slides.length - 1, indeksSekarang + 1);
+      geserKe(indeksSekarang);
+    });
+
+    titiks.forEach((t, idx) => {
+      t.addEventListener('click', () => {
+        indeksSekarang = idx;
+        geserKe(idx);
+      });
+    });
+
+    rel.addEventListener(
+      'scroll',
+      () => {
+        const lebarSlide = slides[0].getBoundingClientRect().width + 16;
+        const idx = Math.round(rel.scrollLeft / lebarSlide);
+        indeksSekarang = Math.max(0, Math.min(slides.length - 1, idx));
+        perbaruiTitik(indeksSekarang);
+      },
+      { passive: true }
+    );
+  })();
+</script>
+
+<style>
+  .kurikulum-kontrol {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .kurikulum-rel {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(280px, 82%);
+    gap: var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .kurikulum-rel {
+      grid-auto-columns: minmax(310px, 44%);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .kurikulum-rel {
+      grid-auto-columns: minmax(300px, 32%);
+    }
+  }
+
+  .kurikulum-slide {
+    scroll-snap-align: start;
+  }
+
+  .kurikulum-titik {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .titik {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background-color: var(--border-strong);
+    cursor: pointer;
+    transition: transform var(--duration-fast) var(--ease-smooth), background-color var(--duration-fast);
+  }
+
+  .titik.aktif {
+    background-color: var(--sakura-700);
+    transform: scale(1.25);
+  }
+</style>

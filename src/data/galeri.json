@@ -1,0 +1,62 @@
+{
+  "catatan": "Foto asli menyusul. Seluruh item menggunakan placeholder lokal.",
+  "kategori": ["Semua", "Kelas", "Budaya", "Praktik", "Kegiatan"],
+  "item": [
+    {
+      "id": "galeri-1",
+      "judul": "Sesi Percakapan Bahasa Jepang (Contoh)",
+      "kategori": "Kelas",
+      "caption": "[Contoh] Latihan percakapan harian berpasangan di ruang kelas.",
+      "warna": "teal"
+    },
+    {
+      "id": "galeri-2",
+      "judul": "Pengenalan Etika Omotenashi (Contoh)",
+      "kategori": "Budaya",
+      "caption": "[Contoh] Praktik tata cara menyambut tamu dengan penuh hormat.",
+      "warna": "sakura"
+    },
+    {
+      "id": "galeri-3",
+      "judul": "Simulasi Resepsionis Hotel (Contoh)",
+      "kategori": "Praktik",
+      "caption": "[Contoh] Siswa berlatih menangani proses check-in tamu berbahasa Jepang.",
+      "warna": "emas"
+    },
+    {
+      "id": "galeri-4",
+      "judul": "Lokakarya Kaligrafi & Kanji (Contoh)",
+      "kategori": "Kegiatan",
+      "caption": "[Contoh] Mengenal huruf kanji dasar pariwisata melalui kegiatan kreatif.",
+      "warna": "teal"
+    },
+    {
+      "id": "galeri-5",
+      "judul": "Latihan Keigo & Telepon Tamu (Contoh)",
+      "kategori": "Kelas",
+      "caption": "[Contoh] Simulasi menerima reservasi dan menjawab pertanyaan secara sopan.",
+      "warna": "sakura"
+    },
+    {
+      "id": "galeri-6",
+      "judul": "Praktik Penataan Ruang Tamu (Contoh)",
+      "kategori": "Praktik",
+      "caption": "[Contoh] Pelatihan ketelitian dan standar kebersihan ruang penginapan.",
+      "warna": "emas"
+    },
+    {
+      "id": "galeri-7",
+      "judul": "Pengenalan Budaya Musim Jepang (Contoh)",
+      "kategori": "Budaya",
+      "caption": "[Contoh] Diskusi tradisi musiman Jepang yang sering ditanyakan wisatawan.",
+      "warna": "teal"
+    },
+    {
+      "id": "galeri-8",
+      "judul": "Sesi Persiapan Wawancara (Contoh)",
+      "kategori": "Kegiatan",
+      "caption": "[Contoh] Latihan perkenalan diri (jikoshoukai) bersama pembimbing.",
+      "warna": "sakura"
+    }
+  ]
+}

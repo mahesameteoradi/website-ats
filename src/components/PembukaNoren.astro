@@ -1,0 +1,91 @@
+<div class="noren-pembuka" data-noren aria-hidden="true" hidden>
+  <div class="noren-panel noren-kiri">
+    <span class="noren-kanji teks-jp" lang="ja">暁</span>
+  </div>
+  <div class="noren-panel noren-kanan">
+    <span class="noren-kanji teks-jp" lang="ja">旅</span>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const noren = document.querySelector('[data-noren]');
+    if (!noren) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    let sudahTampil = false;
+    try {
+      sudahTampil = window.sessionStorage.getItem('ats_noren_tampil') === '1';
+      if (!sudahTampil) {
+        window.sessionStorage.setItem('ats_noren_tampil', '1');
+      }
+    } catch {
+      sudahTampil = false;
+    }
+
+    if (sudahTampil) return;
+
+    noren.hidden = false;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        noren.classList.add('terbuka');
+      });
+    });
+
+    window.setTimeout(() => {
+      noren.hidden = true;
+    }, 1050);
+  })();
+</script>
+
+<style>
+  .noren-pembuka {
+    position: fixed;
+    inset: 0;
+    z-index: 180;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    pointer-events: none;
+  }
+
+  .noren-pembuka[hidden] {
+    display: none;
+  }
+
+  .noren-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--teal-900);
+    border-bottom: 6px solid var(--sakura-300);
+    transition:
+      transform 950ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 950ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .noren-kiri {
+    border-right: 1px solid rgba(251, 246, 238, 0.2);
+  }
+
+  .noren-kanan {
+    border-left: 1px solid rgba(251, 246, 238, 0.2);
+  }
+
+  .noren-kanji {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--washi);
+    opacity: 0.9;
+  }
+
+  .noren-pembuka.terbuka .noren-kiri {
+    transform: translateX(-102%);
+    opacity: 0.2;
+  }
+
+  .noren-pembuka.terbuka .noren-kanan {
+    transform: translateX(102%);
+    opacity: 0.2;
+  }
+</style>

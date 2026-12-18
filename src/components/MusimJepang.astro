@@ -1,0 +1,326 @@
+---
+import MotifSeigaiha from './motif/MotifSeigaiha.astro';
+import MotifSakura from './motif/MotifSakura.astro';
+import MotifWashi from './motif/MotifWashi.astro';
+
+interface MusimItem {
+  id: string;
+  nama: string;
+  kanji: string;
+  bulan: string;
+  tema: string;
+  judul: string;
+  ungkapan: string;
+  deskripsi: string;
+}
+
+interface Props {
+  lencana: string;
+  judul: string;
+  subjudul: string;
+  daftar: MusimItem[];
+}
+
+const { lencana, judul, subjudul, daftar } = Astro.props;
+---
+
+<section class="bagian musim-bagian" data-musim aria-labelledby="judul-musim">
+  <div class="musim-pola" aria-hidden="true">
+    <MotifSeigaiha idPola="seigaiha-musim" warna="var(--teal-600)" opasitas={0.07} />
+  </div>
+
+  <div class="wadah musim-wadah">
+    <div class="musim-kepala" data-reveal>
+      <span class="lencana-contoh">{lencana}</span>
+      <h2 id="judul-musim">{judul}</h2>
+      <p class="musim-subjudul">{subjudul}</p>
+    </div>
+
+    <div class="musim-tab-daftar" role="tablist" aria-label="Pilih musim Jepang">
+      {
+        daftar.map((m, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-musim-${m.id}`}
+            class={`musim-tab tema-${m.tema} ${idx === 0 ? 'aktif' : ''}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls={`panel-musim-${m.id}`}
+            data-musim-tab={idx}
+          >
+            <span class="musim-kanji teks-jp" lang="ja">{m.kanji}</span>
+            <span class="musim-tab-teks">
+              <span class="musim-nama">{m.nama}</span>
+              <span class="musim-bulan">{m.bulan}</span>
+            </span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="musim-panel-wadah">
+      {
+        daftar.map((m, idx) => (
+          <article
+            id={`panel-musim-${m.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-musim-${m.id}`}
+            class={`musim-panel tema-${m.tema}`}
+            hidden={idx !== 0}
+            data-musim-panel={idx}
+          >
+            <MotifWashi idFilter={`washi-musim-${m.id}`} />
+            <div class="musim-panel-grid">
+              <div class="musim-panel-kanji-kotak" aria-hidden="true">
+                <MotifSakura ukuran={28} warna="var(--sakura-300)" />
+                <span class="musim-panel-kanji teks-jp" lang="ja">{m.kanji}</span>
+                <span class="musim-panel-bulan">{m.bulan}</span>
+              </div>
+
+              <div class="musim-panel-isi">
+                <h3>{m.judul}</h3>
+                <p class="musim-ungkapan">
+                  <span lang="ja" class="teks-jp">{m.ungkapan}</span>
+                </p>
+                <p class="musim-deskripsi">{m.deskripsi}</p>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const wadah = document.querySelector('[data-musim]');
+    if (!wadah) return;
+
+    const tabs = Array.from(wadah.querySelectorAll('[data-musim-tab]'));
+    const panels = Array.from(wadah.querySelectorAll('[data-musim-panel]'));
+
+    const pilihMusim = (idx) => {
+      tabs.forEach((t, i) => {
+        const aktif = i === idx;
+        t.classList.toggle('aktif', aktif);
+        t.setAttribute('aria-selected', aktif ? 'true' : 'false');
+      });
+      panels.forEach((p, i) => {
+        p.hidden = i !== idx;
+      });
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => pilihMusim(idx));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = (idx + 1) % tabs.length;
+          pilihMusim(next);
+          tabs[next].focus();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = (idx - 1 + tabs.length) % tabs.length;
+          pilihMusim(prev);
+          tabs[prev].focus();
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .musim-bagian {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--washi);
+  }
+
+  .musim-pola {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .musim-wadah {
+    position: relative;
+  }
+
+  .musim-kepala {
+    max-width: 680px;
+    margin-bottom: var(--space-8);
+  }
+
+  .musim-kepala h2 {
+    margin-top: var(--space-3);
+  }
+
+  .musim-subjudul {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .musim-tab-daftar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .musim-tab-daftar {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+  }
+
+  .musim-tab {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 58px;
+    padding: var(--space-3) var(--space-4);
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    background-color: var(--washi-elevated);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      transform var(--duration-fast) var(--ease-smooth),
+      border-color var(--duration-fast) var(--ease-smooth),
+      background-color var(--duration-fast) var(--ease-smooth);
+  }
+
+  .musim-tab:hover {
+    transform: translateY(-2px);
+    border-color: var(--teal-600);
+  }
+
+  .musim-tab.aktif {
+    background-color: var(--teal-900);
+    border-color: var(--teal-900);
+    color: var(--washi);
+    box-shadow: var(--shadow-card);
+  }
+
+  .musim-kanji {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--sakura-100);
+    color: var(--sakura-800);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .musim-tab.aktif .musim-kanji {
+    background-color: var(--sakura-300);
+    color: var(--teal-900);
+  }
+
+  .musim-tab-teks {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .musim-nama {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-sm);
+  }
+
+  .musim-bulan {
+    font-size: var(--text-xs);
+    opacity: 0.78;
+  }
+
+  .musim-panel {
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--border-soft);
+    box-shadow: var(--shadow-card);
+    background-color: var(--washi-elevated);
+    animation: panelMasuk 360ms var(--ease-smooth);
+  }
+
+  .musim-panel.tema-sakura {
+    background: linear-gradient(135deg, var(--washi-elevated) 0%, var(--sakura-100) 100%);
+  }
+
+  .musim-panel.tema-teal {
+    background: linear-gradient(135deg, var(--washi-elevated) 0%, var(--teal-100) 100%);
+  }
+
+  .musim-panel.tema-emas {
+    background: linear-gradient(135deg, var(--washi-elevated) 0%, rgba(201, 162, 75, 0.2) 100%);
+  }
+
+  .musim-panel.tema-salju {
+    background: linear-gradient(135deg, #ffffff 0%, var(--teal-100) 100%);
+  }
+
+  .musim-panel-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .musim-panel-grid {
+      grid-template-columns: 170px 1fr;
+    }
+  }
+
+  .musim-panel-kanji-kotak {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border-radius: var(--radius-md);
+    background-color: var(--teal-900);
+    color: var(--washi);
+    text-align: center;
+  }
+
+  .musim-panel-kanji {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .musim-panel-bulan {
+    font-size: var(--text-xs);
+    color: var(--sakura-300);
+    font-weight: 600;
+  }
+
+  .musim-panel-isi h3 {
+    margin-bottom: var(--space-3);
+  }
+
+  .musim-ungkapan {
+    padding: var(--space-3) var(--space-4);
+    border-left: 3px solid var(--sakura-700);
+    border-radius: var(--radius-sm);
+    background-color: rgba(255, 253, 249, 0.85);
+    color: var(--teal-900);
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+
+  .musim-deskripsi {
+    margin: 0;
+    color: var(--text-muted);
+  }
+</style>

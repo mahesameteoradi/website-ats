@@ -1,0 +1,120 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import KartuBerita from '../../components/KartuBerita.astro';
+
+const semuaBerita = (await getCollection('berita')).sort((a, b) =>
+  b.data.tanggal.localeCompare(a.data.tanggal)
+);
+
+const kategoriList = ['Semua', ...new Set(semuaBerita.map((b) => b.data.kategori))];
+---
+
+<Base judul="Berita" halamanAktif="/berita">
+  <section class="bagian halaman-kepala">
+    <div class="wadah">
+      <span class="lencana-contoh">Artikel Contoh Sementara</span>
+      <h1>Berita &amp; Panduan</h1>
+      <p class="subjudul">Informasi terbaru, pengumuman pendaftaran, serta tips belajar bahasa Jepang.</p>
+    </div>
+  </section>
+
+  <section class="bagian" data-berita-halaman>
+    <div class="wadah">
+      <div class="berita-filter" role="group" aria-label="Filter kategori berita">
+        {
+          kategoriList.map((kat, idx) => (
+            <button
+              type="button"
+              class={`chip ${idx === 0 ? 'aktif' : ''}`}
+              data-berita-filter={kat}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {kat}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="berita-grid">
+        {
+          semuaBerita.map((artikel) => (
+            <div data-berita-item data-kategori={artikel.data.kategori}>
+              <KartuBerita
+                slug={artikel.id}
+                judul={artikel.data.judul}
+                tanggal={artikel.data.tanggal}
+                kategori={artikel.data.kategori}
+                ringkasan={artikel.data.ringkasan}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  (() => {
+    const wadah = document.querySelector('[data-berita-halaman]');
+    if (!wadah) return;
+
+    const btns = Array.from(wadah.querySelectorAll('[data-berita-filter]'));
+    const items = Array.from(wadah.querySelectorAll('[data-berita-item]'));
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const kat = btn.getAttribute('data-berita-filter') || 'Semua';
+        btns.forEach((b) => {
+          const aktif = b === btn;
+          b.classList.toggle('aktif', aktif);
+          b.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+        });
+        items.forEach((el) => {
+          el.hidden = !(kat === 'Semua' || el.getAttribute('data-kategori') === kat);
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .halaman-kepala {
+    background: linear-gradient(180deg, var(--teal-100), var(--washi));
+  }
+  .halaman-kepala h1 {
+    margin-top: var(--space-3);
+  }
+  .subjudul {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .berita-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+  .chip {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background-color: var(--washi-elevated);
+    color: var(--teal-900);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+  .chip.aktif {
+    background-color: var(--teal-800);
+    border-color: var(--teal-800);
+    color: var(--washi);
+  }
+  .berita-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-6);
+  }
+</style>

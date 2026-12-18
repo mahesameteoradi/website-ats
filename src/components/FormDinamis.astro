@@ -1,0 +1,491 @@
+---
+import MotifSakura from './motif/MotifSakura.astro';
+
+interface Kolom {
+  kunci: string;
+  label: string;
+  tipe: string;
+  wajib?: boolean;
+  placeholder?: string;
+  bantuan?: string;
+  panjang_maks?: number;
+  opsi?: string[] | null;
+  bagian?: string;
+}
+
+interface Props {
+  slug: string;
+  judul: string;
+  deskripsi: string;
+  kolom: Kolom[];
+}
+
+const { slug, judul, deskripsi, kolom } = Astro.props;
+
+// Kelompokkan kolom berdasarkan properti opsional "bagian" sambil menjaga urutan kemunculan
+const kelompok: { nama: string; daftar: Kolom[] }[] = [];
+for (const k of kolom) {
+  const namaBagian = k.bagian || 'Informasi Pendaftaran';
+  let grup = kelompok.find((g) => g.nama === namaBagian);
+  if (!grup) {
+    grup = { nama: namaBagian, daftar: [] };
+    kelompok.push(grup);
+  }
+  grup.daftar.push(k);
+}
+
+const jumlahWajib = kolom.filter((k) => k.wajib).length;
+---
+
+<div class="form-dinamis-kartu" data-form-wadah>
+  <div class="form-kepala">
+    <h2>{judul}</h2>
+    <p>{deskripsi}</p>
+    <p class="form-progres" data-form-progres aria-live="polite">
+      0 dari {jumlahWajib} kolom wajib terisi
+    </p>
+  </div>
+
+  <form class="form-dinamis" data-form-dinamis={slug} novalidate>
+    <!-- Kolom jebakan (honeypot), tidak terlihat oleh pengguna manusia -->
+    <div class="honeypot-wadah" aria-hidden="true">
+      <label for="situs_web">Situs web</label>
+      <input
+        id="situs_web"
+        name="situs_web"
+        type="text"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    {
+      kelompok.map((grup) => (
+        <fieldset class="form-bagian">
+          <legend class="form-bagian-judul">{grup.nama}</legend>
+
+          {grup.daftar.map((k) => {
+            const idInput = `kolom-${k.kunci}`;
+            const idGalat = `galat-${k.kunci}`;
+            const idBantuan = `bantuan-${k.kunci}`;
+            const describedBy = [k.bantuan ? idBantuan : '', idGalat].filter(Boolean).join(' ');
+
+            return (
+              <div class="kolom-grup" data-kolom-grup={k.kunci} data-wajib={k.wajib ? 'true' : 'false'}>
+                {k.tipe !== 'checkbox' && (
+                  <label class="kolom-label" for={k.tipe === 'radio' ? undefined : idInput}>
+                    {k.label}
+                    {k.wajib && <span class="tanda-wajib" aria-hidden="true"> *</span>}
+                  </label>
+                )}
+
+                {k.tipe === 'textarea' ? (
+                  <textarea
+                    id={idInput}
+                    name={k.kunci}
+                    rows="3"
+                    required={k.wajib}
+                    maxlength={k.panjang_maks}
+                    placeholder={k.placeholder || ''}
+                    aria-describedby={describedBy}
+                    class="kolom-kontrol"
+                  />
+                ) : k.tipe === 'select' ? (
+                  <select
+                    id={idInput}
+                    name={k.kunci}
+                    required={k.wajib}
+                    aria-describedby={describedBy}
+                    class="kolom-kontrol"
+                  >
+                    <option value="">-- Pilih {k.label} --</option>
+                    {(k.opsi || []).map((o) => (
+                      <option value={o}>{o}</option>
+                    ))}
+                  </select>
+                ) : k.tipe === 'radio' ? (
+                  <div class="opsi-daftar" role="radiogroup" aria-label={k.label}>
+                    {(k.opsi || []).map((o, idx) => (
+                      <label class="opsi-item">
+                        <input
+                          type="radio"
+                          name={k.kunci}
+                          value={o}
+                          required={k.wajib && idx === 0}
+                        />
+                        <span>{o}</span>
+                      </label>
+                    ))}
+                  </div>
+                ) : k.tipe === 'checkbox' ? (
+                  <label class="opsi-item">
+                    <input
+                      id={idInput}
+                      type="checkbox"
+                      name={k.kunci}
+                      required={k.wajib}
+                      aria-describedby={describedBy}
+                    />
+                    <span>
+                      {k.label}
+                      {k.wajib && <span class="tanda-wajib" aria-hidden="true"> *</span>}
+                    </span>
+                  </label>
+                ) : (
+                  <input
+                    id={idInput}
+                    name={k.kunci}
+                    type={k.tipe}
+                    required={k.wajib}
+                    maxlength={k.panjang_maks}
+                    placeholder={k.placeholder || ''}
+                    aria-describedby={describedBy}
+                    class="kolom-kontrol"
+                  />
+                )}
+
+                {k.bantuan && (
+                  <p id={idBantuan} class="kolom-bantuan">
+                    {k.bantuan}
+                  </p>
+                )}
+
+                <p id={idGalat} class="kolom-galat" data-galat={k.kunci} aria-live="polite" />
+              </div>
+            );
+          })}
+        </fieldset>
+      ))
+    }
+
+    <div class="form-status-global" data-status-global aria-live="polite"></div>
+
+    <button type="submit" class="tombol tombol-utama tombol-kirim" data-tombol-kirim>
+      Kirim Pendaftaran
+    </button>
+  </form>
+
+  <div class="kartu-sukses" data-kartu-sukses hidden>
+    <div class="sukses-sakura" aria-hidden="true">
+      <MotifSakura ukuran={44} />
+      <MotifSakura ukuran={30} warna="var(--sakura-700)" />
+      <MotifSakura ukuran={36} />
+    </div>
+    <h3>Terima Kasih!</h3>
+    <p data-pesan-sukses>
+      Pendaftaranmu telah tercatat sebagai simulasi UI. Tim kami akan menghubungimu setelah tahap backend aktif.
+    </p>
+    <button type="button" class="tombol tombol-sekunder" data-ulang-form>
+      Isi Formulir Lagi
+    </button>
+  </div>
+</div>
+
+<script>
+  import { kirimFormulir } from '../scripts/formulir.js';
+
+  (() => {
+    const wadah = document.querySelector('[data-form-wadah]');
+    if (!wadah) return;
+
+    const form = wadah.querySelector('[data-form-dinamis]');
+    const progresEl = wadah.querySelector('[data-form-progres]');
+    const statusGlobal = wadah.querySelector('[data-status-global]');
+    const tombolKirim = wadah.querySelector('[data-tombol-kirim]');
+    const kartuSukses = wadah.querySelector('[data-kartu-sukses]');
+    const pesanSukses = wadah.querySelector('[data-pesan-sukses]');
+    const tombolUlang = wadah.querySelector('[data-ulang-form]');
+
+    if (!(form instanceof HTMLFormElement)) return;
+
+    const slug = form.getAttribute('data-form-dinamis') || 'pendaftaran';
+    const grups = Array.from(form.querySelectorAll('[data-kolom-grup]'));
+    const jumlahWajib = grups.filter((g) => g.getAttribute('data-wajib') === 'true').length;
+
+    const ambilNilaiKolom = (grup) => {
+      const radios = grup.querySelectorAll('input[type="radio"]');
+      if (radios.length > 0) {
+        const terpilih = Array.from(radios).find((r) => r instanceof HTMLInputElement && r.checked);
+        return terpilih instanceof HTMLInputElement ? terpilih.value : '';
+      }
+      const checkbox = grup.querySelector('input[type="checkbox"]');
+      if (checkbox instanceof HTMLInputElement) {
+        return checkbox.checked ? 'ya' : '';
+      }
+      const kontrol = grup.querySelector('input, textarea, select');
+      if (kontrol instanceof HTMLInputElement || kontrol instanceof HTMLTextAreaElement || kontrol instanceof HTMLSelectElement) {
+        return kontrol.value.trim();
+      }
+      return '';
+    };
+
+    const perbaruiProgres = () => {
+      let terisi = 0;
+      grups.forEach((g) => {
+        if (g.getAttribute('data-wajib') === 'true' && ambilNilaiKolom(g) !== '') {
+          terisi += 1;
+        }
+      });
+      if (progresEl) {
+        progresEl.textContent = `${terisi} dari ${jumlahWajib} kolom wajib terisi`;
+      }
+    };
+
+    const validasiGrup = (grup) => {
+      const kunci = grup.getAttribute('data-kolom-grup') || '';
+      const wajib = grup.getAttribute('data-wajib') === 'true';
+      const galatEl = grup.querySelector(`[data-galat="${kunci}"]`);
+      const kontrol = grup.querySelector('input:not([type="radio"]):not([type="checkbox"]), textarea, select');
+      const nilai = ambilNilaiKolom(grup);
+
+      let pesan = '';
+      if (wajib && !nilai) {
+        pesan = 'Kolom ini wajib diisi.';
+      } else if (nilai && kontrol instanceof HTMLInputElement) {
+        if (kontrol.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nilai)) {
+          pesan = 'Format email belum valid.';
+        } else if (kontrol.type === 'tel' && !/^[0-9+\-\s()]{8,18}$/.test(nilai)) {
+          pesan = 'Masukkan nomor HP yang wajar (8–18 digit).';
+        }
+      }
+
+      if (
+        (kontrol instanceof HTMLInputElement || kontrol instanceof HTMLTextAreaElement) &&
+        kontrol.maxLength > 0 &&
+        nilai.length > kontrol.maxLength
+      ) {
+        pesan = `Maksimal ${kontrol.maxLength} karakter.`;
+      }
+
+      if (galatEl) galatEl.textContent = pesan;
+      grup.classList.toggle('ada-galat', Boolean(pesan));
+      return !pesan;
+    };
+
+    form.addEventListener('input', (e) => {
+      perbaruiProgres();
+      if (e.target instanceof Element) {
+        const grup = e.target.closest('[data-kolom-grup]');
+        if (grup && grup.classList.contains('ada-galat')) {
+          validasiGrup(grup);
+        }
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Cek honeypot
+      const honeypot = form.querySelector('input[name="situs_web"]');
+      if (honeypot instanceof HTMLInputElement && honeypot.value.trim() !== '') {
+        return;
+      }
+
+      let semuaValid = true;
+      let fokusPertama = null;
+
+      grups.forEach((g) => {
+        const ok = validasiGrup(g);
+        if (!ok) {
+          semuaValid = false;
+          if (!fokusPertama) {
+            fokusPertama = g.querySelector('input, textarea, select');
+          }
+        }
+      });
+
+      if (!semuaValid) {
+        if (statusGlobal) {
+          statusGlobal.textContent = 'Mohon periksa kembali kolom yang masih memiliki kesalahan.';
+        }
+        if (fokusPertama instanceof HTMLElement) fokusPertama.focus();
+        return;
+      }
+
+      if (statusGlobal) statusGlobal.textContent = 'Mengirim formulir...';
+      if (tombolKirim instanceof HTMLButtonElement) {
+        tombolKirim.disabled = true;
+        tombolKirim.textContent = 'Memproses...';
+      }
+
+      const dataKirim = {};
+      grups.forEach((g) => {
+        const kunci = g.getAttribute('data-kolom-grup');
+        if (kunci) dataKirim[kunci] = ambilNilaiKolom(g);
+      });
+
+      const hasil = await kirimFormulir(slug, dataKirim);
+      if (hasil.ok) {
+        form.hidden = true;
+        if (kartuSukses) kartuSukses.hidden = false;
+        if (pesanSukses) pesanSukses.textContent = hasil.pesan;
+      }
+
+      if (tombolKirim instanceof HTMLButtonElement) {
+        tombolKirim.disabled = false;
+        tombolKirim.textContent = 'Kirim Pendaftaran';
+      }
+    });
+
+    tombolUlang?.addEventListener('click', () => {
+      form.reset();
+      grups.forEach((g) => {
+        g.classList.remove('ada-galat');
+        const galatEl = g.querySelector('[data-galat]');
+        if (galatEl) galatEl.textContent = '';
+      });
+      if (statusGlobal) statusGlobal.textContent = '';
+      perbaruiProgres();
+      if (kartuSukses) kartuSukses.hidden = true;
+      form.hidden = false;
+    });
+
+    perbaruiProgres();
+  })();
+</script>
+
+<style>
+  .form-dinamis-kartu {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background-color: var(--washi-elevated);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-card);
+  }
+
+  .form-kepala {
+    margin-bottom: var(--space-6);
+  }
+
+  .form-progres {
+    display: inline-block;
+    margin: 0;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background-color: var(--teal-100);
+    color: var(--teal-900);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+
+  .honeypot-wadah {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-bagian {
+    margin: 0 0 var(--space-6);
+    padding: var(--space-4);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+  }
+
+  .form-bagian-judul {
+    padding-inline: var(--space-2);
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--teal-800);
+  }
+
+  .kolom-grup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-bottom: var(--space-4);
+  }
+
+  .kolom-grup:last-child {
+    margin-bottom: 0;
+  }
+
+  .kolom-label {
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--teal-900);
+  }
+
+  .tanda-wajib {
+    color: var(--aka);
+  }
+
+  .kolom-kontrol {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background-color: #ffffff;
+  }
+
+  .ada-galat .kolom-kontrol {
+    border-color: var(--aka);
+  }
+
+  .kolom-bantuan {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .kolom-galat {
+    margin: 0;
+    min-height: 1em;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--aka);
+  }
+
+  .opsi-daftar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .opsi-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .form-status-global {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--aka);
+  }
+
+  .tombol-kirim[disabled] {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .kartu-sukses {
+    text-align: center;
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .sukses-sakura {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+    animation: sakuraSukses 700ms var(--ease-smooth);
+  }
+
+  @keyframes sakuraSukses {
+    from {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+</style>

@@ -1,0 +1,36 @@
+{
+  "namaSekolah": "LPKS Akatsuki Tourism School",
+  "singkatan": "ATS",
+  "kanjiNama": "暁観光学院",
+  "artiKanji": "Akademi Pariwisata Fajar",
+  "slogan": "Langkah Pasti Menuju Karier Pariwisata di Jepang",
+  "deskripsiSingkat": "LPKS Akatsuki Tourism School adalah lembaga pelatihan kerja dan pendidikan pariwisata serta bahasa Jepang yang mempersiapkan siswa menuju program Tokyo Class dan karier di industri perhotelan Jepang.",
+  "kontak": {
+    "alamat": "Jl. Binaria, Anturan, Kec. Buleleng, Kabupaten Buleleng, Bali",
+    "jamLayanan": "Senin – Jumat, 08.00 – 14.00",
+    "whatsappNomor": "6287890397241",
+    "whatsappTampil": "+62 878-9039-7241",
+    "email": "Akatsukitourismschool@gmail.com"
+  },
+  "navigasi": [
+    { "label": "Beranda", "href": "/" },
+    { "label": "Tentang", "href": "/tentang" },
+    { "label": "Program", "href": "/program" },
+    { "label": "Galeri", "href": "/galeri" },
+    { "label": "Berita", "href": "/berita" },
+    { "label": "Kuis", "href": "/kuis" },
+    { "label": "Kata Jepang", "href": "/kata-jepang" },
+    { "label": "Kontak", "href": "/kontak" }
+  ],
+  "ctaUtama": {
+    "label": "Daftar",
+    "labelLengkap": "Daftar Sekarang",
+    "href": "/daftar"
+  },
+  "footer": {
+    "judulTautan": "Jelajahi",
+    "judulKontak": "Kontak & Layanan",
+    "catatan": "LPKS Akatsuki Tourism School — Buleleng, Bali.",
+    "hakCipta": "LPKS Akatsuki Tourism School (ATS)"
+  }
+}

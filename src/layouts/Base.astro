@@ -1,0 +1,64 @@
+---
+import '@fontsource/shippori-mincho-b1/700.css';
+import '@fontsource/noto-sans-jp/400.css';
+import '@fontsource/noto-sans-jp/700.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+import Header from '../components/Header.astro';
+import MenuHP from '../components/MenuHP.astro';
+import Footer from '../components/Footer.astro';
+import TombolDaftarMengambang from '../components/TombolDaftarMengambang.astro';
+import profil from '../data/profil.json';
+import { withBase } from '../config.js';
+
+interface Props {
+  judul?: string;
+  deskripsi?: string;
+  halamanAktif?: string;
+}
+
+const {
+  judul = profil.namaSekolah,
+  deskripsi = profil.deskripsiSingkat,
+  halamanAktif = '/',
+} = Astro.props;
+
+const judulLengkap = judul === profil.namaSekolah ? judul : `${judul} — ${profil.namaSekolah}`;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{judulLengkap}</title>
+    <meta name="description" content={deskripsi} />
+    <link rel="icon" type="image/jpeg" href={withBase('/logo-ats.jpg')} />
+    <link rel="apple-touch-icon" href={withBase('/logo-ats.jpg')} />
+  </head>
+  <body>
+    <a href="#konten-utama" class="skip-link">Lompat ke konten</a>
+
+    <Header halamanAktif={halamanAktif} />
+    <MenuHP halamanAktif={halamanAktif} />
+
+    <main id="konten-utama" tabindex="-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <TombolDaftarMengambang halamanAktif={halamanAktif} />
+
+    <script>
+      import { initNavigasi } from '../scripts/navigasi.js';
+      import { initAnimasiUmum } from '../scripts/animasi.js';
+      initNavigasi();
+      initAnimasiUmum();
+    </script>
+  </body>
+</html>
