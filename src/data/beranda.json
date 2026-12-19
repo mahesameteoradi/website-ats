@@ -10,44 +10,48 @@
   },
   "perjalanan": {
     "judul": "Perjalanan ke Tokyo",
-    "subjudul": "Empat langkah terarah dari bangku belajar hingga berkarier di Jepang.",
-    "petunjuk": "Ketuk tiap pemberhentian atau gulir halaman untuk menelusuri alur.",
+    "subjudul": "Lima tahapan terstruktur dari konsultasi awal hingga keberangkatan dan penempatan kerja di Jepang.",
+    "petunjuk": "Ikuti alur langkah di bawah ini dari awal hingga siap berkarier di Jepang.",
     "pemberhentian": [
       {
-        "id": "daftar",
-        "urutan": "01",
-        "judul": "Daftar",
-        "kanji": "応募",
-        "artiKanji": "Pendaftaran",
-        "ringkasan": "Lengkapi formulir pendaftaran dan ikuti sesi konsultasi awal bersama tim pembimbing.",
-        "detail": "[Contoh] Calon siswa mengisi data diri, memilih program yang sesuai, dan mendapatkan jadwal wawancara singkat untuk memetakan kesiapan belajar."
+        "id": "konsultasi",
+        "urutan": "1",
+        "judul": "Konsultasi & Pemilihan Program",
+        "kanji": "相談",
+        "artiKanji": "Konsultasi",
+        "ringkasan": "Konsultasi minat, pemetaan potensi, dan pemilihan program kelas serta sektor kerja pariwisata di Jepang yang dituju."
       },
       {
-        "id": "belajar",
-        "urutan": "02",
-        "judul": "Belajar",
+        "id": "pelatihan",
+        "urutan": "2",
+        "judul": "Pelatihan Bahasa & Budaya",
         "kanji": "学ぶ",
         "artiKanji": "Belajar",
-        "ringkasan": "Pendalaman bahasa Jepang, tata krama kerja, dan praktik layanan pariwisata.",
-        "detail": "[Contoh] Kurikulum memadukan percakapan bahasa Jepang sehari-hari, istilah perhotelan, serta simulasi pelayanan tamu bergaya Jepang."
+        "ringkasan": "Belajar bahasa Jepang intensif sesuai standar industri serta pembekalan etos kerja profesional dan budaya omotenashi."
       },
       {
-        "id": "magang",
-        "urutan": "03",
-        "judul": "Magang",
-        "kanji": "実習",
-        "artiKanji": "Praktik",
-        "ringkasan": "Penempatan praktik lapangan bersama mitra industri yang terverifikasi.",
-        "detail": "[Contoh] Siswa berlatih langsung di lingkungan kerja nyata untuk mengasah ketelitian, komunikasi, dan kerja tim lintas budaya."
+        "id": "ujian",
+        "urutan": "3",
+        "judul": "Ujian Sertifikasi & Wawancara",
+        "kanji": "試験",
+        "artiKanji": "Ujian",
+        "ringkasan": "Mengikuti ujian resmi sertifikasi bahasa Jepang dan wawancara kerja langsung dengan user atau lembaga di Jepang."
       },
       {
-        "id": "karier",
-        "urutan": "04",
-        "judul": "Karier",
-        "kanji": "未来",
-        "artiKanji": "Masa Depan",
-        "ringkasan": "Melangkah percaya diri menuju dunia kerja pariwisata di Jepang.",
-        "detail": "[Contoh] Lulusan dibekali kesiapan wawancara, portofolio kompetensi, dan pemahaman budaya kerja untuk meniti karier jangka panjang."
+        "id": "visa",
+        "urutan": "4",
+        "judul": "Pemberkasan & Legalitas Visa",
+        "kanji": "手続",
+        "artiKanji": "Prosedur",
+        "ringkasan": "Pengurusan dokumen legal, kontrak kerja, visa, dan izin tinggal resmi (COE / Working Permit)."
+      },
+      {
+        "id": "keberangkatan",
+        "urutan": "5",
+        "judul": "Keberangkatan & Penempatan",
+        "kanji": "出発",
+        "artiKanji": "Berangkat",
+        "ringkasan": "Pelepasan resmi dan pendampingan kedatangan hingga Anda mulai berkarier di Jepang."
       }
     ]
   },
