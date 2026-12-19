@@ -1,6 +1,6 @@
 {
   "catatan": "Foto asli menyusul. Seluruh item menggunakan placeholder lokal.",
-  "kategori": ["Semua", "Kelas", "Budaya", "Praktik", "Kegiatan"],
+  "kategori": ["Semua", "Kelas", "Budaya", "Kegiatan"],
   "item": [
     {
       "id": "galeri-1",
@@ -13,15 +13,8 @@
       "id": "galeri-2",
       "judul": "Pengenalan Etika Omotenashi (Contoh)",
       "kategori": "Budaya",
-      "caption": "[Contoh] Praktik tata cara menyambut tamu dengan penuh hormat.",
+      "caption": "[Contoh] Pengenalan tata cara menyambut tamu dengan penuh hormat.",
       "warna": "sakura"
-    },
-    {
-      "id": "galeri-3",
-      "judul": "Simulasi Resepsionis Hotel (Contoh)",
-      "kategori": "Praktik",
-      "caption": "[Contoh] Siswa berlatih menangani proses check-in tamu berbahasa Jepang.",
-      "warna": "emas"
     },
     {
       "id": "galeri-4",
@@ -32,17 +25,10 @@
     },
     {
       "id": "galeri-5",
-      "judul": "Latihan Keigo & Telepon Tamu (Contoh)",
+      "judul": "Latihan Keigo & Komunikasi Tamu (Contoh)",
       "kategori": "Kelas",
-      "caption": "[Contoh] Simulasi menerima reservasi dan menjawab pertanyaan secara sopan.",
+      "caption": "[Contoh] Latihan menerima reservasi dan menjawab pertanyaan secara sopan.",
       "warna": "sakura"
-    },
-    {
-      "id": "galeri-6",
-      "judul": "Praktik Penataan Ruang Tamu (Contoh)",
-      "kategori": "Praktik",
-      "caption": "[Contoh] Pelatihan ketelitian dan standar kebersihan ruang penginapan.",
-      "warna": "emas"
     },
     {
       "id": "galeri-7",

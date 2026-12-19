@@ -4,7 +4,7 @@
     "kanjiVertikal": "夜明け",
     "artiKanjiVertikal": "Fajar",
     "judul": "Mulai Fajar Karier Pariwisata Kamu Menuju Jepang",
-    "subjudul": "Bekal bahasa Jepang, etika omotenashi, dan pendampingan terstruktur menuju program Tokyo Class serta magang resmi industri perhotelan.",
+    "subjudul": "Bekal bahasa Jepang, etika omotenashi, dan pendampingan terstruktur menuju program Tokyo Class dan karier di industri perhotelan Jepang.",
     "tombolUtama": { "label": "Daftar Sekarang", "href": "/daftar" },
     "tombolSekunder": { "label": "Lihat Program", "href": "/program" }
   },
@@ -62,12 +62,12 @@
   },
   "sorotanProgram": {
     "judul": "Sorotan Program",
-    "subjudul": "Dirancang agar siswa siap bahasa, sikap kerja, dan praktik pariwisata.",
+    "subjudul": "Dirancang agar siswa siap bahasa, sikap kerja, dan wawasan pariwisata Jepang.",
     "tautanSemua": { "label": "Pelajari Kurikulum Lengkap", "href": "/program" }
   },
   "cuplikanGaleri": {
     "judul": "Suasana Belajar & Kegiatan",
-    "subjudul": "Dokumentasi kegiatan kelas, praktik layanan, dan pengenalan budaya Jepang.",
+    "subjudul": "Dokumentasi kegiatan kelas dan pengenalan budaya Jepang.",
     "tautanSemua": { "label": "Buka Galeri", "href": "/galeri" }
   },
   "cuplikanBerita": {
@@ -197,7 +197,7 @@
         "peran": "Peserta Simulasi Perhotelan",
         "kanji": "信",
         "artiKanji": "Percaya",
-        "teks": "[Contoh] Latihan roleplay resepsionis membuat saya paham bahwa bahasa sopan di Jepang bukan sekadar kata-kata, melainkan sikap tenang dan penuh perhatian."
+        "teks": "[Contoh] Latihan percakapan layanan tamu membuat saya paham bahwa bahasa sopan di Jepang bukan sekadar kata-kata, melainkan sikap tenang dan penuh perhatian."
       },
       {
         "nama": "[Contoh Pengajar]",

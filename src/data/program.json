@@ -22,7 +22,7 @@
       "judul": "Etika & Budaya Kerja Jepang",
       "ringkasan": "Membentuk kebiasaan disiplin, ketelitian, dan komunikasi sopan (keigo) sejak hari pertama.",
       "poin": [
-        "[Contoh] Praktik salam, postur, dan penggunaan bahasa hormat",
+        "[Contoh] Pembiasaan salam, postur, dan penggunaan bahasa hormat",
         "[Contoh] Pengenalan budaya kerja tim di perusahaan Jepang",
         "[Contoh] Studi kasus penanganan tamu lintas budaya"
       ]
@@ -52,7 +52,7 @@
       "tahap": "Modul 03 • Contoh",
       "kanji": "接客",
       "artiKanji": "Layanan Tamu",
-      "judul": "Praktik Omotenashi",
+      "judul": "Etika Omotenashi & Layanan Tamu",
       "depan": "Standar sikap tubuh, senyum, ketepatan waktu, dan kepekaan terhadap kebutuhan tamu.",
       "belakang": "[Contoh] Simulasi langsung skenario check-in, reservasi, dan penanganan keluhan secara tenang."
     },
@@ -70,15 +70,15 @@
       "tahap": "Modul 05 • Contoh",
       "kanji": "面接",
       "artiKanji": "Wawancara",
-      "judul": "Persiapan Magang & Wawancara",
-      "depan": "Simulasi wawancara kerja dengan perusahaan mitra serta penyusunan profil diri.",
+      "judul": "Persiapan Ujian & Wawancara",
+      "depan": "Simulasi wawancara kerja dengan user/perusahaan Jepang serta penyusunan profil diri.",
       "belakang": "[Contoh] Pendampingan etika wawancara, cara menjawab pertanyaan, dan kesiapan mental sebelum berangkat."
     }
   ],
   "jadwalContoh": [
     { "waktu": "08.00 – 08.30", "kegiatan": "[Contoh] Apel pagi, salam (aisatsu), dan latihan kosakata harian" },
     { "waktu": "08.30 – 10.30", "kegiatan": "[Contoh] Sesi bahasa Jepang terstruktur & tata bahasa" },
-    { "waktu": "10.45 – 12.15", "kegiatan": "[Contoh] Praktik percakapan layanan tamu & keigo" },
+    { "waktu": "10.45 – 12.15", "kegiatan": "[Contoh] Latihan percakapan layanan tamu & keigo" },
     { "waktu": "13.15 – 15.00", "kegiatan": "[Contoh] Simulasi perhotelan / budaya kerja Jepang & evaluasi" }
   ],
   "biayaContoh": [
@@ -103,7 +103,7 @@
       "jawab": "[Contoh] Calon siswa mengisi formulir pendaftaran, mengikuti sesi konsultasi awal, lalu menerima informasi jadwal kelas terbaru dari tim kami."
     },
     {
-      "tanya": "[Contoh] Apakah tersedia dukungan persiapan wawancara magang?",
+      "tanya": "[Contoh] Apakah tersedia dukungan persiapan wawancara kerja?",
       "jawab": "[Contoh] Ya, di tahap akhir pembinaan tersedia simulasi wawancara dan pembekalan etika kerja Jepang."
     },
     {
