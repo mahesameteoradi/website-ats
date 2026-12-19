@@ -19,7 +19,8 @@
         "judul": "Konsultasi & Pemilihan Program",
         "kanji": "相談",
         "artiKanji": "Konsultasi",
-        "ringkasan": "Konsultasi minat, pemetaan potensi, dan pemilihan program kelas serta sektor kerja pariwisata di Jepang yang dituju."
+        "ringkasan": "Konsultasi minat, pemetaan potensi, dan pemilihan program kelas serta sektor kerja pariwisata di Jepang yang dituju.",
+        "detail": "Calon siswa mengisi formulir pendaftaran awal dan berdiskusi bersama tim kami untuk menentukan kesiapan mengikuti Tokyo Class."
       },
       {
         "id": "pelatihan",
@@ -27,7 +28,8 @@
         "judul": "Pelatihan Bahasa & Budaya",
         "kanji": "学ぶ",
         "artiKanji": "Belajar",
-        "ringkasan": "Belajar bahasa Jepang intensif sesuai standar industri serta pembekalan etos kerja profesional dan budaya omotenashi."
+        "ringkasan": "Belajar bahasa Jepang intensif sesuai standar industri serta pembekalan etos kerja profesional dan budaya omotenashi.",
+        "detail": "Pembelajaran berlangsung aktif Senin–Jumat mencakup huruf kana, kosakata kerja pariwisata, keigo, serta tata krama kerja Jepang."
       },
       {
         "id": "ujian",
@@ -35,7 +37,8 @@
         "judul": "Ujian Sertifikasi & Wawancara",
         "kanji": "試験",
         "artiKanji": "Ujian",
-        "ringkasan": "Mengikuti ujian resmi sertifikasi bahasa Jepang dan wawancara kerja langsung dengan user atau lembaga di Jepang."
+        "ringkasan": "Mengikuti ujian resmi sertifikasi bahasa Jepang dan wawancara kerja langsung dengan user atau lembaga di Jepang.",
+        "detail": "Siswa dibimbing mempersiapkan sertifikasi bahasa yang dipersyaratkan serta simulasi wawancara (mensetsu) sebelum bertemu user."
       },
       {
         "id": "visa",
@@ -43,7 +46,8 @@
         "judul": "Pemberkasan & Legalitas Visa",
         "kanji": "手続",
         "artiKanji": "Prosedur",
-        "ringkasan": "Pengurusan dokumen legal, kontrak kerja, visa, dan izin tinggal resmi (COE / Working Permit)."
+        "ringkasan": "Pengurusan dokumen legal, kontrak kerja, visa, dan izin tinggal resmi (COE / Working Permit).",
+        "detail": "Tim membantu pengecekan kelengkapan dokumen resmi agar proses penerbitan COE dan visa berjalan tertib sesuai aturan."
       },
       {
         "id": "keberangkatan",
@@ -51,7 +55,8 @@
         "judul": "Keberangkatan & Penempatan",
         "kanji": "出発",
         "artiKanji": "Berangkat",
-        "ringkasan": "Pelepasan resmi dan pendampingan kedatangan hingga Anda mulai berkarier di Jepang."
+        "ringkasan": "Pelepasan resmi dan pendampingan kedatangan hingga Anda mulai berkarier di Jepang.",
+        "detail": "Siswa mendapat pembekalan akhir sebelum terbang dan arahan adaptasi awal setibanya di Jepang."
       }
     ]
   },
