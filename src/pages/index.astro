@@ -7,8 +7,6 @@ import StatistikAngka from '../components/StatistikAngka.astro';
 import PerjalananTokyo from '../components/PerjalananTokyo.astro';
 import KartuProgram from '../components/KartuProgram.astro';
 import KartuBerita from '../components/KartuBerita.astro';
-import MusimJepang from '../components/MusimJepang.astro';
-import PilarOmotenashi from '../components/PilarOmotenashi.astro';
 import KutipanBeranda from '../components/KutipanBeranda.astro';
 import PembatasOmbak from '../components/motif/PembatasOmbak.astro';
 import PembatasTorii from '../components/PembatasTorii.astro';
@@ -49,21 +47,7 @@ const contohKata = kata.item[0];
     pemberhentian={beranda.perjalanan.pemberhentian}
   />
 
-  <MusimJepang
-    lencana={beranda.musimJepang.lencana}
-    judul={beranda.musimJepang.judul}
-    subjudul={beranda.musimJepang.subjudul}
-    daftar={beranda.musimJepang.daftar}
-  />
-
   <PembatasOmbak varian="ombak" />
-
-  <PilarOmotenashi
-    lencana={beranda.pilarOmotenashi.lencana}
-    judul={beranda.pilarOmotenashi.judul}
-    subjudul={beranda.pilarOmotenashi.subjudul}
-    daftar={beranda.pilarOmotenashi.daftar}
-  />
 
   <!-- Sorotan Program -->
   <section class="bagian" aria-labelledby="judul-sorotan-program">
