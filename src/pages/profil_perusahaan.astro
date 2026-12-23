@@ -3,10 +3,8 @@ import Base from '../layouts/Base.astro';
 import Galeri from '../components/Galeri.astro';
 import MotifHanko from '../components/motif/MotifHanko.astro';
 import MotifSakura from '../components/motif/MotifSakura.astro';
-import PembatasTorii from '../components/PembatasTorii.astro';
 import tentang from '../data/tentang.json';
 import galeri from '../data/galeri.json';
-import beranda from '../data/beranda.json';
 ---
 
 <Base judul="Profil Perusahaan" halamanAktif="/profil_perusahaan">
@@ -172,14 +170,6 @@ import beranda from '../data/beranda.json';
       </div>
     </div>
   </section>
-
-  <PembatasTorii
-    kanji={beranda.ajakanDaftar.kanji}
-    artiKanji={beranda.ajakanDaftar.artiKanji}
-    judul={beranda.ajakanDaftar.judul}
-    deskripsi={beranda.ajakanDaftar.deskripsi}
-    tombol={beranda.ajakanDaftar.tombol}
-  />
 </Base>
 
 <style>

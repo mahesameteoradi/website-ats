@@ -5,7 +5,6 @@ import Hero from '../components/Hero.astro';
 import StatistikAngka from '../components/StatistikAngka.astro';
 import PerjalananTokyo from '../components/PerjalananTokyo.astro';
 import KartuProgram from '../components/KartuProgram.astro';
-import PembatasOmbak from '../components/motif/PembatasOmbak.astro';
 import PembatasTorii from '../components/PembatasTorii.astro';
 import MotifHanko from '../components/motif/MotifHanko.astro';
 import MotifSeigaiha from '../components/motif/MotifSeigaiha.astro';
@@ -105,14 +104,13 @@ import { withBase } from '../config.js';
   <!-- 5. Alur Kerja 5 Tahap (#timeline) -->
   <div id="timeline">
     <PerjalananTokyo
+      lencana={beranda.perjalanan.lencana}
       judul={beranda.perjalanan.judul}
       subjudul={beranda.perjalanan.subjudul}
       petunjuk={beranda.perjalanan.petunjuk}
       pemberhentian={beranda.perjalanan.pemberhentian}
     />
   </div>
-
-  <PembatasOmbak varian="ombak" />
 
   <!-- 6. Banner Transparansi & Legalitas -->
   <section class="bagian banner-transparansi" aria-labelledby="judul-transparansi">
@@ -162,8 +160,6 @@ import { withBase } from '../config.js';
       </div>
     </div>
   </section>
-
-  <PembatasOmbak varian="matsuri" />
 
   <!-- 8. CTA Penutup -->
   <PembatasTorii

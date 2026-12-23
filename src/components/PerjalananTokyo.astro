@@ -10,20 +10,21 @@ interface Pemberhentian {
 }
 
 interface Props {
+  lencana?: string;
   judul: string;
   subjudul: string;
   petunjuk: string;
   pemberhentian: Pemberhentian[];
 }
 
-const { judul, subjudul, petunjuk, pemberhentian } = Astro.props;
+const { lencana = 'LANGKAH MUDAH', judul, subjudul, petunjuk, pemberhentian } = Astro.props;
 ---
 
 <section class="bagian perjalanan-bagian" data-perjalanan aria-labelledby="judul-perjalanan">
   <div class="wadah perjalanan-wadah">
     <div class="perjalanan-kepala" data-reveal>
       <div class="kepala-baris">
-        <span class="lencana-contoh">Alur Resmi • 5 Tahap</span>
+        <span class="lencana-contoh">{lencana}</span>
         <span class="tahap-status" data-tahap-status aria-live="polite">
           Tahap aktif: 1 / {pemberhentian.length}
         </span>
