@@ -1,98 +1,85 @@
 {
-  "catatan": "Data profil, garis waktu, dan pengajar bersifat contoh sementara.",
-  "profil": {
-    "judul": "Mengenal Akatsuki Tourism School",
-    "kanji": "暁",
-    "artiKanji": "Fajar",
-    "paragraf": [
-      "[Contoh] Akatsuki Tourism School (ATS) hadir sebagai ruang belajar yang memadukan penguasaan bahasa Jepang, keterampilan pariwisata, dan pembentukan karakter kerja berstandar Jepang.",
-      "[Contoh] Nama 'Akatsuki' yang berarti fajar melambangkan awal baru bagi setiap siswa untuk melangkah percaya diri menuju karier profesional di industri perhotelan dan layanan wisata."
+  "judulHalaman": "Profil Resmi Akatsuki Tourism School",
+  "subjudulHalaman": "Mengenal lebih dekat identitas kelembagaan, sejarah, nilai-nilai, fasilitas, struktur manajemen, dan legalitas resmi kami.",
+  "identitas": {
+    "judul": "Tentang Lembaga",
+    "deskripsi": "Akatsuki Tourism School adalah lembaga pendidikan bahasa dan pembekalan keterampilan karir internasional yang mempersiapkan tenaga kerja terampil dan berkarakter profesional untuk berkarier di luar negeri.",
+    "tabel": [
+      { "label": "Nama Lembaga", "nilai": "Akatsuki Tourism School" },
+      { "label": "Alamat", "nilai": "Jl. Binaria Lovina, Buleleng, Bali" },
+      { "label": "Email Resmi", "nilai": "akatsukitourismschool@gmail.com" },
+      { "label": "WhatsApp Resmi", "nilai": "+81 70-8436-0994" },
+      { "label": "Fokus Program", "nilai": "Bahasa & Kerja Tokutei Ginou (SSW) serta Pelatihan Terapis Spa Internasional" }
     ]
   },
-  "visi": "[Contoh] Menjadi lembaga pendidikan pariwisata terpercaya yang melahirkan tenaga terampil, berkarakter omotenashi, dan siap berkarya di Jepang.",
+  "sejarah": {
+    "judul": "Sejarah & Empat Pilar Pembekalan",
+    "paragraf": "Berdiri di Buleleng, Bali, Akatsuki Tourism School hadir untuk menjembatani generasi muda menuju peluang kerja global melalui pelatihan bahasa intensif, etos kerja berstandar internasional, serta pendampingan menyeluruh.",
+    "pilar": [
+      { "kanji": "語", "judul": "Penguasaan Bahasa", "deskripsi": "Pembelajaran bahasa intensif sesuai standar ujian sertifikasi resmi." },
+      { "kanji": "礼", "judul": "Etika Kerja Global", "deskripsi": "Pembiasaan disiplin, kesopanan, dan budaya kerja profesional." },
+      { "kanji": "技", "judul": "Keterampilan Spesifik", "deskripsi": "Persiapan ujian keahlian SSW maupun sertifikasi Terapis Spa." },
+      { "kanji": "道", "judul": "Pendampingan Penuh", "deskripsi": "Dari simulasi wawancara hingga legalitas visa dan keberangkatan." }
+    ]
+  },
+  "visi": "Menjadi lembaga pelatihan dan pembekalan karir internasional terpercaya yang melahirkan tenaga kerja kompeten, disiplin, dan berdaya saing global.",
   "misi": [
-    "[Contoh] Menyelenggarakan pembelajaran bahasa Jepang yang aplikatif untuk dunia kerja pariwisata.",
-    "[Contoh] Menanamkan etika kerja, kedisiplinan, dan kepekaan budaya Jepang sejak dini.",
-    "[Contoh] Mendampingi siswa secara terarah dari tahap belajar hingga kesiapan berkarier di Jepang."
+    "Menyelenggarakan pelatihan bahasa asing intensif dengan standar kelulusan tinggi.",
+    "Membentuk karakter kerja profesional yang selaras dengan budaya kerja Jepang dan internasional.",
+    "Memberikan pendampingan transparan dari tahap seleksi, ujian, hingga keberangkatan."
   ],
-  "garisWaktu": [
-    {
-      "tahun": "[TAHUN 1 — Contoh]",
-      "judul": "Perancangan Kurikulum Pariwisata",
-      "deskripsi": "[Contoh] Penyusunan modul bahasa Jepang praktis yang disesuaikan dengan kebutuhan industri perhotelan."
-    },
-    {
-      "tahun": "[TAHUN 2 — Contoh]",
-      "judul": "Peluncuran Tokyo Class",
-      "deskripsi": "[Contoh] Pembukaan kelas intensif yang menggabungkan teori bahasa, simulasi layanan, dan pembinaan etika."
-    },
-    {
-      "tahun": "[TAHUN 3 — Contoh]",
-      "judul": "Pengembangan Jejaring Mitra",
-      "deskripsi": "[Contoh] Memperluas kolaborasi pembinaan untuk menjembatani siswa menuju peluang karier di Jepang."
-    }
+  "nilai": [
+    { "kanji": "誠", "judul": "Integritas", "deskripsi": "Transparansi informasi dan tanggung jawab penuh kepada setiap peserta." },
+    { "kanji": "和", "judul": "Standar Jepang", "deskripsi": "Menerapkan ketelitian, kesopanan, dan etos kerja berstandar Jepang." },
+    { "kanji": "規", "judul": "Kedisiplinan", "deskripsi": "Membangun kebiasaan tepat waktu dan konsistensi belajar setiap hari." },
+    { "kanji": "進", "judul": "Inovasi", "deskripsi": "Menyediakan metode belajar efektif termasuk dukungan ruang kelas online." }
   ],
-  "pengajar": [
+  "fasilitas": [
+    { "judul": "Gedung Utama", "keterangan": "Area kampus utama di Jl. Binaria Lovina, Buleleng, Bali.", "warna": "teal" },
+    { "judul": "Ruang Kelas", "keterangan": "Ruang belajar nyaman untuk pelatihan bahasa intensif.", "warna": "sakura" },
+    { "judul": "Ruang Tunggu", "keterangan": "Area nyaman bagi calon peserta dan tamu konsultasi.", "warna": "emas" },
+    { "judul": "Resepsionis", "keterangan": "Pusat layanan informasi dan administrasi pendaftaran.", "warna": "teal" }
+  ],
+  "organisasi": [
     {
       "nama": "Gede Krisna Wardana Putra",
-      "peran": "Direktur",
+      "peran": "Managing Director",
       "kanji": "長",
       "artiKanji": "Pemimpin",
-      "deskripsi": "Memimpin arah kebijakan dan pengembangan lembaga LPKS Akatsuki Tourism School."
+      "deskripsi": "Memimpin arah strategis, kemitraan internasional, dan tata kelola lembaga."
     },
     {
       "nama": "Dewa Putu Eka Indra Yana",
       "peran": "Manajer",
       "kanji": "管",
-      "artiKanji": "Kelola",
-      "deskripsi": "Mengelola operasional harian, koordinasi program, serta kualitas penyelenggaraan kelas."
+      "artiKanji": "Manajemen",
+      "deskripsi": "Mengkoordinasikan operasional lembaga serta kelancaran program pelatihan."
     },
     {
-      "nama": "Gusti Ayu Indita Pebrianti",
-      "peran": "Instruktur",
-      "kanji": "語",
-      "artiKanji": "Pengajar",
-      "deskripsi": "Membimbing pembelajaran bahasa Jepang, etika omotenashi, dan kesiapan kerja siswa."
-    },
-    {
-      "nama": "Putu Mahesa Andriana Meteor Adi",
-      "peran": "Admin",
-      "kanji": "務",
-      "artiKanji": "Administrasi",
-      "deskripsi": "Melayani pendaftaran calon siswa, penjadwalan konsultasi, dan administrasi akademik."
-    },
-    {
-      "nama": "Komang Okta Meni",
-      "peran": "Bendahara",
+      "nama": "Octa Meni",
+      "peran": "Manajer",
       "kanji": "計",
-      "artiKanji": "Keuangan",
-      "deskripsi": "Mengelola administrasi keuangan dan tata kelola anggaran lembaga."
+      "artiKanji": "Administrasi",
+      "deskripsi": "Mengelola administrasi kelembagaan dan keuangan operasional."
+    },
+    {
+      "nama": "Dwipayana",
+      "peran": "Manajer",
+      "kanji": "務",
+      "artiKanji": "Operasional",
+      "deskripsi": "Mendukung pengelolaan program dan layanan peserta."
+    },
+    {
+      "nama": "I Gusti Made Widi Saputra",
+      "peran": "Head of Academic / Sensei",
+      "kanji": "師",
+      "artiKanji": "Sensei",
+      "deskripsi": "Memimpin kurikulum akademik, pengajaran bahasa Jepang, dan persiapan sertifikasi."
     }
   ],
-  "nilai": [
-    {
-      "judul": "Omotenashi",
-      "kanji": "心",
-      "artiKanji": "Ketulusan",
-      "deskripsi": "Melayani dengan tulus, peka terhadap detail, dan mengutamakan kenyamanan tamu."
-    },
-    {
-      "judul": "Disiplin",
-      "kanji": "規",
-      "artiKanji": "Aturan",
-      "deskripsi": "Menghargai waktu, menjaga kerapian, dan bertanggung jawab dalam setiap tugas."
-    },
-    {
-      "judul": "Komunikasi Santun",
-      "kanji": "和",
-      "artiKanji": "Harmoni",
-      "deskripsi": "Menggunakan bahasa yang tepat dan menjaga keharmonisan kerja dalam tim."
-    },
-    {
-      "judul": "Terus Bertumbuh",
-      "kanji": "進",
-      "artiKanji": "Maju",
-      "deskripsi": "Berani belajar hal baru dan terus memperbaiki diri setiap hari."
-    }
+  "legalitas": [
+    { "judul": "Nomor Induk Berusaha (NIB)", "status": "Tercatat Resmi", "keterangan": "Identitas legalitas berusaha lembaga pelatihan resmi." },
+    { "judul": "Izin Operasional Lembaga", "status": "Aktif", "keterangan": "Izin penyelenggaraan pendidikan dan pelatihan kerja." },
+    { "judul": "Sertifikasi Kurikulum", "status": "Terstandar", "keterangan": "Kurikulum disusun sesuai standar kompetensi bahasa dan keahlian kerja." }
   ]
 }

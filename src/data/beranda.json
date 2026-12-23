@@ -1,26 +1,64 @@
 {
   "hero": {
-    "lencana": "Contoh Tampilan • Gelombang Pendaftaran",
+    "lencana": "Official International Career Center",
     "kanjiVertikal": "夜明け",
     "artiKanjiVertikal": "Fajar",
-    "judul": "Mulai Fajar Karier Pariwisata Kamu Menuju Jepang",
-    "subjudul": "Bekal bahasa Jepang, etika omotenashi, dan pendampingan terstruktur menuju program Tokyo Class dan karier di industri perhotelan Jepang.",
-    "tombolUtama": { "label": "Daftar Sekarang", "href": "/daftar" },
-    "tombolSekunder": { "label": "Lihat Program", "href": "/program" }
+    "judul": "AKATSUKI TOURISM SCHOOL",
+    "subjudul": "Raih Karir Impian dan Masa Depan Cerah di Luar Negeri",
+    "deskripsi": "Pelatihan bahasa intensif, pembekalan budaya kerja global, dan pendampingan kelulusan kerja ke berbagai negara tujuan.",
+    "tombolUtama": {
+      "label": "Daftar Konsultasi Gratis",
+      "href": "https://wa.me/817084360994?text=Halo%20Admin%20Akatsuki,%20saya%20ingin%20konsultasi%20program%20kerja%20ke%20luar%20negeri"
+    },
+    "tombolSekunder": {
+      "label": "Lihat Program",
+      "href": "/#programs"
+    }
+  },
+  "keunggulan": {
+    "lencana": "MENGAPA AKATSUKI",
+    "judul": "Solusi Tepat Karir Global Anda",
+    "subjudul": "Kurikulum terintegrasi untuk menjamin penguasaan bahasa dan kesiapan kerja profesional di berbagai negara.",
+    "item": [
+      {
+        "kanji": "師",
+        "artiKanji": "Pengajar",
+        "judul": "Pengajar Berpengalaman",
+        "deskripsi": "Bimbingan langsung dari instruktur tersertifikasi dan praktisi berpengalaman di bidangnya."
+      },
+      {
+        "kanji": "合格",
+        "artiKanji": "Lulus",
+        "judul": "Tingkat Lulus Tinggi",
+        "deskripsi": "Metode intensif terbukti membantu peserta menembus standar sertifikasi bahasa internasional."
+      },
+      {
+        "kanji": "支",
+        "artiKanji": "Dukungan",
+        "judul": "Pendampingan Menyeluruh",
+        "deskripsi": "Simulasi wawancara kerja, etika profesional global, hingga pengurusan legalitas dokumen keberangkatan."
+      }
+    ]
+  },
+  "program": {
+    "lencana": "PROGRAM UNGGULAN",
+    "judul": "Pilihan Karir & Pelatihan Profesional",
+    "subjudul": "Pilih jalur pelatihan spesifik untuk penempatan kerja ke Jepang maupun keahlian terapis Spa berskala internasional."
   },
   "perjalanan": {
-    "judul": "Perjalanan ke Tokyo",
-    "subjudul": "Lima tahapan terstruktur dari konsultasi awal hingga keberangkatan dan penempatan kerja di Jepang.",
-    "petunjuk": "Ikuti alur langkah di bawah ini dari awal hingga siap berkarier di Jepang.",
+    "lencana": "LANGKAH MUDAH",
+    "judul": "5 Tahap Menuju Karir di Luar Negeri",
+    "subjudul": "Panduan terstruktur dari awal pendaftaran hingga Anda sukses terbang ke negara tujuan.",
+    "petunjuk": "Ketuk salah satu kartu untuk melihat rincian tiap tahap, atau gulir ke bawah.",
     "pemberhentian": [
       {
         "id": "konsultasi",
         "urutan": "1",
-        "judul": "Konsultasi & Pemilihan Program",
+        "judul": "Konsultasi & Pemilihan Negara",
         "kanji": "相談",
         "artiKanji": "Konsultasi",
-        "ringkasan": "Konsultasi minat, pemetaan potensi, dan pemilihan program kelas serta sektor kerja pariwisata di Jepang yang dituju.",
-        "detail": "Calon siswa mengisi formulir pendaftaran awal dan berdiskusi bersama tim kami untuk menentukan kesiapan mengikuti Tokyo Class."
+        "ringkasan": "Konsultasi minat, pemetaan potensi, dan pemilihan destinasi negara serta sektor kerja yang dituju.",
+        "detail": "Tim pembimbing membantu memetakan kesiapan Anda dan memilih jalur pelatihan yang paling sesuai dengan target negara tujuan."
       },
       {
         "id": "pelatihan",
@@ -28,8 +66,8 @@
         "judul": "Pelatihan Bahasa & Budaya",
         "kanji": "学ぶ",
         "artiKanji": "Belajar",
-        "ringkasan": "Belajar bahasa Jepang intensif sesuai standar industri serta pembekalan etos kerja profesional dan budaya omotenashi.",
-        "detail": "Pembelajaran berlangsung aktif Senin–Jumat mencakup huruf kana, kosakata kerja pariwisata, keigo, serta tata krama kerja Jepang."
+        "ringkasan": "Belajar bahasa intensif sesuai standar negara tujuan serta pembekalan etos kerja profesional global.",
+        "detail": "Pembelajaran intensif mencakup kemampuan komunikasi kerja, tata krama, dan standar budaya kerja profesional."
       },
       {
         "id": "ujian",
@@ -37,8 +75,8 @@
         "judul": "Ujian Sertifikasi & Wawancara",
         "kanji": "試験",
         "artiKanji": "Ujian",
-        "ringkasan": "Mengikuti ujian resmi sertifikasi bahasa Jepang dan wawancara kerja langsung dengan user atau lembaga di Jepang.",
-        "detail": "Siswa dibimbing mempersiapkan sertifikasi bahasa yang dipersyaratkan serta simulasi wawancara (mensetsu) sebelum bertemu user."
+        "ringkasan": "Mengikuti ujian resmi sertifikasi bahasa dan wawancara kerja dengan user/lembaga luar negeri.",
+        "detail": "Persiapan matang menghadapi ujian sertifikasi bahasa resmi serta simulasi wawancara bersama user luar negeri."
       },
       {
         "id": "visa",
@@ -46,8 +84,8 @@
         "judul": "Pemberkasan & Legalitas Visa",
         "kanji": "手続",
         "artiKanji": "Prosedur",
-        "ringkasan": "Pengurusan dokumen legal, kontrak kerja, visa, dan izin tinggal resmi (COE / Working Permit).",
-        "detail": "Tim membantu pengecekan kelengkapan dokumen resmi agar proses penerbitan COE dan visa berjalan tertib sesuai aturan."
+        "ringkasan": "Pengurusan dokumen legal, kontrak kerja, visa, dan izin tinggal resmi (COE/Working Permit).",
+        "detail": "Pendampingan kelengkapan dokumen resmi, kontrak kerja, dan pengurusan izin tinggal (COE/Working Permit) secara tertib."
       },
       {
         "id": "keberangkatan",
@@ -55,157 +93,42 @@
         "judul": "Keberangkatan & Penempatan",
         "kanji": "出発",
         "artiKanji": "Berangkat",
-        "ringkasan": "Pelepasan resmi dan pendampingan kedatangan hingga Anda mulai berkarier di Jepang.",
-        "detail": "Siswa mendapat pembekalan akhir sebelum terbang dan arahan adaptasi awal setibanya di Jepang."
+        "ringkasan": "Pelepasan resmi dan pendampingan kedatangan hingga Anda mulai berkarir di negara tujuan.",
+        "detail": "Pelepasan resmi serta pendampingan kedatangan hingga Anda mulai bekerja dengan tenang di negara tujuan."
       }
     ]
   },
-  "sorotanProgram": {
-    "judul": "Sorotan Program",
-    "subjudul": "Dirancang agar siswa siap bahasa, sikap kerja, dan wawasan pariwisata Jepang.",
-    "tautanSemua": { "label": "Pelajari Kurikulum Lengkap", "href": "/program" }
-  },
-  "cuplikanGaleri": {
-    "judul": "Suasana Belajar & Kegiatan",
-    "subjudul": "Dokumentasi kegiatan kelas dan pengenalan budaya Jepang.",
-    "tautanSemua": { "label": "Buka Galeri", "href": "/galeri" }
-  },
-  "cuplikanBerita": {
-    "judul": "Kabar & Artikel Terbaru",
-    "subjudul": "Informasi kegiatan sekolah dan panduan persiapan belajar bahasa Jepang.",
-    "tautanSemua": { "label": "Semua Berita", "href": "/berita" }
-  },
-  "cuplikanInteraktif": {
-    "judul": "Kenali Minat & Latih Kosakata",
-    "kuis": {
-      "label": "Kuis Singkat",
-      "judul": "Kamu Cocok Jadi Apa?",
-      "deskripsi": "Jawab 5 pertanyaan singkat untuk melihat peran pariwisata Jepang yang paling pas dengan kepribadianmu.",
-      "tombol": "Mulai Kuis",
-      "href": "/kuis"
-    },
-    "kata": {
-      "label": "Kartu Kata",
-      "judul": "12 Frasa Pariwisata Jepang",
-      "deskripsi": "Latih ungkapan penting perhotelan dan layanan tamu lengkap dengan kana, romaji, dan arti.",
-      "tombol": "Latih Sekarang",
-      "href": "/kata-jepang"
+  "transparansi": {
+    "lencana": "TRANSPARANSI & LEGALITAS",
+    "judul": "Kenal Lebih Dekat dengan Akatsuki Tourism School",
+    "deskripsi": "Ingin mengetahui legalitas lembaga, sejarah berdirinya, visi-misi, hingga struktur manajemen dan jajaran pengajar profesional kami? Kunjungi halaman profil resmi kami.",
+    "tombol": {
+      "label": "Lihat Profil Perusahaan Lengkap",
+      "href": "/profil_perusahaan"
     }
+  },
+  "faq": {
+    "lencana": "PERTANYAAN UMUM",
+    "judul": "Paling Sering Ditanyakan",
+    "item": [
+      {
+        "tanya": "Negara mana saja yang menjadi tujuan program?",
+        "jawab": "Kami menyediakan program pelatihan dan penempatan kerja untuk beberapa negara favorit seperti Jepang, Bulgaria, dan Jerman (Eropa), dan masih banyak negara lainnya."
+      },
+      {
+        "tanya": "Apakah pemula yang belum bisa bahasa asing bisa mendaftar?",
+        "jawab": "Sangat bisa! Program pelatihan kami dirancang dari tingkat dasar (nol) sampai peserta benar-benar fasih dan siap menghadapi ujian sertifikasi resmi."
+      }
+    ]
   },
   "ajakanDaftar": {
     "kanji": "一歩",
     "artiKanji": "Satu Langkah",
-    "judul": "Siap Mengambil Langkah Pertama Menuju Tokyo?",
-    "deskripsi": "Daftarkan dirimu sekarang untuk mendapatkan informasi jadwal kelas dan konsultasi program.",
-    "tombol": { "label": "Daftar Sekarang", "href": "/daftar" }
-  },
-  "musimJepang": {
-    "lencana": "Nuansa Budaya • Shiki (四季)",
-    "judul": "Mengenal Empat Musim Pariwisata Jepang",
-    "subjudul": "Setiap musim di Jepang menghadirkan tradisi, suasana tamu, dan pengalaman kerja yang berbeda. Pilih musim untuk melihat gambarannya.",
-    "daftar": [
-      {
-        "id": "haru",
-        "nama": "Semi (Haru)",
-        "kanji": "春",
-        "bulan": "Maret – Mei",
-        "tema": "sakura",
-        "judul": "Musim Mekarnya Sakura & Awal Tahun Baru",
-        "ungkapan": "一期一会 (Ichigo Ichie) — Setiap pertemuan adalah momen berharga sekali seumur hidup.",
-        "deskripsi": "[Contoh] Puncak kunjungan wisata hanami. Industri perhotelan dan layanan wisata menyambut tamu dari seluruh dunia dengan keramahan hangat dan penuh ketelitian."
-      },
-      {
-        "id": "natsu",
-        "nama": "Panas (Natsu)",
-        "kanji": "夏",
-        "bulan": "Juni – Agustus",
-        "tema": "teal",
-        "judul": "Festival Matsuri & Wisata Pesisir",
-        "ungkapan": "涼風 (Suzukaze) — Angin sejuk yang menyegarkan suasana.",
-        "deskripsi": "[Contoh] Musim festival kembang api dan wisata keluarga. Staf layanan terlatih menjaga kenyamanan tamu di tengah keramaian acara musiman."
-      },
-      {
-        "id": "aki",
-        "nama": "Gugur (Aki)",
-        "kanji": "秋",
-        "bulan": "September – November",
-        "tema": "emas",
-        "judul": "Keindahan Daun Momiji & Wisata Kuliner",
-        "ungkapan": "実り (Minori) — Musim panen dan hasil kerja keras.",
-        "deskripsi": "[Contoh] Wisatawan menikmati pemandangan daun merah di kuil dan pegunungan. Layanan informasi wisata dan ryokan berada pada ritme kerja yang teratur."
-      },
-      {
-        "id": "fuyu",
-        "nama": "Dingin (Fuyu)",
-        "kanji": "冬",
-        "bulan": "Desember – Februari",
-        "tema": "salju",
-        "judul": "Pemandian Onsen & Ketenangan Musim Salju",
-        "ungkapan": "温もり (Nukumori) — Kehangatan hati di tengah udara dingin.",
-        "deskripsi": "[Contoh] Musim favorit wisata salju dan penginapan tradisional. Sikap omotenashi terasa lewat perhatian pada detail kecil agar tamu merasa seperti di rumah."
-      }
-    ]
-  },
-  "pilarOmotenashi": {
-    "lencana": "Filosofi Kerja • Omotenashi",
-    "judul": "Empat Pilar Sikap Kerja Jepang",
-    "subjudul": "Ketuk tiap kartu untuk melihat bagaimana nilai tradisional Jepang diterapkan dalam pembelajaran sehari-hari di ATS.",
-    "daftar": [
-      {
-        "kanji": "礼",
-        "romaji": "Rei",
-        "judul": "Etika & Tata Krama",
-        "ringkas": "Cara membungkuk, menyapa, dan berbicara hormat.",
-        "detail": "[Contoh] Siswa berlatih aisatsu (salam) pagi, postur berdiri yang rapi, serta penggunaan keigo sesuai situasi layanan."
-      },
-      {
-        "kanji": "心",
-        "romaji": "Kokoro",
-        "judul": "Ketulusan Melayani",
-        "ringkas": "Kepekaan membaca kebutuhan tamu sebelum diminta.",
-        "detail": "[Contoh] Melalui studi kasus, siswa belajar memperhatikan detail kecil seperti kenyamanan tempat duduk dan kejelasan informasi."
-      },
-      {
-        "kanji": "技",
-        "romaji": "Waza",
-        "judul": "Keterampilan Praktis",
-        "ringkas": "Simulasi langsung resepsionis, hotel, dan pemandu.",
-        "detail": "[Contoh] Latihan roleplay rutin memastikan siswa tidak hanya hafal teori, tetapi sigap mempraktikkannya dalam bahasa Jepang."
-      },
-      {
-        "kanji": "和",
-        "romaji": "Wa",
-        "judul": "Harmoni & Kerja Tim",
-        "ringkas": "Menjaga kekompakan dan rasa saling menghargai.",
-        "detail": "[Contoh] Budaya kerja Jepang menekankan koordinasi yang jelas (ho-ren-so) agar seluruh tim bergerak selaras."
-      }
-    ]
-  },
-  "kutipan": {
-    "lencana": "Contoh • Suara Belajar",
-    "judul": "Langkah Kecil yang Membentuk Kesiapan",
-    "daftar": [
-      {
-        "nama": "[Contoh Alumni 1]",
-        "peran": "Peserta Tokyo Class",
-        "kanji": "歩",
-        "artiKanji": "Langkah",
-        "teks": "[Contoh] Awalnya saya belum mengenal huruf hiragana sama sekali. Karena dibiasakan menyapa dan latihan percakapan setiap hari, rasa gugup perlahan berubah menjadi percaya diri."
-      },
-      {
-        "nama": "[Contoh Alumni 2]",
-        "peran": "Peserta Simulasi Perhotelan",
-        "kanji": "信",
-        "artiKanji": "Percaya",
-        "teks": "[Contoh] Latihan percakapan layanan tamu membuat saya paham bahwa bahasa sopan di Jepang bukan sekadar kata-kata, melainkan sikap tenang dan penuh perhatian."
-      },
-      {
-        "nama": "[Contoh Pengajar]",
-        "peran": "Tim Pembimbing ATS",
-        "kanji": "導",
-        "artiKanji": "Bimbing",
-        "teks": "[Contoh] Kami membina siswa dengan ritme yang terukur: mulai dari kebiasaan disiplin harian hingga kesiapan menghadapi wawancara kerja."
-      }
-    ]
+    "judul": "Mulai Langkah Pertama Karir Global Anda Hari Ini!",
+    "deskripsi": "Konsultasikan peluang karir internasional Anda secara langsung dengan tim kami via WhatsApp.",
+    "tombol": {
+      "label": "Hubungi Kami via WA",
+      "href": "https://wa.me/817084360994?text=Halo%20Admin%20Akatsuki,%20saya%20ingin%20konsultasi%20program%20kerja%20ke%20luar%20negeri"
+    }
   }
 }

@@ -22,18 +22,17 @@ import MotifHanko from './motif/MotifHanko.astro';
           loading="lazy"
           decoding="async"
         />
-        <h2 class="footer-nama">{profil.namaSekolah}</h2>
+        <h2 class="footer-nama">{profil.singkatan}</h2>
         <MotifHanko kanji="暁" arti="Fajar" bentuk="persegi" />
       </div>
-      <p class="footer-slogan">{profil.slogan}</p>
-      <p class="footer-catatan">{profil.footer.catatan}</p>
+      <p class="footer-slogan">{profil.deskripsiSingkat}</p>
     </div>
 
     <div class="footer-kolom">
-      <h3 class="footer-subjudul">{profil.footer.judulTautan}</h3>
+      <h3 class="footer-subjudul">{profil.footer.judulNavigasi}</h3>
       <ul class="footer-daftar">
         {
-          profil.navigasi.map((item) => (
+          profil.footer.navigasiFooter.map((item) => (
             <li>
               <a href={withBase(item.href)} class="footer-tautan">
                 {item.label}
@@ -41,24 +40,34 @@ import MotifHanko from './motif/MotifHanko.astro';
             </li>
           ))
         }
-        <li>
-          <a href={withBase(profil.ctaUtama.href)} class="footer-tautan">
-            {profil.ctaUtama.labelLengkap}
-          </a>
-        </li>
+      </ul>
+    </div>
+
+    <div class="footer-kolom">
+      <h3 class="footer-subjudul">{profil.footer.judulProfil}</h3>
+      <ul class="footer-daftar">
+        {
+          profil.footer.profilFooter.map((item) => (
+            <li>
+              <a href={withBase(item.href)} class="footer-tautan">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </div>
 
     <div class="footer-kolom">
       <h3 class="footer-subjudul">{profil.footer.judulKontak}</h3>
-      <p class="footer-info">{profil.kontak.alamat}</p>
-      <p class="footer-info">{profil.kontak.jamLayanan}</p>
+      <p class="footer-info">{profil.kontak.alamatSingkat}</p>
+      <p class="footer-info">{profil.kontak.email}</p>
       <p class="footer-info">{profil.kontak.whatsappTampil}</p>
     </div>
   </div>
 
   <div class="wadah footer-bawah">
-    <p>&copy; {new Date().getFullYear()} {profil.footer.hakCipta}</p>
+    <p>{profil.footer.hakCipta}</p>
   </div>
 </footer>
 
@@ -69,7 +78,7 @@ import MotifHanko from './motif/MotifHanko.astro';
     background-color: var(--teal-900);
     color: var(--washi);
     padding-block: var(--space-12) var(--space-8);
-    margin-top: var(--space-16);
+    margin-top: 0;
   }
 
   .footer-pola {
@@ -85,9 +94,15 @@ import MotifHanko from './motif/MotifHanko.astro';
     gap: var(--space-8);
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     .footer-dalam {
-      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-dalam {
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
     }
   }
 
@@ -114,21 +129,21 @@ import MotifHanko from './motif/MotifHanko.astro';
   }
 
   .footer-slogan {
-    color: var(--sakura-300);
-    font-weight: 600;
-    margin-bottom: var(--space-3);
+    color: var(--teal-100);
+    font-size: var(--text-sm);
+    margin-bottom: 0;
   }
 
-  .footer-catatan,
   .footer-info {
     font-size: var(--text-sm);
     color: var(--teal-100);
     margin-bottom: var(--space-2);
+    word-break: break-word;
   }
 
   .footer-subjudul {
     font-size: var(--text-base);
-    color: var(--washi);
+    color: var(--sakura-300);
     margin-bottom: var(--space-3);
   }
 
@@ -136,9 +151,9 @@ import MotifHanko from './motif/MotifHanko.astro';
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
   }
 
   .footer-tautan {
@@ -162,6 +177,7 @@ import MotifHanko from './motif/MotifHanko.astro';
     border-top: 1px solid rgba(251, 246, 238, 0.16);
     font-size: var(--text-xs);
     color: var(--teal-100);
+    text-align: center;
   }
 
   .footer-bawah p {

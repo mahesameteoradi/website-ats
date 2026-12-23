@@ -91,6 +91,20 @@ textarea {
   outline-offset: 3px;
 }
 
+/* Bar progres gulir paling atas */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 210;
+  height: 3px;
+  background: linear-gradient(90deg, var(--aka), var(--sakura-700), var(--emas));
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
 /* Tautan lompat ke konten */
 .skip-link {
   position: fixed;

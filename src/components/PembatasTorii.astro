@@ -13,6 +13,7 @@ interface Props {
 }
 
 const { kanji, artiKanji, judul, deskripsi, tombol } = Astro.props;
+const adalahEksternal = tombol.href.startsWith('http://') || tombol.href.startsWith('https://');
 ---
 
 <section class="bagian pembatas-torii" data-pembatas-torii>
@@ -33,7 +34,12 @@ const { kanji, artiKanji, judul, deskripsi, tombol } = Astro.props;
     </span>
     <h2>{judul}</h2>
     <p>{deskripsi}</p>
-    <a href={withBase(tombol.href)} class="tombol tombol-utama">
+    <a
+      href={withBase(tombol.href)}
+      target={adalahEksternal ? '_blank' : undefined}
+      rel={adalahEksternal ? 'noopener noreferrer' : undefined}
+      class="tombol tombol-utama"
+    >
       {tombol.label}
     </a>
   </div>

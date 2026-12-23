@@ -3,18 +3,37 @@
  */
 export function initNavigasi() {
   const header = document.querySelector('[data-header]');
+  const progressBar = document.querySelector('[data-scroll-progress]');
   const tombolBuka = document.querySelector('[data-menu-buka]');
   const tombolTutup = document.querySelector('[data-menu-tutup]');
   const panelMenu = document.querySelector('[data-menu-panel]');
   const latarMenu = document.querySelector('[data-menu-latar]');
 
-  // 1. Header lengket: ubah tampilan saat halaman digulir
-  if (header) {
+  // 1. Header lengket & top scroll progress bar
+  if (header || progressBar) {
+    let ticking = false;
     const perbaruiHeader = () => {
-      header.classList.toggle('header-padat', window.scrollY > 24);
+      ticking = false;
+      if (header) {
+        header.classList.toggle('header-padat', window.scrollY > 24);
+      }
+      if (progressBar) {
+        const tinggiTotal = document.documentElement.scrollHeight - window.innerHeight;
+        const rasio = tinggiTotal > 0 ? Math.min(1, Math.max(0, window.scrollY / tinggiTotal)) : 0;
+        progressBar.style.transform = `scaleX(${rasio.toFixed(4)})`;
+      }
     };
     perbaruiHeader();
-    window.addEventListener('scroll', perbaruiHeader, { passive: true });
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(perbaruiHeader);
+        }
+      },
+      { passive: true }
+    );
   }
 
   // 2. Menu HP geser dengan kunci fokus

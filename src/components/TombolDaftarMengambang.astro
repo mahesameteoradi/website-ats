@@ -1,33 +1,27 @@
 ---
 import profil from '../data/profil.json';
 import { withBase } from '../config.js';
-
-interface Props {
-  halamanAktif?: string;
-}
-
-const { halamanAktif = '/' } = Astro.props;
-const sedangDiDaftar = halamanAktif.replace(/\/+$/, '') === '/daftar';
 ---
 
-{
-  !sedangDiDaftar && (
-    <div class="daftar-mengambang">
-      <a href={withBase(profil.ctaUtama.href)} class="tombol tombol-utama tombol-mengambang">
-        <span>{profil.ctaUtama.labelLengkap}</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M5 12h14m-6-6 6 6-6 6"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </a>
-    </div>
-  )
-}
+<div class="daftar-mengambang">
+  <a
+    href={`https://wa.me/${profil.kontak.whatsappNomor}?text=${encodeURIComponent(profil.kontak.whatsappPesan)}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="tombol tombol-utama tombol-mengambang"
+  >
+    <span>Konsultasi Gratis via WA</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M5 12h14m-6-6 6 6-6 6"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </a>
+</div>
 
 <style>
   .daftar-mengambang {

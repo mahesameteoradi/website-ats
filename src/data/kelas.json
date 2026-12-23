@@ -1,0 +1,17 @@
+{
+  "judul": "Ruang Pembelajaran Online",
+  "subjudul": "Akses sesi kelas langsung dan arsip rekaman materi untuk seluruh peserta Akatsuki Tourism School.",
+  "kembaliLabel": "Kembali ke Beranda Utama",
+  "sesiLive": {
+    "judul": "Sesi Live Kelas Hari Ini",
+    "status": "Belum ada jadwal kelas aktif saat ini.",
+    "tombolLabel": "Gabung Ruang Google Meet",
+    "tombolHref": "#"
+  },
+  "arsip": {
+    "judul": "Arsip Rekaman Semua Pertemuan",
+    "deskripsi": "Akses folder Google Drive untuk mengulang kembali rekaman materi pelajaran yang terlewat.",
+    "tombolLabel": "Buka Folder Arsip Video",
+    "tombolHref": "#"
+  }
+}

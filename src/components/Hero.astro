@@ -11,6 +11,7 @@ interface Props {
   artiKanjiVertikal: string;
   judul: string;
   subjudul: string;
+  deskripsi?: string;
   tombolUtama: { label: string; href: string };
   tombolSekunder: { label: string; href: string };
 }
@@ -21,14 +22,16 @@ const {
   artiKanjiVertikal,
   judul,
   subjudul,
+  deskripsi = '',
   tombolUtama,
   tombolSekunder,
 } = Astro.props;
 
 const kataJudul = judul.split(' ');
+const adalahEksternal = (href: string) => href.startsWith('http://') || href.startsWith('https://');
 ---
 
-<section class="hero-fajar" data-hero>
+<section id="home" class="hero-fajar" data-hero>
   <MotifWashi idFilter="washi-hero" />
 
   <!-- Matahari terbit gradasi hangat -->
@@ -76,9 +79,15 @@ const kataJudul = judul.split(' ');
       </h1>
 
       <p class="hero-subjudul">{subjudul}</p>
+      {deskripsi && <p class="hero-deskripsi">{deskripsi}</p>}
 
       <div class="hero-aksi">
-        <a href={withBase(tombolUtama.href)} class="tombol tombol-utama">
+        <a
+          href={withBase(tombolUtama.href)}
+          target={adalahEksternal(tombolUtama.href) ? '_blank' : undefined}
+          rel={adalahEksternal(tombolUtama.href) ? 'noopener noreferrer' : undefined}
+          class="tombol tombol-utama"
+        >
           {tombolUtama.label}
         </a>
         <a href={withBase(tombolSekunder.href)} class="tombol tombol-sekunder">
@@ -344,9 +353,17 @@ const kataJudul = judul.split(' ');
   }
 
   .hero-subjudul {
-    font-size: var(--text-lg);
-    color: var(--teal-800);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--teal-900);
     max-width: 58ch;
+    margin-bottom: var(--space-3);
+  }
+
+  .hero-deskripsi {
+    font-size: var(--text-base);
+    color: var(--teal-800);
+    max-width: 56ch;
   }
 
   .hero-aksi {

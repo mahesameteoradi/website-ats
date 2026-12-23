@@ -43,6 +43,7 @@ const judulLengkap = judul === profil.namaSekolah ? judul : `${judul} — ${prof
     <link rel="apple-touch-icon" href={withBase('/logo-ats.jpg')} />
   </head>
   <body>
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
     <a href="#konten-utama" class="skip-link">Lompat ke konten</a>
 
     <Header halamanAktif={halamanAktif} />
@@ -54,7 +55,7 @@ const judulLengkap = judul === profil.namaSekolah ? judul : `${judul} — ${prof
     </main>
 
     <Footer />
-    <TombolDaftarMengambang halamanAktif={halamanAktif} />
+    <TombolDaftarMengambang />
 
     <script>
       import { initNavigasi } from '../scripts/navigasi.js';

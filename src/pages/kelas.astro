@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import MotifAsanoha from '../components/motif/MotifAsanoha.astro';
+import MotifHanko from '../components/motif/MotifHanko.astro';
+import kelas from '../data/kelas.json';
+import { withBase } from '../config.js';
+---
+
+<Base judul="Ruang Kelas Online" halamanAktif="/kelas">
+  <section class="bagian kelas-bagian">
+    <div class="kelas-pola" aria-hidden="true">
+      <MotifAsanoha idPola="asanoha-kelas" warna="#FBF6EE" opasitas={0.07} />
+    </div>
+
+    <div class="wadah kelas-wadah">
+      <a href={withBase('/')} class="kembali-beranda">&larr; {kelas.kembaliLabel}</a>
+
+      <header class="kelas-kepala">
+        <span class="lencana-contoh">Pembelajaran Daring • ATS</span>
+        <h1>{kelas.judul}</h1>
+        <p class="kelas-subjudul">{kelas.subjudul}</p>
+      </header>
+
+      <div class="kelas-grid">
+        <article class="kelas-kartu">
+          <div class="kartu-atas">
+            <span class="lencana-contoh">Live Session</span>
+            <MotifHanko kanji="学" arti="Belajar" />
+          </div>
+          <h2>{kelas.sesiLive.judul}</h2>
+          <p>{kelas.sesiLive.status}</p>
+          <a href={kelas.sesiLive.tombolHref} class="tombol tombol-utama kelas-cta">
+            {kelas.sesiLive.tombolLabel}
+          </a>
+        </article>
+
+        <article class="kelas-kartu">
+          <div class="kartu-atas">
+            <span class="lencana-contoh">Arsip Video</span>
+            <MotifHanko kanji="記" arti="Rekaman" bentuk="bulat" />
+          </div>
+          <h2>{kelas.arsip.judul}</h2>
+          <p>{kelas.arsip.deskripsi}</p>
+          <a href={kelas.arsip.tombolHref} class="tombol tombol-sekunder kelas-cta">
+            {kelas.arsip.tombolLabel}
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kelas-bagian {
+    position: relative;
+    overflow: hidden;
+    min-height: 76vh;
+    background: linear-gradient(160deg, var(--teal-900) 0%, var(--teal-800) 100%);
+    color: var(--washi);
+  }
+
+  .kelas-pola {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .kelas-wadah {
+    position: relative;
+    max-width: 960px;
+  }
+
+  .kembali-beranda {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--sakura-300);
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: var(--space-4);
+  }
+
+  .kembali-beranda:hover {
+    color: var(--washi);
+    text-decoration: underline;
+  }
+
+  .kelas-kepala {
+    margin-bottom: var(--space-8);
+  }
+
+  .kelas-kepala h1 {
+    margin-top: var(--space-3);
+    color: var(--washi);
+  }
+
+  .kelas-subjudul {
+    color: var(--teal-100);
+    max-width: 58ch;
+  }
+
+  .kelas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-6);
+  }
+
+  .kelas-kartu {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background-color: var(--washi-elevated);
+    color: var(--sumi);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-float);
+  }
+
+  .kartu-atas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+  }
+
+  .kelas-kartu h2 {
+    font-size: var(--text-xl);
+    color: var(--teal-900);
+  }
+
+  .kelas-kartu p {
+    color: var(--text-muted);
+    margin-bottom: var(--space-6);
+  }
+
+  .kelas-cta {
+    margin-top: auto;
+    width: 100%;
+  }
+</style>

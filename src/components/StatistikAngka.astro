@@ -1,21 +1,23 @@
 ---
 import statistik from '../data/statistik.json';
 import MotifEnso from './motif/MotifEnso.astro';
+import MotifAsanoha from './motif/MotifAsanoha.astro';
 ---
 
 <section class="bagian statistik-bagian" aria-labelledby="judul-statistik">
-  <div class="wadah">
-    <div class="statistik-kepala">
-      <h2 id="judul-statistik" class="sr-only">Ringkasan Angka ATS</h2>
-      <span class="lencana-contoh">{statistik.catatan}</span>
-    </div>
+  <div class="statistik-pola" aria-hidden="true">
+    <MotifAsanoha idPola="asanoha-stats" warna="#FBF6EE" opasitas={0.07} />
+  </div>
+
+  <div class="wadah statistik-wadah">
+    <h2 id="judul-statistik" class="sr-only">{statistik.catatan}</h2>
 
     <div class="statistik-grid" data-statistik-grid>
       {
         statistik.item.map((item, idx) => (
           <article class="statistik-kartu" data-reveal style={`--delay: ${idx * 70}ms;`}>
             <div class="statistik-enso" aria-hidden="true">
-              <MotifEnso ukuran={92} warna="var(--sakura-300)" kelas="enso-gambar" />
+              <MotifEnso ukuran={88} warna="var(--sakura-300)" kelas="enso-gambar" />
               <span class="statistik-kanji teks-jp" lang="ja">
                 {item.kanji}
               </span>
@@ -81,19 +83,27 @@ import MotifEnso from './motif/MotifEnso.astro';
 
 <style>
   .statistik-bagian {
-    padding-block: var(--space-8);
-    background-color: var(--washi-elevated);
-    border-block: 1px solid var(--border-soft);
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--space-12);
+    background: linear-gradient(135deg, var(--teal-900), var(--teal-800));
+    color: var(--washi);
   }
 
-  .statistik-kepala {
-    margin-bottom: var(--space-6);
+  .statistik-pola {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .statistik-wadah {
+    position: relative;
   }
 
   .statistik-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-6);
   }
 
   .statistik-kartu {
@@ -101,19 +111,18 @@ import MotifEnso from './motif/MotifEnso.astro';
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: var(--space-6);
+    padding: var(--space-6) var(--space-4);
     border-radius: var(--radius-md);
-    background-color: var(--washi);
-    border: 1px solid var(--border-soft);
-    box-shadow: var(--shadow-soft);
+    background-color: rgba(251, 246, 238, 0.06);
+    border: 1px solid rgba(251, 246, 238, 0.16);
   }
 
   .statistik-enso {
     position: relative;
     display: grid;
     place-items: center;
-    width: 92px;
-    height: 92px;
+    width: 88px;
+    height: 88px;
     margin-bottom: var(--space-3);
   }
 
@@ -132,23 +141,25 @@ import MotifEnso from './motif/MotifEnso.astro';
   }
 
   .statistik-kanji {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     font-weight: 700;
-    color: var(--teal-800);
+    color: var(--sakura-300);
   }
 
   .statistik-angka {
     margin: 0 0 var(--space-1);
     font-family: var(--font-display);
-    font-size: var(--text-xl);
+    font-size: var(--text-2xl);
     font-weight: 700;
-    color: var(--teal-900);
+    color: var(--washi);
   }
 
   .statistik-label {
     margin: 0;
-    font-size: var(--text-sm);
-    color: var(--text-muted);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--sakura-300);
   }
 
   @media (prefers-reduced-motion: reduce) {

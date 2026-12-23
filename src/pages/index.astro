@@ -1,109 +1,69 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PembukaNoren from '../components/PembukaNoren.astro';
 import Hero from '../components/Hero.astro';
 import StatistikAngka from '../components/StatistikAngka.astro';
 import PerjalananTokyo from '../components/PerjalananTokyo.astro';
 import KartuProgram from '../components/KartuProgram.astro';
-import KartuBerita from '../components/KartuBerita.astro';
-import KutipanBeranda from '../components/KutipanBeranda.astro';
 import PembatasOmbak from '../components/motif/PembatasOmbak.astro';
 import PembatasTorii from '../components/PembatasTorii.astro';
+import MotifHanko from '../components/motif/MotifHanko.astro';
+import MotifSeigaiha from '../components/motif/MotifSeigaiha.astro';
+import MotifTorii from '../components/motif/MotifTorii.astro';
 
 import beranda from '../data/beranda.json';
 import program from '../data/program.json';
-import galeri from '../data/galeri.json';
-import kata from '../data/kata.json';
 import { withBase } from '../config.js';
-
-const semuaBerita = (await getCollection('berita'))
-  .sort((a, b) => b.data.tanggal.localeCompare(a.data.tanggal))
-  .slice(0, 3);
-
-const cuplikanGaleri = galeri.item.slice(0, 4);
-const contohKata = kata.item[0];
 ---
 
 <Base judul="Beranda" halamanAktif="/">
   <PembukaNoren />
 
+  <!-- 1. Hero (#home) -->
   <Hero
     lencana={beranda.hero.lencana}
     kanjiVertikal={beranda.hero.kanjiVertikal}
     artiKanjiVertikal={beranda.hero.artiKanjiVertikal}
     judul={beranda.hero.judul}
     subjudul={beranda.hero.subjudul}
+    deskripsi={beranda.hero.deskripsi}
     tombolUtama={beranda.hero.tombolUtama}
     tombolSekunder={beranda.hero.tombolSekunder}
   />
 
-  <StatistikAngka />
-
-  <PerjalananTokyo
-    judul={beranda.perjalanan.judul}
-    subjudul={beranda.perjalanan.subjudul}
-    petunjuk={beranda.perjalanan.petunjuk}
-    pemberhentian={beranda.perjalanan.pemberhentian}
-  />
-
-  <PembatasOmbak varian="ombak" />
-
-  <!-- Sorotan Program -->
-  <section class="bagian" aria-labelledby="judul-sorotan-program">
+  <!-- 2. Keunggulan (#features) -->
+  <section id="features" class="bagian" aria-labelledby="judul-keunggulan">
     <div class="wadah">
-      <div class="bagian-kepala" data-reveal>
-        <div>
-          <h2 id="judul-sorotan-program">{beranda.sorotanProgram.judul}</h2>
-          <p class="bagian-subjudul">{beranda.sorotanProgram.subjudul}</p>
-        </div>
-        <a href={withBase(beranda.sorotanProgram.tautanSemua.href)} class="tombol tombol-garis">
-          {beranda.sorotanProgram.tautanSemua.label}
-        </a>
+      <div class="kepala-tengah" data-reveal>
+        <span class="lencana-contoh">{beranda.keunggulan.lencana}</span>
+        <h2 id="judul-keunggulan">{beranda.keunggulan.judul}</h2>
+        <p class="subjudul-tengah">{beranda.keunggulan.subjudul}</p>
       </div>
 
       <div class="grid-tiga">
         {
-          program.programUtama.map((item) => (
-            <KartuProgram
-              lencana={item.lencana}
-              kanjiCap={item.kanjiCap}
-              artiCap={item.artiCap}
-              judul={item.judul}
-              ringkasan={item.ringkasan}
-              poin={item.poin}
-            />
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- Cuplikan Galeri -->
-  <section class="bagian bagian-lembut" aria-labelledby="judul-cuplikan-galeri">
-    <div class="wadah">
-      <div class="bagian-kepala" data-reveal>
-        <div>
-          <h2 id="judul-cuplikan-galeri">{beranda.cuplikanGaleri.judul}</h2>
-          <p class="bagian-subjudul">{beranda.cuplikanGaleri.subjudul}</p>
-        </div>
-        <a href={withBase(beranda.cuplikanGaleri.tautanSemua.href)} class="tombol tombol-garis">
-          {beranda.cuplikanGaleri.tautanSemua.label}
-        </a>
-      </div>
-
-      <div class="grid-galeri-mini">
-        {
-          cuplikanGaleri.map((item) => (
-            <article class={`kartu-galeri-mini warna-${item.warna}`} data-reveal>
-              <div class="galeri-placeholder" aria-hidden="true">
-                <span>Foto menyusul</span>
+          beranda.keunggulan.item.map((item, idx) => (
+            <article class="kartu-keunggulan" data-reveal style={`--delay: ${idx * 70}ms;`}>
+              <div class="keunggulan-atas">
+                <span class="keunggulan-ikon" aria-hidden="true">
+                  {idx === 0 ? (
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                  ) : idx === 1 ? (
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19l1-5.8L3.5 9.2l5.9-.9L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                    </svg>
+                  ) : (
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                  )}
+                </span>
+                <MotifHanko kanji={item.kanji} arti={item.artiKanji} />
               </div>
-              <div class="galeri-mini-isi">
-                <span class="lencana-contoh">{item.kategori}</span>
-                <h3>{item.judul}</h3>
-                <p>{item.caption}</p>
-              </div>
+              <h3>{item.judul}</h3>
+              <p>{item.deskripsi}</p>
             </article>
           ))
         }
@@ -111,28 +71,27 @@ const contohKata = kata.item[0];
     </div>
   </section>
 
-  <!-- 3 Berita Terbaru -->
-  <section class="bagian" aria-labelledby="judul-berita-beranda">
+  <!-- 3. Program Unggulan (#programs) -->
+  <section id="programs" class="bagian bagian-lembut" aria-labelledby="judul-program">
     <div class="wadah">
-      <div class="bagian-kepala" data-reveal>
-        <div>
-          <h2 id="judul-berita-beranda">{beranda.cuplikanBerita.judul}</h2>
-          <p class="bagian-subjudul">{beranda.cuplikanBerita.subjudul}</p>
-        </div>
-        <a href={withBase(beranda.cuplikanBerita.tautanSemua.href)} class="tombol tombol-garis">
-          {beranda.cuplikanBerita.tautanSemua.label}
-        </a>
+      <div class="kepala-tengah" data-reveal>
+        <span class="lencana-contoh">{beranda.program.lencana}</span>
+        <h2 id="judul-program">{beranda.program.judul}</h2>
+        <p class="subjudul-tengah">{beranda.program.subjudul}</p>
       </div>
 
-      <div class="grid-tiga">
+      <div class="grid-program-terpusat">
         {
-          semuaBerita.map((artikel) => (
-            <KartuBerita
-              slug={artikel.id}
-              judul={artikel.data.judul}
-              tanggal={artikel.data.tanggal}
-              kategori={artikel.data.kategori}
-              ringkasan={artikel.data.ringkasan}
+          program.programUnggulan.map((item) => (
+            <KartuProgram
+              lencana={item.lencana}
+              kanjiCap={item.kanjiCap}
+              artiCap={item.artiCap}
+              judul={item.judul}
+              deskripsi={item.deskripsi}
+              tombolLabel={item.tombolLabel}
+              waTeks={item.waTeks}
+              warna={item.warna}
             />
           ))
         }
@@ -140,48 +99,73 @@ const contohKata = kata.item[0];
     </div>
   </section>
 
-  <KutipanBeranda
-    lencana={beranda.kutipan.lencana}
-    judul={beranda.kutipan.judul}
-    daftar={beranda.kutipan.daftar}
-  />
+  <!-- 4. Statistik Pencapaian -->
+  <StatistikAngka />
 
-  <PembatasOmbak varian="matsuri" />
+  <!-- 5. Alur Kerja 5 Tahap (#timeline) -->
+  <div id="timeline">
+    <PerjalananTokyo
+      judul={beranda.perjalanan.judul}
+      subjudul={beranda.perjalanan.subjudul}
+      petunjuk={beranda.perjalanan.petunjuk}
+      pemberhentian={beranda.perjalanan.pemberhentian}
+    />
+  </div>
 
-  <!-- Cuplikan Kuis & Kartu Kata -->
-  <section class="bagian bagian-lembut" aria-labelledby="judul-interaktif-beranda">
-    <div class="wadah">
-      <h2 id="judul-interaktif-beranda" data-reveal>{beranda.cuplikanInteraktif.judul}</h2>
-      <div class="grid-dua">
-        <article class="kartu-interaktif" data-reveal>
-          <span class="lencana-contoh">{beranda.cuplikanInteraktif.kuis.label}</span>
-          <h3>{beranda.cuplikanInteraktif.kuis.judul}</h3>
-          <p>{beranda.cuplikanInteraktif.kuis.deskripsi}</p>
-          <a href={withBase(beranda.cuplikanInteraktif.kuis.href)} class="tombol tombol-sekunder">
-            {beranda.cuplikanInteraktif.kuis.tombol}
-          </a>
-        </article>
+  <PembatasOmbak varian="ombak" />
 
-        <article class="kartu-interaktif" data-reveal>
-          <span class="lencana-contoh">{beranda.cuplikanInteraktif.kata.label}</span>
-          <h3>{beranda.cuplikanInteraktif.kata.judul}</h3>
-          <p>{beranda.cuplikanInteraktif.kata.deskripsi}</p>
-          {
-            contohKata && (
-              <div class="cuplikan-kata">
-                <span class="teks-jp kata-jp" lang="ja">{contohKata.kanji}</span>
-                <span class="kata-arti">{contohKata.romaji} — {contohKata.arti}</span>
+  <!-- 6. Banner Transparansi & Legalitas -->
+  <section class="bagian banner-transparansi" aria-labelledby="judul-transparansi">
+    <div class="transparansi-pola" aria-hidden="true">
+      <MotifSeigaiha idPola="seigaiha-transparansi" warna="#FBF6EE" opasitas={0.08} />
+    </div>
+    <div class="wadah transparansi-dalam" data-reveal>
+      <div class="transparansi-ikon" aria-hidden="true">
+        <MotifTorii lebar={76} warna="var(--sakura-300)" />
+      </div>
+      <span class="lencana-contoh">{beranda.transparansi.lencana}</span>
+      <h2 id="judul-transparansi">{beranda.transparansi.judul}</h2>
+      <p>{beranda.transparansi.deskripsi}</p>
+      <a href={withBase(beranda.transparansi.tombol.href)} class="tombol tombol-emas">
+        {beranda.transparansi.tombol.label} &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- 7. FAQ (#faq) -->
+  <section id="faq" class="bagian" aria-labelledby="judul-faq">
+    <div class="wadah faq-wadah">
+      <div class="kepala-tengah" data-reveal>
+        <span class="lencana-contoh">{beranda.faq.lencana}</span>
+        <h2 id="judul-faq">{beranda.faq.judul}</h2>
+      </div>
+
+      <div class="faq-daftar" data-faq>
+        {
+          beranda.faq.item.map((f, idx) => (
+            <div class="faq-item" data-reveal style={`--delay: ${idx * 70}ms;`}>
+              <button
+                type="button"
+                class="faq-tombol"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+                aria-controls={`faq-isi-${idx}`}
+              >
+                <span>{f.tanya}</span>
+                <span class="faq-ikon" aria-hidden="true">+</span>
+              </button>
+              <div id={`faq-isi-${idx}`} class="faq-isi" hidden={idx !== 0}>
+                <p>{f.jawab}</p>
               </div>
-            )
-          }
-          <a href={withBase(beranda.cuplikanInteraktif.kata.href)} class="tombol tombol-sekunder">
-            {beranda.cuplikanInteraktif.kata.tombol}
-          </a>
-        </article>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
 
+  <PembatasOmbak varian="matsuri" />
+
+  <!-- 8. CTA Penutup -->
   <PembatasTorii
     kanji={beranda.ajakanDaftar.kanji}
     artiKanji={beranda.ajakanDaftar.artiKanji}
@@ -191,130 +175,187 @@ const contohKata = kata.item[0];
   />
 </Base>
 
+<script>
+  (() => {
+    document.querySelectorAll('[data-faq] .faq-tombol').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const terbuka = btn.getAttribute('aria-expanded') === 'true';
+        const targetId = btn.getAttribute('aria-controls');
+        const panel = targetId ? document.getElementById(targetId) : null;
+        btn.setAttribute('aria-expanded', terbuka ? 'false' : 'true');
+        if (panel) panel.hidden = terbuka;
+      });
+    });
+  })();
+</script>
+
 <style>
   .bagian-lembut {
     background-color: var(--teal-100);
   }
 
-  .bagian-kepala {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-4);
+  .kepala-tengah {
+    text-align: center;
+    max-width: 680px;
+    margin-inline: auto;
     margin-bottom: var(--space-8);
   }
 
-  .bagian-subjudul {
+  .kepala-tengah h2 {
+    margin-top: var(--space-3);
+  }
+
+  .subjudul-tengah {
     margin: 0;
     color: var(--text-muted);
-    max-width: 56ch;
   }
 
   .grid-tiga {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: var(--space-6);
   }
 
-  .grid-dua {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: var(--space-6);
-    margin-top: var(--space-6);
-  }
-
-  .grid-galeri-mini {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: var(--space-4);
-  }
-
-  .kartu-galeri-mini {
-    overflow: hidden;
-    border-radius: var(--radius-md);
-    background-color: var(--washi-elevated);
-    border: 1px solid var(--border-soft);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .galeri-placeholder {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 3;
-    font-size: var(--text-xs);
-    font-weight: 600;
-    color: var(--teal-900);
-    background: linear-gradient(135deg, var(--teal-100), var(--sakura-100));
-  }
-
-  .warna-sakura .galeri-placeholder {
-    background: linear-gradient(135deg, var(--sakura-100), var(--washi));
-  }
-
-  .warna-emas .galeri-placeholder {
-    background: linear-gradient(135deg, rgba(201, 162, 75, 0.25), var(--washi));
-  }
-
-  .galeri-mini-isi {
-    padding: var(--space-4);
-  }
-
-  .galeri-mini-isi h3 {
-    margin-top: var(--space-2);
-    margin-bottom: var(--space-2);
-    font-size: var(--text-base);
-  }
-
-  .galeri-mini-isi p {
-    margin: 0;
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-  }
-
-  .kartu-interaktif {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+  .kartu-keunggulan {
     padding: var(--space-6);
     border-radius: var(--radius-lg);
     background-color: var(--washi-elevated);
     border: 1px solid var(--border-soft);
     box-shadow: var(--shadow-soft);
+    transition:
+      transform var(--duration-fast) var(--ease-smooth),
+      box-shadow var(--duration-fast) var(--ease-smooth);
   }
 
-  .kartu-interaktif h3 {
-    margin-top: var(--space-3);
+  .kartu-keunggulan:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-card);
   }
 
-  .kartu-interaktif p {
+  .keunggulan-atas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+  }
+
+  .keunggulan-ikon {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    background-color: var(--sakura-100);
+    color: var(--sakura-800);
+  }
+
+  .kartu-keunggulan p {
+    margin: 0;
+    font-size: var(--text-sm);
     color: var(--text-muted);
   }
 
-  .kartu-interaktif .tombol {
-    margin-top: auto;
+  .grid-program-terpusat {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 390px));
+    justify-content: center;
+    gap: var(--space-6);
   }
 
-  .cuplikan-kata {
-    width: 100%;
-    padding: var(--space-3) var(--space-4);
+  .banner-transparansi {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--teal-900);
+    color: var(--washi);
+    text-align: center;
+  }
+
+  .transparansi-pola {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .transparansi-dalam {
+    position: relative;
+    max-width: 720px;
+  }
+
+  .transparansi-ikon {
+    display: flex;
+    justify-content: center;
     margin-bottom: var(--space-4);
-    border-radius: var(--radius-sm);
-    background-color: var(--sakura-100);
+  }
+
+  .transparansi-dalam h2 {
+    margin-top: var(--space-3);
+    color: var(--washi);
+  }
+
+  .transparansi-dalam p {
+    color: var(--teal-100);
+    margin-bottom: var(--space-6);
+  }
+
+  .tombol-emas {
+    background-color: var(--emas);
     color: var(--teal-900);
+  }
+
+  .tombol-emas:hover {
+    background-color: #dfbb63;
+    color: var(--teal-900);
+  }
+
+  .faq-wadah {
+    max-width: 800px;
+  }
+
+  .faq-daftar {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--space-3);
   }
 
-  .kata-jp {
+  .faq-item {
+    border-radius: var(--radius-md);
+    background-color: var(--washi-elevated);
+    border: 1px solid var(--border-soft);
+    overflow: hidden;
+  }
+
+  .faq-tombol {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 54px;
+    padding: var(--space-4) var(--space-6);
+    border: 0;
+    background: transparent;
+    text-align: left;
     font-weight: 700;
-    font-size: var(--text-lg);
+    color: var(--teal-900);
+    cursor: pointer;
   }
 
-  .kata-arti {
-    font-size: var(--text-xs);
-    color: var(--sakura-800);
-    font-weight: 600;
+  .faq-tombol[aria-expanded='true'] .faq-ikon {
+    transform: rotate(45deg);
+  }
+
+  .faq-ikon {
+    font-size: 1.25rem;
+    transition: transform var(--duration-fast) var(--ease-smooth);
+  }
+
+  .faq-isi {
+    padding: 0 var(--space-6) var(--space-4);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .faq-isi p {
+    margin: 0;
   }
 </style>

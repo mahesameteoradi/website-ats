@@ -1,48 +1,48 @@
 {
-  "catatan": "Foto asli menyusul. Seluruh item menggunakan placeholder lokal.",
+  "catatan": "Galeri Dokumentasi Belajar & Aktivitas Siswa Akatsuki Tourism School (foto menyusul).",
   "kategori": ["Semua", "Kelas", "Budaya", "Kegiatan"],
   "item": [
     {
       "id": "galeri-1",
-      "judul": "Sesi Percakapan Bahasa Jepang (Contoh)",
+      "judul": "Kelas Bahasa Jepang Intensif (N5–N4)",
       "kategori": "Kelas",
-      "caption": "[Contoh] Latihan percakapan harian berpasangan di ruang kelas.",
+      "caption": "Suasana pembelajaran bahasa Jepang intensif bersama Sensei.",
       "warna": "teal"
     },
     {
       "id": "galeri-2",
-      "judul": "Pengenalan Etika Omotenashi (Contoh)",
+      "judul": "Pembekalan Budaya & Etos Kerja Jepang",
       "kategori": "Budaya",
-      "caption": "[Contoh] Pengenalan tata cara menyambut tamu dengan penuh hormat.",
+      "caption": "Pengenalan tata krama, disiplin, dan budaya kerja profesional.",
       "warna": "sakura"
     },
     {
-      "id": "galeri-4",
-      "judul": "Lokakarya Kaligrafi & Kanji (Contoh)",
+      "id": "galeri-3",
+      "judul": "Simulasi Wawancara Kerja (Mensetsu)",
       "kategori": "Kegiatan",
-      "caption": "[Contoh] Mengenal huruf kanji dasar pariwisata melalui kegiatan kreatif.",
+      "caption": "Persiapan peserta menghadapi wawancara dengan user luar negeri.",
+      "warna": "emas"
+    },
+    {
+      "id": "galeri-4",
+      "judul": "Sesi Persiapan Ujian Sertifikasi SSW",
+      "kategori": "Kelas",
+      "caption": "Pembahasan materi dan latihan soal ujian keahlian spesifik.",
       "warna": "teal"
     },
     {
       "id": "galeri-5",
-      "judul": "Latihan Keigo & Komunikasi Tamu (Contoh)",
-      "kategori": "Kelas",
-      "caption": "[Contoh] Latihan menerima reservasi dan menjawab pertanyaan secara sopan.",
-      "warna": "sakura"
-    },
-    {
-      "id": "galeri-7",
-      "judul": "Pengenalan Budaya Musim Jepang (Contoh)",
-      "kategori": "Budaya",
-      "caption": "[Contoh] Diskusi tradisi musiman Jepang yang sering ditanyakan wisatawan.",
-      "warna": "teal"
-    },
-    {
-      "id": "galeri-8",
-      "judul": "Sesi Persiapan Wawancara (Contoh)",
+      "judul": "Pelatihan Terapis Spa Internasional",
       "kategori": "Kegiatan",
-      "caption": "[Contoh] Latihan perkenalan diri (jikoshoukai) bersama pembimbing.",
+      "caption": "Pembekalan standar layanan Spa & Wellness berskala internasional.",
       "warna": "sakura"
+    },
+    {
+      "id": "galeri-6",
+      "judul": "Kegiatan Kebersamaan Siswa",
+      "kategori": "Budaya",
+      "caption": "Membangun kekompakan tim dan kesiapan mental sebelum keberangkatan.",
+      "warna": "emas"
     }
   ]
 }

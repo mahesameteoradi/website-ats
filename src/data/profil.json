@@ -1,36 +1,48 @@
 {
-  "namaSekolah": "LPKS Akatsuki Tourism School",
-  "singkatan": "ATS",
+  "namaSekolah": "Akatsuki Tourism School",
+  "singkatan": "AKATSUKI",
   "kanjiNama": "暁観光学院",
   "artiKanji": "Akademi Pariwisata Fajar",
-  "slogan": "Langkah Pasti Menuju Karier Pariwisata di Jepang",
-  "deskripsiSingkat": "LPKS Akatsuki Tourism School adalah lembaga pelatihan kerja dan pendidikan pariwisata serta bahasa Jepang yang mempersiapkan siswa menuju program Tokyo Class dan karier di industri perhotelan Jepang.",
+  "slogan": "Raih Karir Impian dan Masa Depan Cerah di Luar Negeri",
+  "deskripsiSingkat": "Lembaga Pendidikan Bahasa & Pembekalan Keterampilan Karir Internasional.",
   "kontak": {
-    "alamat": "Jl. Binaria, Anturan, Kec. Buleleng, Kabupaten Buleleng, Bali",
+    "alamat": "Jl. Binaria Lovina, Buleleng, Bali",
+    "alamatSingkat": "Buleleng, Bali",
     "jamLayanan": "Senin – Jumat, 08.00 – 14.00",
-    "whatsappNomor": "6287890397241",
-    "whatsappTampil": "+62 878-9039-7241",
-    "email": "Akatsukitourismschool@gmail.com"
+    "whatsappNomor": "817084360994",
+    "whatsappTampil": "+81 70-8436-0994",
+    "whatsappPesan": "Halo Admin Akatsuki, saya ingin konsultasi program kerja ke luar negeri",
+    "email": "akatsukitourismschool@gmail.com"
   },
   "navigasi": [
-    { "label": "Beranda", "href": "/" },
-    { "label": "Tentang", "href": "/tentang" },
-    { "label": "Program", "href": "/program" },
-    { "label": "Galeri", "href": "/galeri" },
-    { "label": "Berita", "href": "/berita" },
-    { "label": "Kuis", "href": "/kuis" },
-    { "label": "Kata Jepang", "href": "/kata-jepang" },
-    { "label": "Kontak", "href": "/kontak" }
+    { "label": "Home", "href": "/#home" },
+    { "label": "Keunggulan", "href": "/#features" },
+    { "label": "Program Pelatihan", "href": "/#programs" },
+    { "label": "Alur Kerja", "href": "/#timeline" },
+    { "label": "FAQ", "href": "/#faq" },
+    { "label": "Profil Lembaga", "href": "/profil_perusahaan" }
   ],
   "ctaUtama": {
-    "label": "Daftar",
-    "labelLengkap": "Daftar Sekarang",
-    "href": "/daftar"
+    "label": "Ruang Kelas",
+    "labelLengkap": "Ruang Kelas",
+    "href": "/kelas"
   },
   "footer": {
-    "judulTautan": "Jelajahi",
-    "judulKontak": "Kontak & Layanan",
-    "catatan": "LPKS Akatsuki Tourism School — Buleleng, Bali.",
-    "hakCipta": "LPKS Akatsuki Tourism School (ATS)"
+    "judulNavigasi": "Navigasi",
+    "navigasiFooter": [
+      { "label": "Home", "href": "/#home" },
+      { "label": "Program", "href": "/#programs" },
+      { "label": "FAQ", "href": "/#faq" },
+      { "label": "Profil Perusahaan", "href": "/profil_perusahaan" }
+    ],
+    "judulProfil": "Profil Lembaga",
+    "profilFooter": [
+      { "label": "Identitas Lembaga", "href": "/profil_perusahaan#identitas" },
+      { "label": "Visi & Misi", "href": "/profil_perusahaan#visi-misi" },
+      { "label": "Struktur Manajemen", "href": "/profil_perusahaan#organisasi" },
+      { "label": "Legalitas", "href": "/profil_perusahaan#legalitas" }
+    ],
+    "judulKontak": "Kontak",
+    "hakCipta": "© 2026 Akatsuki Tourism School. All Rights Reserved."
   }
 }
