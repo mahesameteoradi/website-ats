@@ -1,44 +1,59 @@
 {
-  "catatan": "Galeri Dokumentasi Belajar & Aktivitas Siswa Akatsuki Tourism School (foto menyusul).",
+  "catatan": "Galeri Foto & Video Dokumentasi Belajar serta Riwayat Aktivitas Siswa (media asli menyusul).",
   "kategori": ["Semua", "Kelas", "Budaya", "Kegiatan"],
   "item": [
     {
       "id": "galeri-1",
-      "judul": "Kelas Bahasa Jepang Intensif (N5–N4)",
+      "tipe": "video",
+      "durasi": "01:45",
+      "tanggal": "Desember 2026",
+      "judul": "Highlight Kelas Bahasa Jepang Intensif (N5–N4)",
       "kategori": "Kelas",
-      "caption": "Suasana pembelajaran bahasa Jepang intensif bersama Sensei.",
+      "caption": "Cuplikan suasana pembelajaran bahasa Jepang intensif dan latihan percakapan bersama Sensei.",
       "warna": "teal"
     },
     {
       "id": "galeri-2",
+      "tipe": "foto",
+      "tanggal": "Desember 2026",
       "judul": "Pembekalan Budaya & Etos Kerja Jepang",
       "kategori": "Budaya",
-      "caption": "Pengenalan tata krama, disiplin, dan budaya kerja profesional.",
+      "caption": "Pengenalan tata krama, disiplin waktu, dan budaya kerja profesional Jepang.",
       "warna": "sakura"
     },
     {
       "id": "galeri-3",
+      "tipe": "video",
+      "durasi": "02:15",
+      "tanggal": "November 2026",
       "judul": "Simulasi Wawancara Kerja (Mensetsu)",
       "kategori": "Kegiatan",
-      "caption": "Persiapan peserta menghadapi wawancara dengan user luar negeri.",
+      "caption": "Rekaman persiapan peserta menghadapi wawancara kerja dengan user luar negeri.",
       "warna": "emas"
     },
     {
       "id": "galeri-4",
+      "tipe": "foto",
+      "tanggal": "November 2026",
       "judul": "Sesi Persiapan Ujian Sertifikasi SSW",
       "kategori": "Kelas",
-      "caption": "Pembahasan materi dan latihan soal ujian keahlian spesifik.",
+      "caption": "Pembahasan materi dan latihan soal ujian keahlian spesifik (Tokutei Ginou).",
       "warna": "teal"
     },
     {
       "id": "galeri-5",
+      "tipe": "video",
+      "durasi": "01:30",
+      "tanggal": "Oktober 2026",
       "judul": "Pelatihan Terapis Spa Internasional",
       "kategori": "Kegiatan",
-      "caption": "Pembekalan standar layanan Spa & Wellness berskala internasional.",
+      "caption": "Dokumentasi pembekalan standar layanan Spa & Wellness berskala internasional.",
       "warna": "sakura"
     },
     {
       "id": "galeri-6",
+      "tipe": "foto",
+      "tanggal": "Oktober 2026",
       "judul": "Kegiatan Kebersamaan Siswa",
       "kategori": "Budaya",
       "caption": "Membangun kekompakan tim dan kesiapan mental sebelum keberangkatan.",

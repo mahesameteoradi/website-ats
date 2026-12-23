@@ -196,6 +196,9 @@ const staf = tentang.organisasi.filter((o) => o.tingkat === 'staf');
           direktur && (
             <div class="org-level level-direktur" data-reveal>
               <button type="button" class="org-kartu org-utama" aria-expanded="false" data-org-btn>
+                <span class="org-foto-wadah" aria-hidden="true">
+                  <span>Foto menyusul</span>
+                </span>
                 <span class="org-atas">
                   <span class="org-jabatan">{direktur.peran}</span>
                   <MotifHanko kanji={direktur.kanji} arti={direktur.artiKanji} />
@@ -213,6 +216,9 @@ const staf = tentang.organisasi.filter((o) => o.tingkat === 'staf');
           manajer && (
             <div class="org-level level-manajer" data-reveal>
               <button type="button" class="org-kartu" aria-expanded="false" data-org-btn>
+                <span class="org-foto-wadah" aria-hidden="true">
+                  <span>Foto menyusul</span>
+                </span>
                 <span class="org-atas">
                   <span class="org-jabatan">{manajer.peran}</span>
                   <MotifHanko kanji={manajer.kanji} arti={manajer.artiKanji} />
@@ -237,6 +243,9 @@ const staf = tentang.organisasi.filter((o) => o.tingkat === 'staf');
                 data-reveal
                 style={`--delay: ${idx * 70}ms;`}
               >
+                <span class="org-foto-wadah" aria-hidden="true">
+                  <span>Foto menyusul</span>
+                </span>
                 <span class="org-atas">
                   <span class="org-jabatan">{orang.peran}</span>
                   <MotifHanko kanji={orang.kanji} arti={orang.artiKanji} />
@@ -631,6 +640,24 @@ const staf = tentang.organisasi.filter((o) => o.tingkat === 'staf');
 
   .org-utama {
     background: linear-gradient(135deg, var(--teal-900), var(--teal-800));
+    color: var(--washi);
+  }
+
+  .org-foto-wadah {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin-bottom: var(--space-3);
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--teal-100), var(--sakura-100));
+    color: var(--teal-900);
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+
+  .org-utama .org-foto-wadah {
+    background: linear-gradient(135deg, rgba(234, 243, 243, 0.2), rgba(244, 182, 194, 0.25));
     color: var(--washi);
   }
 

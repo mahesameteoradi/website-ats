@@ -9,19 +9,46 @@
   <div class="lightbox-latar" data-lightbox-tutup></div>
   <div class="lightbox-kotak" data-lightbox-kotak>
     <div class="lightbox-atas">
-      <span class="lencana-contoh" data-lightbox-kategori>Kategori</span>
-      <button
-        type="button"
-        class="lightbox-tutup"
-        data-lightbox-tutup
-        aria-label="Tutup pratinjau gambar"
-      >
-        &times;
-      </button>
+      <div class="lightbox-meta-atas">
+        <span class="lencana-contoh" data-lightbox-kategori>Kategori</span>
+        <span class="lightbox-tanggal" data-lightbox-tanggal></span>
+      </div>
+      <div class="lightbox-aksi-atas">
+        <button
+          type="button"
+          class="lightbox-slideshow"
+          data-lightbox-slideshow
+          aria-pressed="false"
+        >
+          Putar Slideshow
+        </button>
+        <button
+          type="button"
+          class="lightbox-tutup"
+          data-lightbox-tutup
+          aria-label="Tutup pratinjau dokumentasi"
+        >
+          &times;
+        </button>
+      </div>
     </div>
 
-    <div class="lightbox-gambar" data-lightbox-gambar>
-      <span>Foto menyusul</span>
+    <div class="lightbox-panggung" data-lightbox-panggung>
+      <div class="lightbox-gambar" data-lightbox-gambar>
+        <span class="panggung-ikon" data-lightbox-ikon aria-hidden="true"></span>
+        <span class="panggung-status" data-lightbox-status>Foto menyusul</span>
+      </div>
+
+      <!-- Kontrol interaktif khusus Video -->
+      <div class="video-kontrol" data-video-kontrol hidden>
+        <button type="button" class="tombol-video" data-video-play aria-pressed="false">
+          Putar Video
+        </button>
+        <button type="button" class="tombol-video" data-video-suara aria-pressed="false">
+          Suara Mati
+        </button>
+        <span class="video-durasi" data-video-durasi>00:00</span>
+      </div>
     </div>
 
     <div class="lightbox-bawah">
@@ -31,6 +58,7 @@
         <button type="button" class="tombol tombol-garis" data-lightbox-prev>
           &larr; Sebelumnya
         </button>
+        <span class="lightbox-urutan" data-lightbox-urutan>1 / 1</span>
         <button type="button" class="tombol tombol-garis" data-lightbox-next>
           Berikutnya &rarr;
         </button>
@@ -56,13 +84,14 @@
   .lightbox-latar {
     position: fixed;
     inset: 0;
-    background-color: rgba(6, 40, 45, 0.72);
+    background-color: rgba(6, 40, 45, 0.78);
+    backdrop-filter: blur(4px);
   }
 
   .lightbox-kotak {
     position: relative;
     z-index: 1;
-    width: min(680px, 100%);
+    width: min(720px, 100%);
     padding: var(--space-6);
     border-radius: var(--radius-lg);
     background-color: var(--washi);
@@ -71,9 +100,42 @@
 
   .lightbox-atas {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: var(--space-2);
     margin-bottom: var(--space-4);
+  }
+
+  .lightbox-meta-atas,
+  .lightbox-aksi-atas {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .lightbox-tanggal {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .lightbox-slideshow {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background-color: var(--washi-elevated);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--teal-900);
+    cursor: pointer;
+  }
+
+  .lightbox-slideshow[aria-pressed='true'] {
+    background-color: var(--sakura-700);
+    border-color: var(--sakura-700);
+    color: var(--washi);
   }
 
   .lightbox-tutup {
@@ -87,15 +149,78 @@
     cursor: pointer;
   }
 
-  .lightbox-gambar {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 16 / 10;
+  .lightbox-panggung {
+    position: relative;
+    overflow: hidden;
     border-radius: var(--radius-md);
+    margin-bottom: var(--space-4);
+    background: linear-gradient(135deg, var(--teal-900), var(--teal-800));
+  }
+
+  .lightbox-gambar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    aspect-ratio: 16 / 9;
     background: linear-gradient(135deg, var(--teal-100), var(--sakura-100));
     color: var(--teal-900);
     font-weight: 700;
-    margin-bottom: var(--space-4);
+    text-align: center;
+    padding: var(--space-4);
+  }
+
+  .lightbox-panggung.mode-video .lightbox-gambar {
+    background: linear-gradient(135deg, var(--teal-900), var(--teal-800));
+    color: var(--washi);
+  }
+
+  .lightbox-panggung.sedang-diputar .lightbox-gambar {
+    background: linear-gradient(135deg, var(--teal-800), var(--sakura-800));
+  }
+
+  .panggung-ikon {
+    display: inline-grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: rgba(251, 246, 238, 0.22);
+  }
+
+  .video-kontrol {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background-color: rgba(6, 40, 45, 0.92);
+    color: var(--washi);
+  }
+
+  .tombol-video {
+    min-height: 38px;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid rgba(251, 246, 238, 0.35);
+    border-radius: var(--radius-pill);
+    background-color: rgba(251, 246, 238, 0.12);
+    color: var(--washi);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tombol-video[aria-pressed='true'] {
+    background-color: var(--sakura-300);
+    border-color: var(--sakura-300);
+    color: var(--teal-900);
+  }
+
+  .video-durasi {
+    margin-left: auto;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--sakura-300);
   }
 
   .lightbox-bawah h2 {
@@ -106,11 +231,19 @@
   .lightbox-bawah p {
     color: var(--text-muted);
     margin-bottom: var(--space-4);
+    font-size: var(--text-sm);
   }
 
   .lightbox-nav {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
+  }
+
+  .lightbox-urutan {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--text-muted);
   }
 </style>
