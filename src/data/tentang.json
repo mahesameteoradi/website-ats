@@ -5,10 +5,10 @@
     "judul": "Tentang Lembaga",
     "deskripsi": "Akatsuki Tourism School adalah lembaga pendidikan bahasa dan pembekalan keterampilan karir internasional yang mempersiapkan tenaga kerja terampil dan berkarakter profesional untuk berkarier di luar negeri.",
     "tabel": [
-      { "label": "Nama Lembaga", "nilai": "Akatsuki Tourism School" },
-      { "label": "Alamat", "nilai": "Jl. Binaria Lovina, Buleleng, Bali" },
+      { "label": "Nama Lembaga", "nilai": "LPKS Akatsuki Tourism School" },
+      { "label": "Alamat", "nilai": "Jl. Binaria, Anturan, Kec. Buleleng, Kabupaten Buleleng, Bali 81152" },
       { "label": "Email Resmi", "nilai": "akatsukitourismschool@gmail.com" },
-      { "label": "WhatsApp Resmi", "nilai": "+81 70-8436-0994" },
+      { "label": "Telepon / WhatsApp Resmi", "nilai": "+62 878-9039-7241" },
       { "label": "Fokus Program", "nilai": "Bahasa & Kerja Tokutei Ginou (SSW) serta Pelatihan Terapis Spa Internasional" }
     ]
   },
@@ -43,38 +43,43 @@
   "organisasi": [
     {
       "nama": "Gede Krisna Wardana Putra",
-      "peran": "Managing Director",
+      "peran": "Direktur",
+      "tingkat": "direktur",
       "kanji": "長",
-      "artiKanji": "Pemimpin",
-      "deskripsi": "Memimpin arah strategis, kemitraan internasional, dan tata kelola lembaga."
+      "artiKanji": "Direktur",
+      "deskripsi": "Ketua Yayasan & Direktur yang memimpin arah strategis, kemitraan, dan tata kelola LPKS Akatsuki Tourism School."
     },
     {
       "nama": "Dewa Putu Eka Indra Yana",
       "peran": "Manajer",
+      "tingkat": "manajer",
       "kanji": "管",
-      "artiKanji": "Manajemen",
-      "deskripsi": "Mengkoordinasikan operasional lembaga serta kelancaran program pelatihan."
+      "artiKanji": "Manajer",
+      "deskripsi": "Mengkoordinasikan operasional harian lembaga serta kelancaran seluruh program pelatihan."
     },
     {
-      "nama": "Octa Meni",
-      "peran": "Manajer",
-      "kanji": "計",
-      "artiKanji": "Administrasi",
-      "deskripsi": "Mengelola administrasi kelembagaan dan keuangan operasional."
-    },
-    {
-      "nama": "Dwipayana",
-      "peran": "Manajer",
+      "nama": "Putu Mahesa Andriana Meteor Adi",
+      "peran": "Admin",
+      "tingkat": "staf",
       "kanji": "務",
-      "artiKanji": "Operasional",
-      "deskripsi": "Mendukung pengelolaan program dan layanan peserta."
+      "artiKanji": "Admin",
+      "deskripsi": "Melayani pendaftaran peserta, administrasi kelembagaan, dan layanan informasi."
     },
     {
-      "nama": "I Gusti Made Widi Saputra",
-      "peran": "Head of Academic / Sensei",
+      "nama": "Gusti Ayu Indita Pebrianti",
+      "peran": "Instruktur",
+      "tingkat": "staf",
       "kanji": "師",
-      "artiKanji": "Sensei",
-      "deskripsi": "Memimpin kurikulum akademik, pengajaran bahasa Jepang, dan persiapan sertifikasi."
+      "artiKanji": "Instruktur",
+      "deskripsi": "Membimbing pembelajaran bahasa Jepang, budaya kerja, dan persiapan ujian sertifikasi."
+    },
+    {
+      "nama": "Komang Okta Meni",
+      "peran": "Bendahara",
+      "tingkat": "staf",
+      "kanji": "計",
+      "artiKanji": "Bendahara",
+      "deskripsi": "Mengelola administrasi keuangan dan tata kelola anggaran lembaga."
     }
   ],
   "legalitas": [
